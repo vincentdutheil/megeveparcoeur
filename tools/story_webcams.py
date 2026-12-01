@@ -2,16 +2,16 @@
 """Story Instagram quotidienne « Ce matin à Megève » : 3 webcams + météo du jour.
 Usage : python3 tools/story_webcams.py AAAA-MM-JJ [--meteo FICHIER.json] [--cams DOSSIER] [--apres HH:MM] [--reel [--audio MP3]]
   --apres HH:MM : n'utiliser que des images prises à HH:MM ou après (attend jusqu'à 12 min si besoin).
-  - Météo en haut, puis les webcams (dans cet ordre) : village de Megève, sommet de Rochebrune, sommet de Combloux,
+  - Météo en haut, puis les webcams (dans cet ordre) : village de Megève, Mont d'Arbois, sommet du Jaillet,
     lues via https://www.megeveparcoeur.fr/api/webcam?c=… (dernière image Skaping + heure de prise de vue).
-    --cams DOSSIER : utiliser DOSSIER/combloux.jpg, rochebrune.jpg, village.jpg (tests, ou images déjà téléchargées).
+    --cams DOSSIER : utiliser DOSSIER/village.jpg, mont-d-arbois.jpg, jaillet.jpg (tests, ou images déjà téléchargées).
   - Météo : Open-Meteo, Megève uniquement. Village (1 113 m) : temps et température du moment, min/max du jour,
     prévisions des 3 jours suivants. Neige au sol : au sommet du domaine de Megève (~2 000 m), estimation du modèle.
     --meteo FICHIER.json : réponse brute d'Open-Meteo (tableau de 2 lieux) déjà téléchargée (ex. via WebFetch).
 Sortie : instagram/webcams-AAAA-MM-JJ-story.jpg (1080x1920, fond bleu nuit uni), puis un résumé
 et une ligne « TAGS {...} » : centre vertical (0-1) de chaque webcam, pour placer les identifications.
 Option --reel [--audio MUSIQUE.mp3] : crée aussi instagram/reel-webcams-AAAA-MM-JJ.mp4 (1080x1920, 20 s, 30 i/s :
-météo en haut, dessous les 3 webcams ensemble sur tout l'espace (village, Rochebrune, Combloux), chacune parcourue
+météo en haut, dessous les 3 webcams ensemble sur tout l'espace (village, Mont d'Arbois, Jaillet), chacune parcourue
  en entier par un panoramique régulier,
  et pour finir « Belle journée à tous ! »)
 et instagram/reel-webcams-AAAA-MM-JJ-cover.jpg. Avec --audio, la musique est la bande-son (fondu à la fin).
@@ -23,8 +23,8 @@ from PIL import Image, ImageStat, ImageDraw, ImageFont
 
 R = pathlib.Path(__file__).resolve().parent.parent
 CAMS = [("village", "Village de Megève", "Megève", "#1f3d7a"),
-        ("rochebrune", "Sommet de Rochebrune", "Megève", "#1f3d7a"),
-        ("combloux", "Sommet de Combloux", "Combloux", "#2f5a44")]
+        ("mont-d-arbois", "Mont d'Arbois", "Megève", "#1f3d7a"),
+        ("jaillet", "Sommet du Jaillet", "Le Jaillet", "#5b4a86")]
 UA = {"User-Agent": "Mozilla/5.0 (compatible; megeveparcoeur.fr story)"}
 METEO_URL = ("https://api.open-meteo.com/v1/forecast?latitude=45.857,45.826&longitude=6.617,6.618&elevation=1113,2000"
              "&current=temperature_2m,weather_code,snow_depth"
