@@ -47,5 +47,14 @@
   "citation": "Ce qui sauve, c'est de faire un pas. Encore un pas.",
   "publie_par": "site /api/reel (reel https://www.instagram.com/reel/DgZeUNMoK0q/) + Buffer story 6b0e7b36cf30ce2bf050d44b",
   "avertissements": []
+ },
+ {
+  "date": "2026-12-02",
+  "heure_webcams": "village 08h30, Mont d'Arbois 08h30, Jaillet 08h40",
+  "temperature": 1,
+  "neige_sol_sommet_cm": 51,
+  "citation": "La plus perdue de toutes les journées est celle où l'on n'a pas ri.",
+  "publie_par": "en cours",
+  "avertissements": []
  }
 ]
