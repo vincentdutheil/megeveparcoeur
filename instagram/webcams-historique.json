@@ -56,5 +56,14 @@
   "citation": "La plus perdue de toutes les journées est celle où l'on n'a pas ri.",
   "publie_par": "site /api/reel (reel https://www.instagram.com/reel/DgcFc4wJsdo/) + Buffer story 6b0fd1ae137ce17cbbbf1875",
   "avertissements": []
+ },
+ {
+  "date": "2026-12-03",
+  "heure_webcams": "village 09h00, Mont d'Arbois 08h31, Jaillet 08h50",
+  "temperature": 2,
+  "neige_sol_sommet_cm": 49,
+  "citation": "Selon le proverbe, le commencement est la moitié de l'ouvrage.",
+  "publie_par": "en cours",
+  "avertissements": []
  }
 ]
