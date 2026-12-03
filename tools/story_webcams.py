@@ -120,7 +120,7 @@ def page(date, cs, m):
         sn_s = f'<i>❄️ +{round(sn)} cm</i>' if sn >= 0.5 else '<i class="z">pas de neige</i>'
         prev += (f'<div class="d"><span class="j">{JC[dd.weekday()]} {dd.day}</span><span class="pe">{pe}</span>'
                  f'<span class="t">{deg(d["temperature_2m_min"][k])} / {deg(d["temperature_2m_max"][k])}</span>{sn_s}</div>')
-    jour = f"{JOURS[date.weekday()].capitalize()} {date.day} {MOIS[date.month-1]}"
+    jour = f"{JOURS[date.weekday()].capitalize()} {date:%d/%m/%Y}"
     n0 = f' · ❄️ +{round(neige0)} cm' if neige0 >= 0.5 else ""
     html_s = f"""<!DOCTYPE html><meta charset=utf-8><style>
 *{{box-sizing:border-box;margin:0}}
