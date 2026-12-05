@@ -1,3 +1,14 @@
 [
-  {"date": "2026-11-28", "rubrique": "La balade du week-end", "sujet": "9 fontaines, 2 torrents, 4 ponts", "photo": "photos/mont-blanc-village-brume.jpg"}
+  {
+    "date": "2026-11-28",
+    "rubrique": "La balade du week-end",
+    "sujet": "9 fontaines, 2 torrents, 4 ponts",
+    "photo": "photos/mont-blanc-village-brume.jpg"
+  },
+  {
+    "date": "2026-12-05",
+    "rubrique": "Météo & neige du week-end",
+    "sujet": "Soleil samedi, couvert dimanche, pas de neige prévue",
+    "photo": "photos/lever-soleil-neige-mont-blanc.jpg"
+  }
 ]
