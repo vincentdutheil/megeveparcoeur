@@ -83,5 +83,14 @@
     "citation": "Le vent se lève !… Il faut tenter de vivre !",
     "publie_par": "site /api/reel (reel https://www.instagram.com/reel/DgjzwQ8ofdv/) + Buffer story 6b13c60aeaa13026b650ceec",
     "avertissements": []
+  },
+  {
+    "date": "2026-12-06",
+    "heure_webcams": "village 08h30, Mont d'Arbois 08h31, Jaillet 08h40",
+    "temperature": 0,
+    "neige_sol_sommet_cm": 46,
+    "citation": "Ce n'est pas parce que les choses sont difficiles que nous n'osons pas, c'est parce que nous n'osons pas qu'elles sont difficiles.",
+    "publie_par": "en cours",
+    "avertissements": []
   }
 ]
