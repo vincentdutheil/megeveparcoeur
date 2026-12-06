@@ -124,44 +124,44 @@ def faq_html(qa, lang):
 QF = [  # clé filtre, slug fr, slug en, données fr, données en
     ("we", "ce-week-end", "this-weekend",
      dict(nav="🎉 Ce week-end", title="Que faire à Megève ce week-end ? Agenda des sorties · Megève par cœur",
-          desc="Que faire à Megève, Combloux, Demi-Quartier et Praz-sur-Arly ce week-end : marchés, concerts, spectacles, sorties en famille. Le programme complet, mis à jour chaque jeudi.",
+          desc="Que faire à Megève, Combloux, Demi-Quartier, Praz-sur-Arly, Saint-Gervais et Saint-Nicolas-de-Véroce ce week-end : marchés, concerts, spectacles, sorties en famille. Le programme complet, mis à jour chaque jeudi.",
           h1="Que faire à Megève <em>ce week-end</em> ?",
-          intro="Tous les rendez-vous du vendredi au dimanche à Megève, Combloux, Demi-Quartier et Praz-sur-Arly : marchés, concerts, spectacles, animations de Noël et sorties en famille.",
-          faq=[("Où trouver le programme du week-end à Megève ?", "Ici : la liste ci-dessus réunit les événements de Megève, Combloux, Demi-Quartier et Praz-sur-Arly, du vendredi au dimanche. Elle est mise à jour chaque jeudi, à partir des offices de tourisme, des mairies et des organisateurs."),
+          intro="Tous les rendez-vous du vendredi au dimanche à Megève, Combloux, Demi-Quartier, Praz-sur-Arly, Saint-Gervais et Saint-Nicolas-de-Véroce : marchés, concerts, spectacles, animations de Noël et sorties en famille.",
+          faq=[("Où trouver le programme du week-end à Megève ?", "Ici : la liste ci-dessus réunit les événements de Megève, Combloux, Demi-Quartier, Praz-sur-Arly, Saint-Gervais et Saint-Nicolas-de-Véroce, du vendredi au dimanche. Elle est mise à jour chaque jeudi, à partir des offices de tourisme, des mairies et des organisateurs."),
                ("Et s'il fait mauvais ?", 'Consultez notre sélection <a href="/que-faire/quand-il-pleut/">que faire quand il pleut</a> : expositions, spectacles, cinéma, patinoire…'),
                ("Y a-t-il des activités gratuites ?", 'Oui, beaucoup : marchés, pots d\'accueil, concerts en plein air, contes à la médiathèque. Voir <a href="/que-faire/gratuit/">les sorties gratuites</a>.')]),
      dict(nav="🎉 This weekend", title="What's on in Megève this weekend · Megève par cœur",
-          desc="Things to do in Megève, Combloux, Demi-Quartier and Praz-sur-Arly this weekend: markets, concerts, shows, family outings. The full programme, updated every Thursday.",
+          desc="Things to do in Megève, Combloux, Demi-Quartier, Praz-sur-Arly, Saint-Gervais and Saint-Nicolas-de-Véroce this weekend: markets, concerts, shows, family outings. The full programme, updated every Thursday.",
           h1="What's on in Megève <em>this weekend</em>",
-          intro="Every event from Friday to Sunday in Megève, Combloux, Demi-Quartier and Praz-sur-Arly: markets, concerts, shows, Christmas activities and family outings.",
-          faq=[("Where can I find this weekend's programme in Megève?", "Right here: the list above brings together events in Megève, Combloux, Demi-Quartier and Praz-sur-Arly from Friday to Sunday. It is updated every Thursday from tourist offices, town halls and organisers."),
+          intro="Every event from Friday to Sunday in Megève, Combloux, Demi-Quartier, Praz-sur-Arly, Saint-Gervais and Saint-Nicolas-de-Véroce: markets, concerts, shows, Christmas activities and family outings.",
+          faq=[("Where can I find this weekend's programme in Megève?", "Right here: the list above brings together events in Megève, Combloux, Demi-Quartier, Praz-sur-Arly, Saint-Gervais and Saint-Nicolas-de-Véroce from Friday to Sunday. It is updated every Thursday from tourist offices, town halls and organisers."),
                ("What if the weather is bad?", 'See our <a href="/en/things-to-do/rainy-day/">rainy day ideas</a>: exhibitions, shows, cinema, ice rink…'),
                ("Are there free things to do?", 'Yes, lots: markets, welcome drinks, open-air concerts, story time at the library. See <a href="/en/things-to-do/free/">free things to do</a>.')])),
     ("today", "aujourd-hui", "today",
      dict(nav="☀️ Aujourd'hui", title="Que faire à Megève aujourd'hui ? Sorties du jour · Megève par cœur",
-          desc="Que faire aujourd'hui à Megève, Combloux, Demi-Quartier et Praz-sur-Arly : les événements, animations et sorties du jour, au même endroit.",
+          desc="Que faire aujourd'hui à Megève, Combloux, Demi-Quartier, Praz-sur-Arly, Saint-Gervais et Saint-Nicolas-de-Véroce : les événements, animations et sorties du jour, au même endroit.",
           h1="Que faire à Megève <em>aujourd'hui</em> ?",
           intro="Les événements, animations et sorties du jour à Megève et dans les villages voisins. Pensez à vérifier l'horaire sur le lien de chaque événement.",
           faq=[("Que faire à Megève quand on n'a rien prévu ?", 'Regardez la liste ci-dessus, puis la <a href="/meteo/">météo &amp; la neige</a> et les <a href="/webcams/">webcams</a> pour choisir entre pistes, balade ou sortie au chaud.'),
                ("Des idées de balades ?", 'Nos <a href="/balades/">balades &amp; itinéraires raquettes</a> balisés, du tour des fontaines du village aux alpages face au Mont-Blanc.')]),
      dict(nav="☀️ Today", title="What's on in Megève today · Megève par cœur",
-          desc="Things to do today in Megève, Combloux, Demi-Quartier and Praz-sur-Arly: today's events and activities in one place.",
+          desc="Things to do today in Megève, Combloux, Demi-Quartier, Praz-sur-Arly, Saint-Gervais and Saint-Nicolas-de-Véroce: today's events and activities in one place.",
           h1="What's on in Megève <em>today</em>",
           intro="Today's events and activities in Megève and the neighbouring villages. Please check the time on each event's link.",
           faq=[("What to do in Megève with no plans?", 'Check the list above, then the <a href="/en/meteo/">snow &amp; weather</a> and the <a href="/en/webcams/">webcams</a> to choose between the slopes, a walk or something indoors.'),
                ("Any walking ideas?", 'Our signposted <a href="/en/balades/">walks &amp; snowshoe trails</a>, from the village fountains loop to the pastures facing Mont Blanc.')])),
     ("kids", "avec-des-enfants", "with-kids",
      dict(nav="🧒 Avec des enfants", title="Que faire à Megève avec des enfants ? Sorties en famille · Megève par cœur",
-          desc="Sorties en famille à Megève, Combloux, Demi-Quartier et Praz-sur-Arly : spectacles, contes, ateliers, patinoire, Père Noël, animations pour enfants. Agenda mis à jour chaque jeudi.",
+          desc="Sorties en famille à Megève, Combloux, Demi-Quartier, Praz-sur-Arly, Saint-Gervais et Saint-Nicolas-de-Véroce : spectacles, contes, ateliers, patinoire, Père Noël, animations pour enfants. Agenda mis à jour chaque jeudi.",
           h1="Megève <em>avec des enfants</em>",
-          intro="Spectacles, contes, ateliers, patinoire, rencontres avec le Père Noël : toutes les sorties en famille à Megève, Combloux, Demi-Quartier et Praz-sur-Arly.",
+          intro="Spectacles, contes, ateliers, patinoire, rencontres avec le Père Noël : toutes les sorties en famille à Megève, Combloux, Demi-Quartier, Praz-sur-Arly, Saint-Gervais et Saint-Nicolas-de-Véroce.",
           faq=[("Que faire à Megève avec des enfants quand on ne skie pas ?", 'Patinoire du Palais, heure du conte à la médiathèque, ateliers à l\'office de tourisme, balade en calèche, et des <a href="/balades/">balades faciles</a> comme le circuit des P\'tits Loups à Combloux.'),
                ("Les animations sont-elles payantes ?", 'Beaucoup sont gratuites : regardez l\'étiquette « Gratuit » sur chaque événement, ou la page <a href="/que-faire/gratuit/">sorties gratuites</a>.'),
                ("Et s'il pleut ?", 'Voir <a href="/que-faire/quand-il-pleut/">que faire quand il pleut</a>.')]),
      dict(nav="🧒 With kids", title="Megève with kids: family things to do · Megève par cœur",
-          desc="Family things to do in Megève, Combloux, Demi-Quartier and Praz-sur-Arly: shows, story time, workshops, ice rink, Father Christmas, kids' activities. Updated every Thursday.",
+          desc="Family things to do in Megève, Combloux, Demi-Quartier, Praz-sur-Arly, Saint-Gervais and Saint-Nicolas-de-Véroce: shows, story time, workshops, ice rink, Father Christmas, kids' activities. Updated every Thursday.",
           h1="Megève <em>with kids</em>",
-          intro="Shows, story time, workshops, the ice rink, meeting Father Christmas: every family outing in Megève, Combloux, Demi-Quartier and Praz-sur-Arly.",
+          intro="Shows, story time, workshops, the ice rink, meeting Father Christmas: every family outing in Megève, Combloux, Demi-Quartier, Praz-sur-Arly, Saint-Gervais and Saint-Nicolas-de-Véroce.",
           faq=[("What to do in Megève with kids when not skiing?", 'The Palais ice rink, story time at the library, workshops at the tourist office, carriage rides, and <a href="/en/balades/">easy walks</a> such as the P\'tits Loups trail in Combloux.'),
                ("Do activities cost money?", 'Many are free: look for the “Free” tag on each event, or see <a href="/en/things-to-do/free/">free things to do</a>.'),
                ("And if it rains?", 'See <a href="/en/things-to-do/rainy-day/">rainy day ideas</a>.')])),
@@ -169,24 +169,24 @@ QF = [  # clé filtre, slug fr, slug en, données fr, données en
      dict(nav="☔ Quand il pleut", title="Que faire à Megève quand il pleut ? Activités à l'abri · Megève par cœur",
           desc="Que faire à Megève quand il pleut ou qu'il fait trop froid : expositions, spectacles, cinéma, patinoire, médiathèque, ateliers. Les sorties à l'abri à Megève et alentours.",
           h1="Megève <em>quand il pleut</em>",
-          intro="Expositions, spectacles, cinéma, patinoire, médiathèque, ateliers : les sorties à l'abri à Megève, Combloux, Demi-Quartier et Praz-sur-Arly.",
+          intro="Expositions, spectacles, cinéma, patinoire, médiathèque, ateliers : les sorties à l'abri à Megève, Combloux, Demi-Quartier, Praz-sur-Arly, Saint-Gervais et Saint-Nicolas-de-Véroce.",
           faq=[("Où aller à Megève par mauvais temps ?", "Le Palais (piscine, patinoire, auditorium, médiathèque) est le grand refuge des jours gris. Ajoutez les expositions, les spectacles de l'office de tourisme et les galeries d'art du village."),
                ("Comment savoir s'il va pleuvoir ou neiger ?", 'Notre page <a href="/meteo/">météo &amp; neige</a> donne la prévision sur 7 jours pour les quatre villages, au village et en altitude.')]),
      dict(nav="☔ Rainy day", title="Megève on a rainy day: indoor things to do · Megève par cœur",
           desc="Things to do in Megève when it rains or it's too cold: exhibitions, shows, cinema, ice rink, library, workshops. Indoor ideas in and around Megève.",
           h1="Megève <em>on a rainy day</em>",
-          intro="Exhibitions, shows, cinema, the ice rink, the library, workshops: indoor things to do in Megève, Combloux, Demi-Quartier and Praz-sur-Arly.",
+          intro="Exhibitions, shows, cinema, the ice rink, the library, workshops: indoor things to do in Megève, Combloux, Demi-Quartier, Praz-sur-Arly, Saint-Gervais and Saint-Nicolas-de-Véroce.",
           faq=[("Where to go in Megève in bad weather?", "Le Palais (swimming pool, ice rink, auditorium, library) is the go-to place on grey days. Add exhibitions, shows at the tourist office and the village art galleries."),
                ("How do I know if it will rain or snow?", 'Our <a href="/en/meteo/">snow &amp; weather</a> page gives the 7-day forecast for the four villages, in the village and up the mountain.')])),
     ("free", "gratuit", "free",
      dict(nav="🆓 Gratuit", title="Que faire gratuitement à Megève ? Sorties gratuites · Megève par cœur",
-          desc="Les sorties et animations gratuites à Megève, Combloux, Demi-Quartier et Praz-sur-Arly : marchés, concerts, contes, pots d'accueil, spectacles en plein air.",
+          desc="Les sorties et animations gratuites à Megève, Combloux, Demi-Quartier, Praz-sur-Arly, Saint-Gervais et Saint-Nicolas-de-Véroce : marchés, concerts, contes, pots d'accueil, spectacles en plein air.",
           h1="Megève <em>gratuit</em>",
           intro="Marchés, concerts, contes, pots d'accueil, spectacles en plein air, ateliers : tout ce qu'on peut faire sans dépenser un euro à Megève et alentours.",
           faq=[("Megève, c'est forcément cher ?", 'Non : une grande partie des animations sont gratuites, et les <a href="/balades/">balades balisées</a> aussi. Le Meg\'bus, la navette du village, est gratuit.'),
                ("Comment être sûr que c'est gratuit ?", "Nous repérons la mention « gratuit » ou « entrée libre » chez l'organisateur. Vérifiez sur le lien de l'événement : les conditions peuvent changer.")]),
      dict(nav="🆓 Free", title="Free things to do in Megève · Megève par cœur",
-          desc="Free events and activities in Megève, Combloux, Demi-Quartier and Praz-sur-Arly: markets, concerts, story time, welcome drinks, open-air shows.",
+          desc="Free events and activities in Megève, Combloux, Demi-Quartier, Praz-sur-Arly, Saint-Gervais and Saint-Nicolas-de-Véroce: markets, concerts, story time, welcome drinks, open-air shows.",
           h1="Megève <em>for free</em>",
           intro="Markets, concerts, story time, welcome drinks, open-air shows, workshops: everything you can do in and around Megève without spending a cent.",
           faq=[("Is Megève always expensive?", 'No: many events are free, and so are the <a href="/en/balades/">signposted walks</a>. The Meg\'bus village shuttle is free too.'),
@@ -213,7 +213,7 @@ def qf_pages():
             alt = f"/en/things-to-do/{sen}/" if lang == "fr" else f"/que-faire/{sfr}/"
             lab, all_ = TABS[lang]
             tabs = f'<button class="tab" aria-pressed="true" data-l="all">{all_}</button>' + "".join(
-                f'<button class="tab" aria-pressed="false" data-l="{v}">{v}</button>' for v in ["Megève", "Combloux", "Demi-Quartier", "Praz-sur-Arly"])
+                f'<button class="tab" aria-pressed="false" data-l="{v}">{v}</button>' for v in ["Megève", "Combloux", "Demi-Quartier", "Praz-sur-Arly", "Saint-Gervais", "Saint-Nicolas-de-Véroce"])
             nl = ("📬 Recevoir l'agenda chaque jeudi", "Tous les rendez-vous de la semaine dans ta boîte mail. Gratuit, sans pub.", "/#newsletter", "Je m'inscris")\
                 if lang == "fr" else ("📬 Get the events every Thursday", "This week's events in your inbox. Free, no ads.", "/en/#newsletter", "Sign me up")
             body = f'''<section class="box lift">
@@ -250,28 +250,28 @@ def qf_pages():
         cards += [f'<a class="qc alt" href="{h}"><b>{t}</b><span>{s}</span></a>' for h, t, s in more]
         if lang == "fr":
             t, de, h1, intro = ("Que faire à Megève ? Idées de sorties et agenda · Megève par cœur",
-                                "Que faire à Megève, Combloux, Demi-Quartier et Praz-sur-Arly : ce week-end, aujourd'hui, avec des enfants, quand il pleut, gratuitement. Idées de sorties et agenda complet.",
+                                "Que faire à Megève, Combloux, Demi-Quartier, Praz-sur-Arly, Saint-Gervais et Saint-Nicolas-de-Véroce : ce week-end, aujourd'hui, avec des enfants, quand il pleut, gratuitement. Idées de sorties et agenda complet.",
                                 "Que faire à <em>Megève</em> ?",
-                                "Ce week-end, aujourd'hui, avec des enfants, quand il pleut ou sans dépenser un euro : toutes nos idées de sorties à Megève, Combloux, Demi-Quartier et Praz-sur-Arly.")
+                                "Ce week-end, aujourd'hui, avec des enfants, quand il pleut ou sans dépenser un euro : toutes nos idées de sorties à Megève, Combloux, Demi-Quartier, Praz-sur-Arly, Saint-Gervais et Saint-Nicolas-de-Véroce.")
         else:
             t, de, h1, intro = ("Things to do in Megève: ideas and events · Megève par cœur",
-                                "Things to do in Megève, Combloux, Demi-Quartier and Praz-sur-Arly: this weekend, today, with kids, on a rainy day, for free. Ideas and the full events guide.",
+                                "Things to do in Megève, Combloux, Demi-Quartier, Praz-sur-Arly, Saint-Gervais and Saint-Nicolas-de-Véroce: this weekend, today, with kids, on a rainy day, for free. Ideas and the full events guide.",
                                 "Things to do in <em>Megève</em>",
-                                "This weekend, today, with kids, on a rainy day or without spending a cent: all our ideas in Megève, Combloux, Demi-Quartier and Praz-sur-Arly.")
+                                "This weekend, today, with kids, on a rainy day or without spending a cent: all our ideas in Megève, Combloux, Demi-Quartier, Praz-sur-Arly, Saint-Gervais and Saint-Nicolas-de-Véroce.")
         body = f'<div class="qgrid lift">{"".join(cards)}</div>'
         css = (".qgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px}"
                ".qc{display:flex;flex-direction:column;gap:6px;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;box-shadow:0 8px 24px rgba(10,20,40,.06)}"
                ".qc b{font-family:var(--display);font-weight:500;font-size:1.35rem}.qc span{color:var(--muted);font-size:.92rem}"
                ".qc:hover{border-color:var(--heart)}.qc.alt{background:var(--wool)}"
                "@media(max-width:860px){.qgrid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.qgrid{grid-template-columns:1fr}}")
-        write(path, page(lang, path, alt, t, H.escape(de), "📍 Megève · Combloux · Demi-Quartier · Praz-sur-Arly", h1, intro, body, css=css))
+        write(path, page(lang, path, alt, t, H.escape(de), "📍 Megève · Combloux · Demi-Quartier · Praz-sur-Arly · Saint-Gervais · Saint-Nicolas-de-Véroce", h1, intro, body, css=css))
 
 
 # =====================================================================  VENIR & SE DÉPLACER
 VENIR = {
  "fr": dict(
   title="Venir à Megève & se déplacer : parkings, navettes, train, aéroport · Megève par cœur",
-  desc="Comment venir à Megève, Combloux, Demi-Quartier et Praz-sur-Arly : voiture, train, bus et aéroport de Genève. Parkings de Megève, Meg'bus gratuit, navettes et bus entre les villages.",
+  desc="Comment venir à Megève, Combloux, Demi-Quartier, Praz-sur-Arly, Saint-Gervais et Saint-Nicolas-de-Véroce : voiture, train, bus et aéroport de Genève. Parkings de Megève, Meg'bus gratuit, navettes et bus entre les villages.",
   h1="Venir &amp; <em>se déplacer</em>",
   intro="Voiture, train, bus, avion : comment venir à Megève, puis se garer et circuler entre les villages sans prise de tête.",
   blocks=[
@@ -297,7 +297,7 @@ VENIR = {
          ("https://www.prazsurarly.com/", "Office de tourisme de Praz-sur-Arly"), ("https://www.auvergnerhonealpes.fr/", "Cars Région (lignes Y82, Y83)")]),
  "en": dict(
   title="Getting to Megève & around: car parks, shuttles, train, airport · Megève par cœur",
-  desc="How to get to Megève, Combloux, Demi-Quartier and Praz-sur-Arly: car, train, bus and Geneva airport. Megève car parks, the free Meg'bus, shuttles and buses between the villages.",
+  desc="How to get to Megève, Combloux, Demi-Quartier, Praz-sur-Arly, Saint-Gervais and Saint-Nicolas-de-Véroce: car, train, bus and Geneva airport. Megève car parks, the free Meg'bus, shuttles and buses between the villages.",
   h1="Getting here <em>&amp; around</em>",
   intro="Car, train, bus or plane: how to get to Megève, then park and get around the villages hassle-free.",
   blocks=[
@@ -334,16 +334,16 @@ def venir_pages():
 <section class="box"><h2>{"Liens utiles" if lang == "fr" else "Useful links"}</h2>{links}<p class="note">{d["note"]}</p></section>'''
         css = (".vgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.vb ul{margin:0;padding-left:20px}.vb li{margin:6px 0}"
                ".vb:last-child{grid-column:1/-1}@media(max-width:760px){.vgrid{grid-template-columns:1fr}}")
-        write(path, page(lang, path, alt, d["title"], H.escape(d["desc"]), "🧭 Megève · Combloux · Demi-Quartier · Praz-sur-Arly",
+        write(path, page(lang, path, alt, d["title"], H.escape(d["desc"]), "🧭 Megève · Combloux · Demi-Quartier · Praz-sur-Arly · Saint-Gervais · Saint-Nicolas-de-Véroce",
                          d["h1"], d["intro"], body, css=css))
 
 
 # =====================================================================  PROPOSER UN ÉVÉNEMENT
 PROP = {
  "fr": dict(title="Proposer un événement à l'agenda de Megève · Megève par cœur",
-            desc="Organisateur, association, commerçant : proposez votre événement à Megève, Combloux, Demi-Quartier ou Praz-sur-Arly pour l'agenda de Megève par cœur. Gratuit.",
+            desc="Organisateur, association, commerçant : proposez votre événement à Megève, Combloux, Demi-Quartier, Praz-sur-Arly, Saint-Gervais ou Saint-Nicolas-de-Véroce pour l'agenda de Megève par cœur. Gratuit.",
             h1="Proposer un <em>événement</em>",
-            intro="Vous organisez un concert, un marché, une expo, une animation à Megève, Combloux, Demi-Quartier ou Praz-sur-Arly ? Envoyez-le-nous : c'est gratuit, et chaque proposition est relue avant publication.",
+            intro="Vous organisez un concert, un marché, une expo, une animation à Megève, Combloux, Demi-Quartier, Praz-sur-Arly, Saint-Gervais ou Saint-Nicolas-de-Véroce ? Envoyez-le-nous : c'est gratuit, et chaque proposition est relue avant publication.",
             L=dict(t="Nom de l'événement", d="Date de début", d2="Date de fin (si plusieurs jours)", h="Horaire", hp="ex. 18h30",
                    lieu="Village", where="Lieu précis", wherep="ex. place de l'église, salle des fêtes…", x="Description",
                    xp="En deux ou trois phrases : de quoi s'agit-il, pour qui, gratuit ou payant ?", u="Lien vers plus d'infos (site, billetterie…)",
@@ -353,9 +353,9 @@ PROP = {
                    err="Oups, l'envoi n'a pas marché. Réessayez, ou écrivez-nous à bonjour@megeveparcoeur.fr.",
                    miss="Merci de remplir le nom, la date, le village, la description et votre e-mail, et de cocher la case.")),
  "en": dict(title="Submit an event to the Megève events guide · Megève par cœur",
-            desc="Organisers, associations, local businesses: submit your event in Megève, Combloux, Demi-Quartier or Praz-sur-Arly to the Megève par cœur events guide. Free.",
+            desc="Organisers, associations, local businesses: submit your event in Megève, Combloux, Demi-Quartier, Praz-sur-Arly, Saint-Gervais or Saint-Nicolas-de-Véroce to the Megève par cœur events guide. Free.",
             h1="Submit an <em>event</em>",
-            intro="Organising a concert, market, exhibition or activity in Megève, Combloux, Demi-Quartier or Praz-sur-Arly? Send it to us: it's free, and every submission is reviewed before publication.",
+            intro="Organising a concert, market, exhibition or activity in Megève, Combloux, Demi-Quartier, Praz-sur-Arly, Saint-Gervais or Saint-Nicolas-de-Véroce? Send it to us: it's free, and every submission is reviewed before publication.",
             L=dict(t="Event name", d="Start date", d2="End date (if several days)", h="Time", hp="e.g. 6:30pm",
                    lieu="Village", where="Exact place", wherep="e.g. church square, village hall…", x="Description",
                    xp="Two or three sentences: what is it, who is it for, free or paid?", u="Link for more info (website, tickets…)",
@@ -371,7 +371,7 @@ def prop_pages():
     for lang in ("fr", "en"):
         d = PROP[lang]; L = d["L"]
         path, alt = ("/proposer/", "/en/submit-event/") if lang == "fr" else ("/en/submit-event/", "/proposer/")
-        opts = "".join(f"<option>{v}</option>" for v in ["Megève", "Combloux", "Demi-Quartier", "Praz-sur-Arly"])
+        opts = "".join(f"<option>{v}</option>" for v in ["Megève", "Combloux", "Demi-Quartier", "Praz-sur-Arly", "Saint-Gervais", "Saint-Nicolas-de-Véroce"])
         body = f'''<section class="box lift">
 <form id="pr-form" novalidate>
   <div class="g">

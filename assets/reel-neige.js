@@ -19,7 +19,7 @@
   if (!TOK && !get("mpc_reel_btn")) return;
 
   const OWNER = "vincentdutheil", REPO = "megeveparcoeur", BRANCH = "main", SITE = "https://www.megeveparcoeur.fr";
-  const HOME = ["Megève", "Combloux", "Demi-Quartier", "Praz-sur-Arly"];
+  const HOME = ["Megève", "Combloux", "Demi-Quartier", "Praz-sur-Arly", "Saint-Gervais", "Saint-Nicolas-de-Véroce"];
   const TAGS = ["megeve_officiel", "skimegeve", "megeve_afterski", "lepalaismegeve", "comblouxtourisme", "esfcombloux", "comblouxparcoeur"];
   const LOCATION = "24274852196"; // Megève (instagram/lieu-megeve.json)
   const W = 1080, H = 1920, FPS = 30, DUR = 15, NF = FPS * DUR;
@@ -302,7 +302,7 @@
       L.push("", `Pas de nouvelle neige annoncée d'ici le ${dLong(d.au)}… on croise les doigts pour la suite ! 🤞`, "", "Et vous, vous montez quand ? ⛷️");
     }
     L.push("", "🎵 Megève c'est le rêve – Akhilleus", "👉 Le classement mis à jour en continu sur megeveparcoeur.fr/meteo (lien en bio)",
-      "📍 Megève · Combloux · Demi-Quartier · Praz-sur-Arly", "", "#megeve #combloux #prazsurarly #demiquartier #neige #ski #poudreuse #hautesavoie #montblanc #alpes");
+      "📍 Megève · Combloux · Demi-Quartier · Praz-sur-Arly · Saint-Gervais · Saint-Nicolas-de-Véroce", "", "#megeve #combloux #prazsurarly #saintgervais #demiquartier #neige #ski #poudreuse #hautesavoie #montblanc #alpes");
     return L.join("\n");
   }
 

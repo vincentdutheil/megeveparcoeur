@@ -139,7 +139,7 @@ TR_JS = ("const TT=" + _json.dumps(PHOTOS, ensure_ascii=False) + ",CT=" + _json.
 NL_EN = '''<div class="nl" id="newsletter">
   <div><div class="kicker" style="color:#f3c27a">📬 Every Thursday</div>
     <h2>This week's events by email</h2>
-    <p>Every event in Megève, Combloux, Demi-Quartier and Praz, in your inbox on Thursdays. Free, no ads, one-click unsubscribe. (The email is in French.)</p></div>
+    <p>Every event in Megève, Combloux, Demi-Quartier, Praz, Saint-Gervais and Saint-Nicolas, in your inbox on Thursdays. Free, no ads, one-click unsubscribe. (The email is in French.)</p></div>
   <form id="nl-form" novalidate>
     <div class="row"><input type="email" name="email" required autocomplete="email" placeholder="you@email.com" aria-label="Email"><button type="submit">Sign me up</button></div>
     <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -149,10 +149,10 @@ NL_EN = '''<div class="nl" id="newsletter">
 </div>'''
 
 HOME = [
-    ('<title>Megève par cœur · Agenda, météo, webcams de Megève, Combloux, Demi-Quartier, Praz-sur-Arly</title>',
-     "<title>Megève par cœur · What's on, snow, webcams in Megève, Combloux, Demi-Quartier, Praz-sur-Arly</title>"),
-    ('''content="Que faire à Megève ce week-end ? L'agenda le plus complet de Megève, Combloux, Demi-Quartier et Praz-sur-Arly : marchés, concerts, spectacles, sorties enfants, mis à jour chaque jeudi. Plus météo, neige et webcams."''',
-     '''content="What's on in Megève this weekend? The most complete events guide for Megève, Combloux, Demi-Quartier and Praz-sur-Arly: markets, concerts, shows, kids' activities, updated every Thursday. Plus snow forecast, webcams, walks and a map."'''),
+    ('<title>Megève par cœur · Agenda, météo, webcams de Megève, Combloux, Demi-Quartier, Praz-sur-Arly, Saint-Gervais, Saint-Nicolas-de-Véroce</title>',
+     "<title>Megève par cœur · What's on, snow, webcams in Megève, Combloux, Demi-Quartier, Praz-sur-Arly, Saint-Gervais, Saint-Nicolas-de-Véroce</title>"),
+    ('''content="Que faire à Megève ce week-end ? L'agenda le plus complet de Megève, Combloux, Demi-Quartier, Praz-sur-Arly, Saint-Gervais et Saint-Nicolas-de-Véroce : marchés, concerts, spectacles, sorties enfants, mis à jour chaque jeudi. Plus météo, neige et webcams."''',
+     '''content="What's on in Megève this weekend? The most complete events guide for Megève, Combloux, Demi-Quartier, Praz-sur-Arly, Saint-Gervais and Saint-Nicolas-de-Véroce: markets, concerts, shows, kids' activities, updated every Thursday. Plus snow forecast, webcams, walks and a map."'''),
     ('<span class="sub">Agenda, neige &amp; bons plans à Megève et alentours</span>', '<span class="sub">What\'s on, snow &amp; local tips in Megève and around</span>'),
     ('<div class="kicker">Megève &amp; ses alentours</div>', '<div class="kicker">Megève &amp; around</div>'),
     ('<p>Pour les amoureux de Megève : la région en randonnée, à vélo, à ski ou en trail, et les bons moments du village, saison après saison.</p>',
@@ -183,14 +183,14 @@ HOME = [
     ("<p class=\"note\">Touchez une photo pour l'agrandir.</p>", '<p class="note">Tap a photo to enlarge it.</p>'),
     ('<div class="kicker">Vos photos</div>', '<div class="kicker">Your photos</div>'),
     ('<h2>Megève vue par vous</h2>', '<h2>Megève through your eyes</h2>'),
-    ('<p>Partagez vos plus belles photos de Megève, Combloux, Demi-Quartier ou Praz avec <b>#megeveparcoeur</b> ou en identifiant <b>@megeveparcoeur</b> : chaque semaine, nos coups de cœur sont publiés ici et sur Instagram, avec votre nom.</p>',
-     '<p>Share your best photos of Megève, Combloux, Demi-Quartier or Praz with <b>#megeveparcoeur</b> or by tagging <b>@megeveparcoeur</b>: every week, our favourites are featured here and on Instagram, with your name.</p>'),
+    ('<p>Partagez vos plus belles photos de Megève, Combloux, Demi-Quartier, Praz, Saint-Gervais ou Saint-Nicolas avec <b>#megeveparcoeur</b> ou en identifiant <b>@megeveparcoeur</b> : chaque semaine, nos coups de cœur sont publiés ici et sur Instagram, avec votre nom.</p>',
+     '<p>Share your best photos of Megève, Combloux, Demi-Quartier, Praz, Saint-Gervais or Saint-Nicolas with <b>#megeveparcoeur</b> or by tagging <b>@megeveparcoeur</b>: every week, our favourites are featured here and on Instagram, with your name.</p>'),
     ('>📷 Partager sur Instagram</a>', '>📷 Share on Instagram</a>'),
     ('Les premières photos de la communauté arrivent bientôt. La vôtre sera peut-être la première ✨',
      'The first community photos are coming soon. Yours could be the first ✨'),
     ('<h2>L\'agenda de Megève</h2>', "<h2>What's on in Megève</h2>"),
-    ('<p>Les temps forts de Megève et des villages voisins : Combloux, Demi-Quartier et Praz-sur-Arly. Dates sous réserve : vérifiez sur le lien de chaque événement avant de venir.</p>',
-     '<p>The highlights of Megève and the neighbouring villages: Combloux, Demi-Quartier and Praz-sur-Arly. Dates may change: please check the link of each event before you go.</p>'),
+    ('<p>Les temps forts de Megève et des villages voisins : Combloux, Demi-Quartier, Praz-sur-Arly, Saint-Gervais et Saint-Nicolas-de-Véroce. Dates sous réserve : vérifiez sur le lien de chaque événement avant de venir.</p>',
+     '<p>The highlights of Megève and the neighbouring villages: Combloux, Demi-Quartier, Praz-sur-Arly, Saint-Gervais and Saint-Nicolas-de-Véroce. Dates may change: please check the link of each event before you go.</p>'),
     ('aria-label="Filtrer par village"', 'aria-label="Filter by village"'),
     ('data-l="all">Tout</button>', 'data-l="all">All</button>'),
     ('aria-label="Filtres rapides"', 'aria-label="Quick filters"'),
@@ -240,10 +240,10 @@ def home_special(html):
 
 # ---------------------------------------------------------------- météo
 METEO = [
-    ('<title>Météo & neige · Megève, Combloux, Demi-Quartier, Praz-sur-Arly · Megève par cœur</title>',
-     '<title>Snow & weather · Megève, Combloux, Demi-Quartier, Praz-sur-Arly · Megève par cœur</title>'),
-    ('content="Météo, hauteur de neige et prévisions de chutes de neige à Megève, Combloux, Demi-Quartier et Praz-sur-Arly, au village et en altitude."',
-     'content="Weather, snow depth and snowfall forecast for Megève, Combloux, Demi-Quartier and Praz-sur-Arly, in the village and up the mountain."'),
+    ('<title>Météo & neige · Megève, Combloux, Demi-Quartier, Praz-sur-Arly, Saint-Gervais, Saint-Nicolas-de-Véroce · Megève par cœur</title>',
+     '<title>Snow & weather · Megève, Combloux, Demi-Quartier, Praz-sur-Arly, Saint-Gervais, Saint-Nicolas-de-Véroce · Megève par cœur</title>'),
+    ('content="Météo, hauteur de neige et prévisions de chutes de neige à Megève, Combloux, Demi-Quartier, Praz-sur-Arly, Saint-Gervais et Saint-Nicolas-de-Véroce, au village et en altitude."',
+     'content="Weather, snow depth and snowfall forecast for Megève, Combloux, Demi-Quartier, Praz-sur-Arly, Saint-Gervais and Saint-Nicolas-de-Véroce, in the village and up the mountain."'),
     ('<h1>Météo &amp; <em>neige</em></h1>', '<h1>Snow &amp; <em>weather</em></h1>'),
     ("<p>Le temps qu'il fait, la neige au sol et les chutes de neige prévues sur 7 jours, au village ou en altitude.</p>",
      '<p>The weather now, the snow on the ground and the snowfall expected over the next 7 days, in the village or up the mountain.</p>'),
@@ -258,7 +258,7 @@ METEO = [
     (", mises à jour plusieurs fois par jour. Elles peuvent différer de l'enneigement mesuré sur les pistes : pour l'ouverture des pistes et les bulletins officiels, consultez",
      ', updated several times a day. They may differ from the snow measured on the slopes: for slope openings and official reports, see'),
     ('>Météo-France montagne</a> et les offices de tourisme de', '>Météo-France mountain</a> and the tourist offices of'),
-    ('>Combloux</a> et <a href="https://www.prazsurarly.com/"', '>Combloux</a> and <a href="https://www.prazsurarly.com/"'),
+    ('>Praz-sur-Arly</a> et <a href="https://www.saintgervais.com/"', '>Praz-sur-Arly</a> and <a href="https://www.saintgervais.com/"'),
     (">L'agenda de Megève &amp; alentours</a>", ">What's on in Megève &amp; around</a>"),
     ('· Données météo :', '· Weather data:'),
     ('"Ensoleillé"', '"Sunny"'), ('"Plutôt ensoleillé"', '"Mostly sunny"'), ('"Éclaircies"', '"Sunny spells"'),
@@ -488,8 +488,8 @@ GALERIE_ONLY = [
     ('content="Les photos de Megève au fil des saisons : panoramas, balades, événements du village, et vos plus belles photos partagées avec @megeveparcoeur."',
      'content="Photos of Megève through the seasons: views, walks, village events, and your best photos shared with @megeveparcoeur."'),
     ('<h1>Megève <span class="h">en images</span></h1>', '<h1>Megève <span class="h">in pictures</span></h1>'),
-    ('<p>Les photos et petits films de Vincent, et les vôtres : Megève, Combloux, Demi-Quartier et Praz-sur-Arly au fil des saisons.</p>',
-     "<p>Vincent's photos and short films, and yours: Megève, Combloux, Demi-Quartier and Praz-sur-Arly through the seasons.</p>"),
+    ('<p>Les photos et petits films de Vincent, et les vôtres : Megève, Combloux, Demi-Quartier, Praz-sur-Arly, Saint-Gervais et Saint-Nicolas-de-Véroce au fil des saisons.</p>',
+     "<p>Vincent's photos and short films, and yours: Megève, Combloux, Demi-Quartier, Praz-sur-Arly, Saint-Gervais and Saint-Nicolas-de-Véroce through the seasons.</p>"),
 ]
 
 PAGES = [

@@ -50,7 +50,7 @@ function filtered(q) {
     q === "free" ? isFree(e) : q === "kids" ? isKids(e) : q === "rain" ? isRain(e) : true))
     .sort((x, y) => (x.always ? 1 : 0) - (y.always ? 1 : 0) || x.d.localeCompare(y.d));
 }
-const CP = { "Megève": "74120", "Demi-Quartier": "74120", "Praz-sur-Arly": "74120", "Combloux": "74920" };
+const CP = { "Megève": "74120", "Demi-Quartier": "74120", "Praz-sur-Arly": "74120", "Combloux": "74920", "Saint-Gervais": "74170", "Saint-Nicolas-de-Véroce": "74170" };
 const T = {
   fr: { months: ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"],
         mc: ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."],

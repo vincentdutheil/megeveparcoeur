@@ -6,7 +6,7 @@
 const SITE = "https://www.megeveparcoeur.fr";
 const MC = ["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
 const JOURS = ["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
-const COL = { "Megève": "#1f3d7a", "Combloux": "#2f5a44", "Demi-Quartier": "#5b4a86", "Praz-sur-Arly": "#8a5a24" };
+const COL = { "Megève": "#1f3d7a", "Combloux": "#2f5a44", "Demi-Quartier": "#5b4a86", "Praz-sur-Arly": "#8a5a24", "Saint-Gervais": "#2a6f97", "Saint-Nicolas-de-Véroce": "#9b3d5a" };
 const esc = s => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 const pad = n => String(n).padStart(2, "0");
 function parisToday() { const p = new Intl.DateTimeFormat("fr-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); return p; }
@@ -19,7 +19,9 @@ const VIL = [
   { n: "Megève", lat: 45.8567, lon: 6.6175, v: 1113, a: 1850 },
   { n: "Combloux", lat: 45.8966, lon: 6.6417, v: 1000, a: 1850 },
   { n: "Demi-Quartier", lat: 45.8760, lon: 6.6260, v: 1050, a: 1830 },
-  { n: "Praz-sur-Arly", lat: 45.8375, lon: 6.5719, v: 1036, a: 1830 }
+  { n: "Praz-sur-Arly", lat: 45.8375, lon: 6.5719, v: 1036, a: 1830 },
+  { n: "Saint-Gervais", lat: 45.8920, lon: 6.7128, v: 820, a: 1800 },
+  { n: "Saint-Nicolas-de-Véroce", lat: 45.8565, lon: 6.7225, v: 1150, a: 1850 }
 ];
 const WI = c => c === 0 ? "☀️" : c <= 2 ? "🌤️" : c === 3 ? "☁️" : c <= 48 ? "🌫️" : c <= 67 ? "🌧️" : c <= 77 ? "🌨️" : c <= 82 ? "🌦️" : c <= 86 ? "🌨️" : "⛈️";
 async function meteoZone(z) {
@@ -105,7 +107,7 @@ function build(agenda, start, M) {
     <img src="${SITE}/img/icon-192.png" width="56" height="56" alt="Megève par cœur" style="border-radius:12px;display:block">
     <div style="font:700 12px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#f3c27a;margin-top:16px">L'agenda de la semaine</div>
     <div style="font:28px/1.15 Georgia,serif;color:#ffffff;margin-top:6px">Megève &amp; alentours</div>
-    <div style="font:15px Arial,sans-serif;color:#cfe0f7;margin-top:6px">${period} · Megève, Combloux, Demi-Quartier, Praz-sur-Arly</div>
+    <div style="font:15px Arial,sans-serif;color:#cfe0f7;margin-top:6px">${period} · Megève, Combloux, Demi-Quartier, Praz-sur-Arly, Saint-Gervais, Saint-Nicolas-de-Véroce</div>
   </td></tr>
   ${meteoBlock(M)}
   <tr><td style="background:#f1f4f9;padding:4px 18px 10px">
@@ -142,7 +144,7 @@ module.exports = async (req, res) => {
     const c = await fetch("https://api.brevo.com/v3/emailCampaigns", { method: "POST", headers: H, body: JSON.stringify({
       name: "TEST délivrabilité " + new Date().toISOString(), subject: mail.subject, sender: { name: "Megève par cœur", email: from },
       htmlContent: mail.html, inlineImageActivation: false, replyTo: from,
-      previewText: "Marchés, spectacles, sorties en famille, et le point météo & neige : tout ce qui se passe cette semaine à Megève, Combloux, Demi-Quartier et Praz." }) });
+      previewText: "Marchés, spectacles, sorties en famille, et le point météo & neige : tout ce qui se passe cette semaine à Megève, Combloux, Demi-Quartier, Praz, Saint-Gervais et Saint-Nicolas." }) });
     res.setHeader("Content-Type", "text/plain; charset=utf-8");
     if (!c.ok) { res.statusCode = 502; return res.end("échec création : " + (await c.text()).slice(0, 300)); }
     const { id } = await c.json();
@@ -174,7 +176,7 @@ module.exports = async (req, res) => {
     name: "Agenda " + start, subject: mail.subject, sender: { name: "Megève par cœur", email: process.env.SENDER_EMAIL || "bonjour@megeveparcoeur.fr" },
     htmlContent: mail.html, recipients: { listIds: [list] }, inlineImageActivation: false,
     replyTo: process.env.SENDER_EMAIL || "bonjour@megeveparcoeur.fr",
-    previewText: "Marchés, spectacles, sorties en famille, et le point météo & neige : tout ce qui se passe cette semaine à Megève, Combloux, Demi-Quartier et Praz." }) });
+    previewText: "Marchés, spectacles, sorties en famille, et le point météo & neige : tout ce qui se passe cette semaine à Megève, Combloux, Demi-Quartier, Praz, Saint-Gervais et Saint-Nicolas." }) });
   if (!c.ok) { res.statusCode = 502; return res.end("create failed: " + (await c.text()).slice(0, 300)); }
   const { id } = await c.json();
   const s = await fetch(`https://api.brevo.com/v3/emailCampaigns/${id}/sendNow`, { method: "POST", headers: H });

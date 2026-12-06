@@ -16,7 +16,7 @@ from playwright.sync_api import sync_playwright
 from PIL import Image
 
 R = pathlib.Path(__file__).resolve().parent.parent
-HOME = {"Megève", "Combloux", "Demi-Quartier", "Praz-sur-Arly"}
+HOME = {"Megève", "Combloux", "Demi-Quartier", "Praz-sur-Arly", "Saint-Gervais", "Saint-Nicolas-de-Véroce"}
 
 
 def page(c, H, shown=None):

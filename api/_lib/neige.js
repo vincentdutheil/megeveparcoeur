@@ -3,7 +3,7 @@
 // Données Open-Meteo (gratuites, sans clé), interrogées côté serveur ; réponse mise en cache 30 min.
 const P = [
   ["Megève", 45.857, 6.617, 1500], ["Combloux", 45.893, 6.640, 1400], ["Praz-sur-Arly", 45.837, 6.571, 1400],
-  ["Demi-Quartier", 45.875, 6.632, 1350], ["Cordon", 45.920, 6.600, 1300], ["Saint-Gervais", 45.910, 6.690, 1500],
+  ["Demi-Quartier", 45.875, 6.632, 1350], ["Cordon", 45.920, 6.600, 1300], ["Saint-Gervais", 45.885, 6.704, 1500], ["Saint-Nicolas-de-Véroce", 45.851, 6.722, 1700],
   ["Les Houches", 45.892, 6.800, 1500], ["Les Contamines", 45.812, 6.727, 1600], ["La Giettaz", 45.858, 6.495, 1400],
   ["N.-D.-de-Bellecombe", 45.800, 6.520, 1500], ["Les Saisies", 45.762, 6.531, 1650], ["La Clusaz", 45.903, 6.424, 1600],
   ["Chamonix", 45.923, 6.870, 1800],

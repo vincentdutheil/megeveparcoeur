@@ -529,17 +529,6 @@
  {
   "d": "2026-12-05",
   "d2": "2026-12-06",
-  "lieu": "Megève",
-  "cat": "Ski",
-  "t": "Préouverture du domaine skiable",
-  "x": "Ouverture partielle le week-end, selon l'enneigement.",
-  "u": "https://www.haute-savoie-tourisme.org/services/transport/navettes/4978672-megeve-domaine-skiable",
-  "t_en": "Ski area pre-opening",
-  "x_en": "Partial opening at weekends, depending on snow."
- },
- {
-  "d": "2026-12-05",
-  "d2": "2026-12-06",
   "h": "10h–19h",
   "lieu": "Megève",
   "cat": "Culture",
@@ -729,6 +718,18 @@
   "indoor": true
  },
  {
+  "d": "2026-12-10",
+  "h": "8h–13h",
+  "lieu": "Saint-Gervais",
+  "cat": "Marché",
+  "t": "Marché de Saint-Gervais",
+  "x": "Le marché du jeudi matin sur la promenade du Mont-Blanc : miel, fromages, confitures des petits producteurs de montagne, mais aussi fruits, légumes, poisson et artisanat.",
+  "u": "https://www.saintgervais.com/jai-envie/evenement-et-animation/agenda/marche-de-saint-gervais-saint-gervais-les-bains-fr-4247555/",
+  "free": true,
+  "t_en": "Saint-Gervais market",
+  "x_en": "The Thursday morning market on the Promenade du Mont-Blanc: honey, cheese and jams from small mountain producers, plus fruit and veg, fish and crafts."
+ },
+ {
   "d": "2026-12-11",
   "d2": "2027-03-07",
   "h": "15h–18h",
@@ -766,6 +767,19 @@
   "indoor": true
  },
  {
+  "d": "2026-12-11",
+  "h": "18h30",
+  "lieu": "Saint-Gervais",
+  "cat": "Expo",
+  "t": "Vernissage de l'exposition « Ostoya, au-delà du réel »",
+  "x": "Ouverture de l'exposition d'hiver de La Cure : les paysages et les recherches sur la forme du peintre Ostoya, des années 1970 à 2020, prêtés par des collectionneurs privés.",
+  "u": "https://www.saintgervais.com/jai-envie/evenement-et-animation/agenda/vernissage-exposition-ostoya-au-dela-du-reel-saint-gervais-les-bains-fr-6932595/",
+  "free": true,
+  "indoor": true,
+  "t_en": "Opening of the Ostoya exhibition",
+  "x_en": "Opening night of La Cure's winter exhibition: landscapes and experiments with form by the painter Ostoya, from the 1970s to 2020, on loan from private collections."
+ },
+ {
   "d": "2026-12-12",
   "lieu": "Megève",
   "cat": "Ski",
@@ -774,6 +788,18 @@
   "u": "https://www.haute-savoie-tourisme.org/services/transport/navettes/4978672-megeve-domaine-skiable",
   "t_en": "Slopes opening gradually",
   "x_en": "Partial opening every day until 18 December, depending on snow."
+ },
+ {
+  "d": "2026-12-12",
+  "h": "10h–16h",
+  "lieu": "Saint-Gervais",
+  "cat": "Ski",
+  "t": "Ouverture de La Folie Douce Saint-Gervais/Megève",
+  "x": "La Folie Douce lance sa saison au sommet du télésiège du Mont-Joux : déjeuner, musique live et après-ski face au Mont-Blanc. Accès à ski uniquement.",
+  "u": "https://www.saintgervais.com/jai-envie/evenement-et-animation/agenda/opening-la-folie-douce-saint-gervais-megeve-saint-gervais-les-bains-fr-6894433/",
+  "free": true,
+  "t_en": "La Folie Douce Saint-Gervais/Megève opening",
+  "x_en": "La Folie Douce kicks off its season at the top of the Mont-Joux chairlift: lunch, live music and après-ski facing Mont Blanc. Access on skis only."
  },
  {
   "d": "2026-12-12",
@@ -800,6 +826,19 @@
   "free": true,
   "kids": true,
   "indoor": true
+ },
+ {
+  "d": "2026-12-12",
+  "h": "14h",
+  "lieu": "Saint-Gervais",
+  "cat": "Noël",
+  "t": "Arrivée du Père Noël au Parc thermal",
+  "x": "Le Père Noël arrive au Parc thermal : tours de petit train à ses côtés, friandises, et crêpes, chocolat chaud et vin chaud offerts.",
+  "u": "https://www.saintgervais.com/jai-envie/evenement-et-animation/agenda/arrivee-du-pere-noel-au-parc-thermal-saint-gervais-les-bains-fr-6865989/",
+  "free": true,
+  "kids": true,
+  "t_en": "Father Christmas arrives at the Parc Thermal",
+  "x_en": "Father Christmas comes to the Parc Thermal: little-train rides with him, sweets, and free crêpes, hot chocolate and mulled wine."
  },
  {
   "d": "2026-12-12",
@@ -864,6 +903,18 @@
   "free": true,
   "kids": true,
   "indoor": true
+ },
+ {
+  "d": "2026-12-17",
+  "h": "8h–13h",
+  "lieu": "Saint-Gervais",
+  "cat": "Marché",
+  "t": "Marché de Saint-Gervais",
+  "x": "Le marché du jeudi matin sur la promenade du Mont-Blanc : miel, fromages, confitures des petits producteurs de montagne, mais aussi fruits, légumes, poisson et artisanat.",
+  "u": "https://www.saintgervais.com/jai-envie/evenement-et-animation/agenda/marche-de-saint-gervais-saint-gervais-les-bains-fr-4247555/",
+  "free": true,
+  "t_en": "Saint-Gervais market",
+  "x_en": "The Thursday morning market on the Promenade du Mont-Blanc: honey, cheese and jams from small mountain producers, plus fruit and veg, fish and crafts."
  },
  {
   "d": "2026-12-18",
@@ -975,6 +1026,20 @@
  },
  {
   "d": "2026-12-19",
+  "d2": "2026-12-20",
+  "h": "10h–18h (dim. 17h)",
+  "lieu": "Saint-Gervais",
+  "cat": "Noël",
+  "t": "Marché de Noël de Saint-Gervais",
+  "x": "Les chalets du marché de Noël s'installent sur la promenade du Mont-Blanc : idées cadeaux, artisans et gourmandises.",
+  "u": "https://hautesavoiemontblanc-tourisme.com/en/offers/christmas-market-in-saint-gervais-mont-blanc-saint-gervais-les-bains-en-6114671/",
+  "free": true,
+  "kids": true,
+  "t_en": "Saint-Gervais Christmas market",
+  "x_en": "Christmas market chalets along the Promenade du Mont-Blanc: gift ideas, local makers and treats."
+ },
+ {
+  "d": "2026-12-19",
   "d2": "2027-03-27",
   "h": "14h–16h",
   "lieu": "Megève",
@@ -1028,6 +1093,19 @@
  },
  {
   "d": "2026-12-19",
+  "h": "20h30",
+  "lieu": "Saint-Gervais",
+  "cat": "Spectacle",
+  "t": "Christophe Alévêque : Revue de presse",
+  "x": "L'humoriste passe l'actualité au crible dans son seul-en-scène, au Théâtre Montjoie.",
+  "u": "https://www.fnacspectacles.com/event/christophe-aleveque-revue-de-presse-theatre-de-montjoie-st-gervais-les-bains-21965737/",
+  "free": false,
+  "indoor": true,
+  "t_en": "Christophe Alévêque: Revue de presse",
+  "x_en": "The comedian takes apart the news in his one-man show at the Théâtre Montjoie (in French)."
+ },
+ {
+  "d": "2026-12-19",
   "d2": "2027-03-21",
   "h": "8h30–18h30",
   "lieu": "Combloux",
@@ -1064,6 +1142,19 @@
   "indoor": true,
   "t_en": "Christmas concert by the Combloux Harmonicas",
   "x_en": "Christmas carols and popular tunes in Sainte-Marie-Madeleine church with the Harmonicas de Combloux group."
+ },
+ {
+  "d": "2026-12-20",
+  "h": "17h30–19h30",
+  "lieu": "Saint-Gervais",
+  "cat": "Noël",
+  "t": "Mini-ferme et déambulation d'alpagas",
+  "x": "Une mini-ferme et des alpagas en balade sur la promenade du Mont-Blanc, pour un joli moment de Noël en famille.",
+  "u": "https://hautesavoiemontblanc-tourisme.com/offres/noel-a-st-gervais-mini-ferme-et-deambulations-dalpagas-saint-gervais-les-bains-fr-6938733/",
+  "free": true,
+  "kids": true,
+  "t_en": "Mini farm and alpaca parade",
+  "x_en": "A mini farm and alpacas strolling along the Promenade du Mont-Blanc: a lovely Christmas moment for families."
  },
  {
   "d": "2026-12-20",
@@ -1453,6 +1544,20 @@
  },
  {
   "d": "2026-12-23",
+  "d2": "2026-12-31",
+  "h": "17h–22h",
+  "lieu": "Saint-Gervais",
+  "cat": "Noël",
+  "t": "Lumières Saint-Gervais Mont-Blanc",
+  "x": "Chaque soir, le centre du village s'habille d'installations lumineuses et sonores, à découvrir en flânant au pied du Mont-Blanc.",
+  "u": "https://hautesavoiemontblanc-tourisme.com/offres/lumieres-saint-gervais-mont-blanc-saint-gervais-les-bains-fr-6016344/",
+  "free": true,
+  "kids": true,
+  "t_en": "Saint-Gervais Mont-Blanc Festival of Lights",
+  "x_en": "Every evening the village centre is dressed in light and sound installations, to enjoy on a stroll at the foot of Mont Blanc."
+ },
+ {
+  "d": "2026-12-23",
   "d2": "2027-03-17",
   "h": "18h",
   "lieu": "Combloux",
@@ -1603,6 +1708,18 @@
   "t_en": "Ski patroller for a day (Thursdays)",
   "x_en": "On Thursday mornings, tour the ski area with the ski patrol before opening. Free, from 3rd-star level, sign up the day before.",
   "free": true
+ },
+ {
+  "d": "2026-12-24",
+  "h": "8h–13h",
+  "lieu": "Saint-Gervais",
+  "cat": "Marché",
+  "t": "Marché de Saint-Gervais",
+  "x": "Le marché du jeudi matin sur la promenade du Mont-Blanc : miel, fromages, confitures des petits producteurs de montagne, mais aussi fruits, légumes, poisson et artisanat.",
+  "u": "https://www.saintgervais.com/jai-envie/evenement-et-animation/agenda/marche-de-saint-gervais-saint-gervais-les-bains-fr-4247555/",
+  "free": true,
+  "t_en": "Saint-Gervais market",
+  "x_en": "The Thursday morning market on the Promenade du Mont-Blanc: honey, cheese and jams from small mountain producers, plus fruit and veg, fish and crafts."
  },
  {
   "d": "2026-12-25",
@@ -1893,6 +2010,19 @@
  },
  {
   "d": "2026-12-30",
+  "h": "20h30",
+  "lieu": "Saint-Gervais",
+  "cat": "Spectacle",
+  "t": "Charge mentale, sauve qui peut !",
+  "x": "Une comédie sur la charge mentale, au Théâtre Montjoie.",
+  "u": "https://www.fnacspectacles.com/city/st-gervais-les-bains-3908/",
+  "free": false,
+  "indoor": true,
+  "t_en": "Charge mentale, sauve qui peut!",
+  "x_en": "A comedy about the mental load, at the Théâtre Montjoie (in French)."
+ },
+ {
+  "d": "2026-12-30",
   "d2": "2027-03-24",
   "h": "8h30–13h",
   "lieu": "Praz-sur-Arly",
@@ -1963,6 +2093,18 @@
   "x_en": "Open-air New Year's Eve party on the church square with DJ and bar."
  },
  {
+  "d": "2026-12-31",
+  "h": "8h–13h",
+  "lieu": "Saint-Gervais",
+  "cat": "Marché",
+  "t": "Marché de Saint-Gervais",
+  "x": "Le marché du jeudi matin sur la promenade du Mont-Blanc : miel, fromages, confitures des petits producteurs de montagne, mais aussi fruits, légumes, poisson et artisanat.",
+  "u": "https://www.saintgervais.com/jai-envie/evenement-et-animation/agenda/marche-de-saint-gervais-saint-gervais-les-bains-fr-4247555/",
+  "free": true,
+  "t_en": "Saint-Gervais market",
+  "x_en": "The Thursday morning market on the Promenade du Mont-Blanc: honey, cheese and jams from small mountain producers, plus fruit and veg, fish and crafts."
+ },
+ {
   "d": "2027-01-04",
   "d2": "2027-02-01",
   "h": "18h",
@@ -2002,6 +2144,18 @@
   "indoor": true,
   "t_en": "Glowing nights at the spa pools (Wednesdays)",
   "x_en": "Evenings at the Palais spa with light shows around the 32–34 °C pools and a view of the stars. Included in entry."
+ },
+ {
+  "d": "2027-01-07",
+  "h": "8h–13h",
+  "lieu": "Saint-Gervais",
+  "cat": "Marché",
+  "t": "Marché de Saint-Gervais",
+  "x": "Le marché du jeudi matin sur la promenade du Mont-Blanc : miel, fromages, confitures des petits producteurs de montagne, mais aussi fruits, légumes, poisson et artisanat.",
+  "u": "https://www.saintgervais.com/jai-envie/evenement-et-animation/agenda/marche-de-saint-gervais-saint-gervais-les-bains-fr-4247555/",
+  "free": true,
+  "t_en": "Saint-Gervais market",
+  "x_en": "The Thursday morning market on the Promenade du Mont-Blanc: honey, cheese and jams from small mountain producers, plus fruit and veg, fish and crafts."
  },
  {
   "d": "2027-01-08",
@@ -2100,6 +2254,18 @@
   "indoor": true
  },
  {
+  "d": "2027-01-14",
+  "h": "8h–13h",
+  "lieu": "Saint-Gervais",
+  "cat": "Marché",
+  "t": "Marché de Saint-Gervais",
+  "x": "Le marché du jeudi matin sur la promenade du Mont-Blanc : miel, fromages, confitures des petits producteurs de montagne, mais aussi fruits, légumes, poisson et artisanat.",
+  "u": "https://www.saintgervais.com/jai-envie/evenement-et-animation/agenda/marche-de-saint-gervais-saint-gervais-les-bains-fr-4247555/",
+  "free": true,
+  "t_en": "Saint-Gervais market",
+  "x_en": "The Thursday morning market on the Promenade du Mont-Blanc: honey, cheese and jams from small mountain producers, plus fruit and veg, fish and crafts."
+ },
+ {
   "d": "2027-01-15",
   "h": "18h",
   "lieu": "Megève",
@@ -2171,6 +2337,19 @@
   "t_en": "Jérôme Commandeur",
   "x_en": "“Jérôme Commandeur tente des trucs” (comedy, in French), at the Palais. Sold out.",
   "indoor": true
+ },
+ {
+  "d": "2027-01-24",
+  "h": "17h",
+  "lieu": "Saint-Gervais",
+  "cat": "Spectacle",
+  "t": "Le connard parfait n'existe pas",
+  "x": "Une comédie de couple au Théâtre Montjoie.",
+  "u": "https://www.fnacspectacles.com/city/st-gervais-les-bains-3908/",
+  "free": false,
+  "indoor": true,
+  "t_en": "Le connard parfait n'existe pas",
+  "x_en": "A couples comedy at the Théâtre Montjoie (in French)."
  },
  {
   "d": "2027-01-27",
@@ -2725,6 +2904,19 @@
  },
  {
   "d": "2027-02-19",
+  "h": "15h15–16h45",
+  "lieu": "Saint-Nicolas-de-Véroce",
+  "cat": "Culture",
+  "t": "Visite guidée de l'église baroque et du musée",
+  "x": "Visite commentée de l'église baroque de Saint-Nicolas-de-Véroce, puis du musée d'art sacré installé dans l'ancien presbytère.",
+  "u": "https://tourism.saintgervais.com/i-want-to/an-event-or-animation/events-calendar/guided-tour-of-the-church-of-saint-nicolas-de-veroce-and-the-the-peddlers-museum-saint-gervais-les-bains-en-4247274/",
+  "free": false,
+  "indoor": true,
+  "t_en": "Guided tour of the baroque church and museum",
+  "x_en": "Guided tour of Saint-Nicolas-de-Véroce's baroque church, followed by the sacred art museum in the old presbytery (in French)."
+ },
+ {
+  "d": "2027-02-19",
   "h": "20h30",
   "lieu": "Megève",
   "cat": "Spectacle",
@@ -2917,6 +3109,19 @@
   "x_en": "Talks and meetings at the Palais's Mageva hall: a public weekend on 5–7 March (opening night “From the sky to the deep”), then a professional programme until the 10th. Paid.",
   "free": false,
   "indoor": true
+ },
+ {
+  "d": "2027-03-05",
+  "h": "15h15–16h45",
+  "lieu": "Saint-Nicolas-de-Véroce",
+  "cat": "Culture",
+  "t": "Visite guidée de l'église baroque et du musée",
+  "x": "Visite commentée de l'église baroque de Saint-Nicolas-de-Véroce, puis du musée d'art sacré installé dans l'ancien presbytère.",
+  "u": "https://tourism.saintgervais.com/i-want-to/an-event-or-animation/events-calendar/guided-tour-of-the-church-of-saint-nicolas-de-veroce-and-the-the-peddlers-museum-saint-gervais-les-bains-en-4247274/",
+  "free": false,
+  "indoor": true,
+  "t_en": "Guided tour of the baroque church and museum",
+  "x_en": "Guided tour of Saint-Nicolas-de-Véroce's baroque church, followed by the sacred art museum in the old presbytery (in French)."
  },
  {
   "d": "2027-03-05",

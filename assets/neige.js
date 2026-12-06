@@ -1,24 +1,24 @@
 // « La neige cette semaine » : neige au sol + chutes prévues sur 7 jours (données /api/neige, Open-Meteo).
-// - #snowbox (accueil) : encart compact, nos 4 villages
-// - #classement (page météo) : classement des stations du coin, nos 4 villages en rouge
+// - #snowbox (accueil) : encart compact, nos 6 villages
+// - #classement (page météo) : classement des stations du coin, nos 6 villages en rouge
 (function () {
   const box = document.getElementById("snowbox"), cl = document.getElementById("classement");
   if (!box && !cl) return;
   const EN = document.documentElement.lang === "en";
   const T = EN
     ? { t: "Snow this week", more: "Full forecast →", sol: "on the ground", prev: "next 7 days", hs: "On the ground", hp: "Next 7 days",
-        h2: "Snow this week, resort by resort", lead: (a, b) => `Estimated snow on the ground today and total snowfall expected from ${a} to ${b}, at ski-area altitude. Our four villages are in red.`,
+        h2: "Snow this week, resort by resort", lead: (a, b) => `Estimated snow on the ground today and total snowfall expected from ${a} to ${b}, at ski-area altitude. Our six villages are in red.`,
         src: "Model estimates (Open-Meteo), updated several times a day; they may differ from the depths measured on the pistes.", meteo: "/en/meteo/#neige", loc: "en-GB" }
     : { t: "La neige cette semaine", more: "Tout le détail →", sol: "au sol", prev: "prévus sur 7 j", hs: "Au sol", hp: "Prévu 7 j",
-        h2: "La neige cette semaine, station par station", lead: (a, b) => `Neige au sol estimée aujourd'hui et cumul des chutes prévues du ${a} au ${b}, à l'altitude des domaines. Nos quatre villages sont en rouge.`,
+        h2: "La neige cette semaine, station par station", lead: (a, b) => `Neige au sol estimée aujourd'hui et cumul des chutes prévues du ${a} au ${b}, à l'altitude des domaines. Nos six villages sont en rouge.`,
         src: "Estimations des modèles (Open-Meteo), mises à jour plusieurs fois par jour ; elles peuvent différer des hauteurs mesurées sur les pistes.", meteo: "/meteo/#neige", loc: "fr-FR" };
-  const HOME = ["Megève", "Combloux", "Demi-Quartier", "Praz-sur-Arly"];
+  const HOME = ["Megève", "Combloux", "Demi-Quartier", "Praz-sur-Arly", "Saint-Gervais", "Saint-Nicolas-de-Véroce"];
   const css = `
 #snowbox{max-width:780px;margin:0 auto 14px}
 .snb{display:block;background:linear-gradient(135deg,#0e2142,#1f4f9a);color:#fff;border-radius:18px;padding:14px 16px 16px;text-decoration:none;box-shadow:0 10px 30px rgba(18,40,74,.18)}
 .snb-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}
 .snb-h b{font-size:1.05rem}.snb-h span{font-size:.85rem;font-weight:800;color:#bcd3f2;white-space:nowrap}
-.snb-g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.snb-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .snb-c{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px 10px}
 .snb-c .n{font-weight:800;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .snb-c .p{font-size:1.35rem;font-weight:800;line-height:1.15;margin-top:2px}.snb-c .p small{font-size:.7rem;font-weight:700;color:#bcd3f2;display:block}

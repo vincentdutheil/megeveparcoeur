@@ -24,6 +24,8 @@
 .place.Demi-Quartier{background:#5b4a86}
 .place.Combloux{background:var(--pine)}
 .place.Praz-sur-Arly{background:#8a5a24}
+.place.Saint-Gervais{background:#2a6f97}
+.place.Saint-Nicolas-de-Véroce{background:#9b3d5a}
 .ev .hour{font-weight:700;color:var(--ink)}
 .quick{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 14px;margin:-10px 0 6px;scrollbar-width:none}
 .quick::-webkit-scrollbar{display:none}

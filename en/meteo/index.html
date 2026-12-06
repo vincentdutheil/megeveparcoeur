@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Snow & weather · Megève, Combloux, Demi-Quartier, Praz-sur-Arly · Megève par cœur</title>
+<title>Snow & weather · Megève, Combloux, Demi-Quartier, Praz-sur-Arly, Saint-Gervais, Saint-Nicolas-de-Véroce · Megève par cœur</title>
 <link rel="canonical" href="https://www.megeveparcoeur.fr/en/meteo/">
 <link rel="alternate" hreflang="fr" href="https://www.megeveparcoeur.fr/meteo/">
 <link rel="alternate" hreflang="en" href="https://www.megeveparcoeur.fr/en/meteo/">
 <link rel="alternate" hreflang="x-default" href="https://www.megeveparcoeur.fr/meteo/">
-<meta name="description" content="Weather, snow depth and snowfall forecast for Megève, Combloux, Demi-Quartier and Praz-sur-Arly, in the village and up the mountain.">
+<meta name="description" content="Weather, snow depth and snowfall forecast for Megève, Combloux, Demi-Quartier, Praz-sur-Arly, Saint-Gervais and Saint-Nicolas-de-Véroce, in the village and up the mountain.">
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0a1424">
@@ -132,7 +132,7 @@ footer a{color:#fff}
 <section class="hero">
   <canvas id="snow" aria-hidden="true"></canvas>
   <div class="wrap">
-    <div class="kicker">❄ Megève · Combloux · Demi-Quartier · Praz-sur-Arly</div>
+    <div class="kicker">❄ Megève · Combloux · Demi-Quartier · Praz-sur-Arly · Saint-Gervais · Saint-Nicolas-de-Véroce</div>
     <h1>Snow &amp; <em>weather</em></h1>
     <p>The weather now, the snow on the ground and the snowfall expected over the next 7 days, in the village or up the mountain.</p>
     <div class="ctrl">
@@ -151,7 +151,7 @@ footer a{color:#fff}
   <div class="grid" id="grid"><p class="skel">Loading the weather…</p></div>
   <div class="legend"><span>📏 <b>On the ground</b>: snow depth estimated by the models</span><span>🆕 <b>Last 24 h</b>: fresh snow over the past 24 hours</span><span>📅 <b>Next 7 days</b>: total expected snowfall</span></div>
   <section class="cls" id="neige"><div id="classement" hidden></div></section>
-  <p class="note">Weather model estimates (Météo-France, ECMWF…) provided by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>, updated several times a day. They may differ from the snow measured on the slopes: for slope openings and official reports, see <a href="https://meteofrance.com/meteo-montagne" target="_blank" rel="noopener">Météo-France mountain</a> and the tourist offices of <a href="https://www.megeve-tourisme.fr/" target="_blank" rel="noopener">Megève</a>, <a href="https://www.combloux.com/" target="_blank" rel="noopener">Combloux</a> and <a href="https://www.prazsurarly.com/" target="_blank" rel="noopener">Praz-sur-Arly</a>.</p>
+  <p class="note">Weather model estimates (Météo-France, ECMWF…) provided by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>, updated several times a day. They may differ from the snow measured on the slopes: for slope openings and official reports, see <a href="https://meteofrance.com/meteo-montagne" target="_blank" rel="noopener">Météo-France mountain</a> and the tourist offices of <a href="https://www.megeve-tourisme.fr/" target="_blank" rel="noopener">Megève</a>, <a href="https://www.combloux.com/" target="_blank" rel="noopener">Combloux</a>, <a href="https://www.prazsurarly.com/" target="_blank" rel="noopener">Praz-sur-Arly</a> and <a href="https://www.saintgervais.com/" target="_blank" rel="noopener">Saint-Gervais</a>.</p>
 </main>
 
 <footer><div class="wrap">© Megève par cœur · <a href="/en/">Home</a> · <a href="/en/#agenda">What's on in Megève &amp; around</a> · <a href="/en/webcams/">Webcams</a> · Weather data: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0)</div></footer>
@@ -161,7 +161,9 @@ const V=[
   {n:"Megève",lat:45.8567,lon:6.6175,v:1113,a:1850},
   {n:"Combloux",lat:45.8966,lon:6.6417,v:1000,a:1850},
   {n:"Demi-Quartier",lat:45.8760,lon:6.6260,v:1050,a:1830},
-  {n:"Praz-sur-Arly",lat:45.8375,lon:6.5719,v:1036,a:1830}
+  {n:"Praz-sur-Arly",lat:45.8375,lon:6.5719,v:1036,a:1830},
+  {n:"Saint-Gervais",lat:45.8920,lon:6.7128,v:820,a:1800},
+  {n:"Saint-Nicolas-de-Véroce",lat:45.8565,lon:6.7225,v:1150,a:1850}
 ];
 const W={0:["☀️","Sunny"],1:["🌤️","Mostly sunny"],2:["⛅","Sunny spells"],3:["☁️","Overcast"],45:["🌫️","Fog"],48:["🌫️","Freezing fog"],
 51:["🌦️","Drizzle"],53:["🌦️","Drizzle"],55:["🌧️","Heavy drizzle"],56:["🌧️","Freezing drizzle"],57:["🌧️","Freezing drizzle"],

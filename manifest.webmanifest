@@ -1,7 +1,7 @@
 {
   "name": "Megève par cœur",
   "short_name": "Megève ❤",
-  "description": "L'agenda, la météo, la neige et les webcams de Megève, Combloux, Demi-Quartier et Praz-sur-Arly.",
+  "description": "L'agenda, la météo, la neige et les webcams de Megève, Combloux, Demi-Quartier, Praz-sur-Arly, Saint-Gervais et Saint-Nicolas-de-Véroce.",
   "lang": "fr",
   "start_url": "/?app=1",
   "scope": "/",

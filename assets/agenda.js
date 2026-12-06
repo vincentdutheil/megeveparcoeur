@@ -20,7 +20,7 @@ const T={
       q:{all:"All",fav:"My picks",today:"Today",we:"This weekend",free:"Free",kids:"With kids",rain:"Rainy day"},nofav:"Tap ☆ on an event to save it to “My picks”.",favon:"Remove from my picks",favoff:"Save to my picks",
       waText:(e,dt)=>`${e} · ${dt}\nWhat's on in Megève & around:`, upcoming:n=>`<span><b>${n}</b> upcoming events</span>`, villages:n=>`<span><b>${n}</b> villages</span>`, weekly:"<span>🔄 Updated every Thursday</span>"}
 }[LANG];
-const CP={"Megève":"74120","Demi-Quartier":"74120","Praz-sur-Arly":"74120","Combloux":"74920"};
+const CP={"Megève":"74120","Demi-Quartier":"74120","Praz-sur-Arly":"74120","Combloux":"74920","Saint-Gervais":"74170","Saint-Nicolas-de-Véroce":"74170"};
 const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
 const iso=d=>d.toISOString().slice(0,10);
 const pad=n=>String(n).padStart(2,"0");

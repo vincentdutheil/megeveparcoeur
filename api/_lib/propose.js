@@ -9,7 +9,7 @@ const crypto = require("crypto");
 const SITE = "https://www.megeveparcoeur.fr";
 const CATS = ["Fête", "Concert", "Marché", "Spectacle", "Expo", "Sport", "Ski", "Famille", "Culture", "Noël", "Gastronomie"];
 const OWNER = "vincentdutheil", REPO = "megeveparcoeur", BRANCH = "propositions", FILE = "data/propositions.json";
-const LIEUX = ["Megève", "Combloux", "Demi-Quartier", "Praz-sur-Arly"];
+const LIEUX = ["Megève", "Combloux", "Demi-Quartier", "Praz-sur-Arly", "Saint-Gervais", "Saint-Nicolas-de-Véroce"];
 const hits = new Map(); // anti-abus simple, par adresse IP (mémoire de l'instance)
 
 function clean(v, n) { return String(v == null ? "" : v).replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, n); }

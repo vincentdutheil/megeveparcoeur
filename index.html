@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Megève par cœur · Agenda, météo, webcams de Megève, Combloux, Demi-Quartier, Praz-sur-Arly</title>
+<title>Megève par cœur · Agenda, météo, webcams de Megève, Combloux, Demi-Quartier, Praz-sur-Arly, Saint-Gervais, Saint-Nicolas-de-Véroce</title>
 <link rel="canonical" href="https://www.megeveparcoeur.fr/">
 <link rel="alternate" hreflang="fr" href="https://www.megeveparcoeur.fr/">
 <link rel="alternate" hreflang="en" href="https://www.megeveparcoeur.fr/en/">
@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta property="og:image" content="https://www.megeveparcoeur.fr/img/logo.png">
-<meta name="description" content="Que faire à Megève ce week-end ? L'agenda le plus complet de Megève, Combloux, Demi-Quartier et Praz-sur-Arly : marchés, concerts, spectacles, sorties enfants, mis à jour chaque jeudi. Plus météo, neige et webcams.">
+<meta name="description" content="Que faire à Megève ce week-end ? L'agenda le plus complet de Megève, Combloux, Demi-Quartier, Praz-sur-Arly, Saint-Gervais et Saint-Nicolas-de-Véroce : marchés, concerts, spectacles, sorties enfants, mis à jour chaque jeudi. Plus météo, neige et webcams.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..700,100;1,9..144,400..700,100&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
@@ -265,6 +265,8 @@ footer .xmas{display:block;font-family:var(--display);font-style:italic;font-siz
 .place.Demi-Quartier{background:#5b4a86}
 .place.Combloux{background:var(--pine)}
 .place.Praz-sur-Arly{background:#8a5a24}
+.place.Saint-Gervais{background:#2a6f97}
+.place.Saint-Nicolas-de-Véroce{background:#9b3d5a}
 .ev .hour{font-weight:700;color:var(--ink)}
 .quick{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 14px;margin:-10px 0 6px;scrollbar-width:none}
 .quick::-webkit-scrollbar{display:none}
@@ -479,9 +481,9 @@ footer a{color:#fbf3e6}
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <div class="kicker">Megève, Combloux, Demi-Quartier &amp; Praz-sur-Arly</div>
+        <div class="kicker">Megève, Combloux, Demi-Quartier, Praz-sur-Arly, Saint-Gervais &amp; Saint-Nicolas-de-Véroce</div>
         <h2>L'agenda de Megève</h2>
-        <p>Les temps forts de Megève et des villages voisins : Combloux, Demi-Quartier et Praz-sur-Arly. Dates sous réserve : vérifiez sur le lien de chaque événement avant de venir.</p>
+        <p>Les temps forts de Megève et des villages voisins : Combloux, Demi-Quartier, Praz-sur-Arly, Saint-Gervais et Saint-Nicolas-de-Véroce. Dates sous réserve : vérifiez sur le lien de chaque événement avant de venir.</p>
         <p class="ag-stats" id="ag-stats" aria-live="polite"></p>
       </div>
       <div class="tabs" role="group" aria-label="Filtrer par village" id="ag-tabs">
@@ -490,6 +492,8 @@ footer a{color:#fbf3e6}
         <button class="tab" aria-pressed="false" data-l="Combloux">Combloux</button>
         <button class="tab" aria-pressed="false" data-l="Demi-Quartier">Demi-Quartier</button>
         <button class="tab" aria-pressed="false" data-l="Praz-sur-Arly">Praz-sur-Arly</button>
+        <button class="tab" aria-pressed="false" data-l="Saint-Gervais">Saint-Gervais</button>
+        <button class="tab" aria-pressed="false" data-l="Saint-Nicolas-de-Véroce">Saint-Nicolas-de-Véroce</button>
       </div>
     </div>
     <div class="quick" id="ag-quick" role="group" aria-label="Filtres rapides"></div>
@@ -508,7 +512,7 @@ footer a{color:#fbf3e6}
 <div class="nl" id="newsletter">
   <div><div class="kicker" style="color:#f3c27a">📬 Chaque jeudi</div>
     <h2>L'agenda de la semaine par e-mail</h2>
-    <p>Tous les rendez-vous de Megève, Combloux, Demi-Quartier et Praz, dans ta boîte mail le jeudi. Gratuit, sans pub, désinscription en un clic.</p></div>
+    <p>Tous les rendez-vous de Megève, Combloux, Demi-Quartier, Praz, Saint-Gervais et Saint-Nicolas, dans ta boîte mail le jeudi. Gratuit, sans pub, désinscription en un clic.</p></div>
   <form id="nl-form" novalidate>
     <div class="row"><input type="email" name="email" required autocomplete="email" placeholder="ton@email.fr" aria-label="E-mail"><button type="submit">Je m'inscris</button></div>
     <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
