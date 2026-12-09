@@ -44,11 +44,13 @@ const isKids = e => e.kids === true || (e.kids !== false && (e.cat === "Famille"
 const isRain = e => e.indoor === true || (e.indoor !== false && e.cat !== "Ski" && (["Expo", "Spectacle"].includes(e.cat) || /salle|palais|m[ée]diath[eè]que|mus[ée]e|[ée]glise|cin[ée]ma|th[ée][âa]tre|auditorium|chapelle|biblioth[eè]que|escape|atelier|conf[ée]rence|projection|patinoire|galerie|int[ée]rieur/.test(txt(e))));
 const overlaps = (e, a, b) => e.d <= b && (e.d2 || e.d) >= a;
 function weekend() { const t = TODAY, wd = wday(t); if (wd === 6) return [t, addDays(t, 1)]; if (wd === 0) return [t, t]; const sat = addDays(t, 6 - wd); return [addDays(sat, -1), addDays(sat, 1)]; }
+// événement sur plusieurs jours déjà commencé : classé à aujourd'hui, affiché « Jusqu'au … »
+const sd = e => e.d2 && e.d < TODAY ? TODAY : e.d;
 function filtered(q) {
   return A.filter(e => (e.d2 || e.d) >= TODAY && (
     q === "today" ? overlaps(e, TODAY, TODAY) : q === "we" ? overlaps(e, ...weekend()) :
     q === "free" ? isFree(e) : q === "kids" ? isKids(e) : q === "rain" ? isRain(e) : true))
-    .sort((x, y) => (x.always ? 1 : 0) - (y.always ? 1 : 0) || x.d.localeCompare(y.d));
+    .sort((x, y) => (x.always ? 1 : 0) - (y.always ? 1 : 0) || sd(x).localeCompare(sd(y)));
 }
 const CP = { "Megève": "74120", "Demi-Quartier": "74120", "Praz-sur-Arly": "74120", "Combloux": "74920", "Saint-Gervais": "74170", "Saint-Nicolas-de-Véroce": "74170" };
 const T = {
@@ -66,7 +68,7 @@ function dLabel(e, L) {
   const t = T[L], a = parts(e.d);
   if (!e.d2 || e.d2 === e.d) return { big: `${a.d} ${t.mc[a.m - 1]}`, small: t.days[wday(e.d)] + " " + a.y };
   const b = parts(e.d2);
-  if (e.always) return { big: t.until, small: `${b.d} ${t.mc[b.m - 1]} ${b.y}` };
+  if (e.always || e.d < TODAY) return { big: t.until, small: `${b.d} ${t.mc[b.m - 1]} ${b.y}` };
   if (a.m === b.m && a.y === b.y) return { big: `${a.d}–${b.d} ${t.mc[a.m - 1]}`, small: String(a.y) };
   return { big: `${a.d} ${t.mc[a.m - 1]}`, small: `${t.to} ${b.d} ${t.mc[b.m - 1]} ${b.y}` };
 }
@@ -98,7 +100,7 @@ const ldScript = (o, id) => `<script type="application/ld+json"${id ? ` id="${id
 function listHtml(list, L) {
   let html = "", cur = "";
   for (const e of list) {
-    const a = parts(e.d), key = e.always ? T[L].season : `${T[L].months[a.m - 1]} ${a.y}`;
+    const a = parts(sd(e)), key = e.always ? T[L].season : `${T[L].months[a.m - 1]} ${a.y}`;
     if (key !== cur) { cur = key; html += `<h3 class="month">${key.charAt(0).toUpperCase() + key.slice(1)}</h3>`; }
     const D = dLabel(e, L), tags = [isFree(e) ? T[L].free : "", isKids(e) ? T[L].kids : ""].filter(Boolean);
     html += `<article class="ev" id="${slug(e)}"><div class="date"><b>${D.big}</b><span>${D.small}</span></div>` +
@@ -143,7 +145,7 @@ const W = {
         meteo: "❄️ Snow &amp; weather in", crumbs: ["Home", "What's on"], suffix: "Megève par cœur", agendaUrl: "/en/#agenda", meteoUrl: "/en/meteo/",
         metaT: (e, w) => `${title(e, "en")} · ${w} · ${e.lieu}`, venir: ["/en/getting-here/", "🚗 Getting here &amp; parking"] }
 };
-const upcoming = A.filter(e => (e.d2 || e.d) >= TODAY).sort((x, y) => (x.always ? 1 : 0) - (y.always ? 1 : 0) || x.d.localeCompare(y.d));
+const upcoming = A.filter(e => (e.d2 || e.d) >= TODAY).sort((x, y) => (x.always ? 1 : 0) - (y.always ? 1 : 0) || sd(x).localeCompare(sd(y)));
 function miniList(list, L) {
   return `<ul class="mini">${list.map(e => { const D = dLabel(e, L); return `<li><a href="${evUrl(e, L)}"><span class="md"><b>${D.big}</b> ${D.small}</span><span class="mt">${esc(title(e, L))}</span><span class="place ${esc(e.lieu)}">${esc(e.lieu)}</span></a></li>`; }).join("")}</ul>`;
 }

@@ -36,8 +36,10 @@ const evUrl=e=>SITE+(LANG==="en"?"/en":"")+"/agenda/"+pslug(e)+"/";
 const title=e=>LANG==="en"&&e.t_en?e.t_en:e.t, desc=e=>LANG==="en"&&e.x_en?e.x_en:e.x;
 function hhmm(h){if(!h)return null;const m=String(h).match(/(\d{1,2})\s*h\s*(\d{2})?/i);if(!m)return null;return [pad(+m[1]),m[2]||"00"];}
 function dParts(s){const [y,m,d]=s.split("-").map(Number);return {y,m,d};}
+/* événement sur plusieurs jours déjà commencé : classé à aujourd'hui, affiché « Jusqu'au … » */
+const sd=e=>e.d2&&e.d<localToday()?localToday():e.d;
 function dLabel(e){const a=dParts(e.d); if(!e.d2||e.d2===e.d) return {big:`${a.d} ${T.mc[a.m-1]}`,small:T.days[new Date(e.d+"T12:00:00").getDay()]+" "+a.y};
-  const b=dParts(e.d2); if(e.always) return {big:T.until,small:`${b.d} ${T.mc[b.m-1]} ${b.y}`};
+  const b=dParts(e.d2); if(e.always||e.d<localToday()) return {big:T.until,small:`${b.d} ${T.mc[b.m-1]} ${b.y}`};
   if(a.m===b.m&&a.y===b.y) return {big:`${a.d}–${b.d} ${T.mc[a.m-1]}`,small:String(a.y)};
   return {big:`${a.d} ${T.mc[a.m-1]}`,small:`${T.to} ${b.d} ${T.mc[b.m-1]} ${b.y}`};}
 function dateText(e){const L=dLabel(e);return `${L.big} ${L.small}${e.h?" · "+e.h:""}`;}
@@ -64,12 +66,12 @@ function filtered(){const t=localToday();
     quick==="today" ? overlaps(e,t,t) :
     quick==="we" ? (()=>{const [a,b]=weekend();return overlaps(e,a,b);})() :
     quick==="free" ? isFree(e) : quick==="kids" ? isKids(e) : quick==="rain" ? isRain(e) : true))
-   .sort((x,y)=>(x.always?1:0)-(y.always?1:0)||x.d.localeCompare(y.d));}
+   .sort((x,y)=>(x.always?1:0)-(y.always?1:0)||sd(x).localeCompare(sd(y)));}
 
 function render(){
   const list=filtered(); let html="",cur="";
   for(const e of list){
-    const a=dParts(e.d), key=e.always?T.season:`${T.months[a.m-1]} ${a.y}`;
+    const a=dParts(sd(e)), key=e.always?T.season:`${T.months[a.m-1]} ${a.y}`;
     if(key!==cur){cur=key;html+=`<h3 class="month">${key.charAt(0).toUpperCase()+key.slice(1)}</h3>`;}
     const L=dLabel(e), id=slug(e), tags=[isFree(e)?(LANG==="en"?"Free":"Gratuit"):"",isKids(e)?(LANG==="en"?"Kids":"Enfants"):""].filter(Boolean);
     html+=`<article class="ev" id="${id}"><div class="date"><b>${L.big}</b><span>${L.small}</span></div>
