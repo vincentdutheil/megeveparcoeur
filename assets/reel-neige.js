@@ -1,6 +1,7 @@
 // Bouton « Partager ce tableau en Reel » (page Météo & neige, réservé à Vincent).
 // Visible seulement dans un navigateur connecté à l'admin (clé GitHub enregistrée par /admin/, « mpc_tok »).
-// 1. Le Reel (1080×1920, 15 s, 30 i/s) est fabriqué dans le navigateur : neige qui tombe sur les sapins,
+// 1. Le Reel (1080×1920, 15 s, 30 i/s) est fabriqué dans le navigateur : vidéo de fond filmée à Megève
+//    (/videos/reel-neige-fond.mp4, à partir de la 3e seconde de la vidéo d'origine, éclaircie ; à défaut, neige dessinée qui tombe sur les sapins),
 //    le classement « La neige cette semaine » (données /api/neige) qui apparaît station par station,
 //    et la chanson d'Akhilleus « Megève c'est le rêve » (extrait déjà encodé en AAC : /sons/reel-neige.aac).
 //    Encodage H.264 avec WebCodecs + mp4-muxer (MP4 « faststart », comme le demande Instagram).
@@ -143,6 +144,33 @@
     x.fillStyle = v; x.fillRect(0, 0, W, H);
     return c;
   }
+  // vidéo de fond : chargée en entier (blob) pour pouvoir avancer image par image de façon fiable
+  async function loadVideo(src) {
+    try {
+      const r = await fetch(src); if (!r.ok) return null;
+      const v = document.createElement("video"); v.muted = true; v.playsInline = true; v.preload = "auto";
+      v.src = URL.createObjectURL(await r.blob());
+      await new Promise((ok, ko) => { v.onloadeddata = ok; v.onerror = ko; setTimeout(ko, 15000); });
+      return v;
+    } catch (_) { return null; }
+  }
+  function seek(v, t) {
+    return new Promise(ok => {
+      const tt = Math.min(t, Math.max(0, v.duration - 0.05));
+      if (Math.abs(v.currentTime - tt) < 1e-3 && v.readyState >= 2) return ok();
+      let done = false; const fin = () => { if (!done) { done = true; ok(); } };
+      v.addEventListener("seeked", () => (v.requestVideoFrameCallback ? v.requestVideoFrameCallback(fin) : fin()), { once: true });
+      setTimeout(fin, 1500); v.currentTime = tt;
+    });
+  }
+  function drawVideo(x, v) {
+    const vw = v.videoWidth, vh = v.videoHeight, k = Math.max(W / vw, H / vh), dw = vw * k, dh = vh * k;
+    x.drawImage(v, (W - dw) / 2, (H - dh) / 2, dw, dh);
+    // voile sombre pour la lisibilité du tableau (plus léger tout en bas pour laisser voir la vidéo)
+    const g = x.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, "rgba(6,14,30,.42)"); g.addColorStop(0.16, "rgba(6,14,30,.3)"); g.addColorStop(0.3, "rgba(6,14,30,.12)"); g.addColorStop(1, "rgba(6,14,30,0)");
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+  }
   function flakes() {
     const r = rand(42), L = [];
     for (let i = 0; i < 260; i++) { const z = r(); L.push({ x: r() * W, y: r() * H, z, r: 1.2 + z * z * 6, s: 40 + z * 170, a: 0.35 + z * 0.6, ph: r() * 6.283, sw: 10 + r() * 30 }); }
@@ -160,12 +188,12 @@
 
   // ------------------------------------------------------------------ une image du Reel à l'instant t
   function frame(x, t, A) {
-    const { bg, fl, logo, data } = A, S = data.stations.slice().sort((a, b) => b.prevu - a.prevu).slice(0, 13), n = S.length;
-    x.drawImage(bg, 0, 0);
-    snow(x, fl, t, false);
+    const { bg, fl, logo, data, vid } = A, S = data.stations.slice().sort((a, b) => b.prevu - a.prevu).slice(0, 13), n = S.length;
+    if (vid) drawVideo(x, vid); else { x.drawImage(bg, 0, 0); snow(x, fl, t, false); }
     // en-tête
     const a0 = ease((t - 0.15) / 0.8);
     x.globalAlpha = a0; x.textBaseline = "alphabetic";
+    if (vid) { x.shadowColor = "rgba(0,0,0,.6)"; x.shadowBlur = 18; x.shadowOffsetY = 2; }
     x.font = FR(500, 34); const bt = "Megève par cœur", bw = x.measureText(bt).width, L = 70, bx = 540 - (L + 16 + bw) / 2;
     if (logo) x.drawImage(logo, bx, 150, L, L);
     x.fillStyle = "#fbf3e6"; x.textBaseline = "middle"; x.fillText(bt, bx + L + 16, 150 + L / 2); x.textBaseline = "alphabetic";
@@ -173,7 +201,7 @@
     x.fillStyle = "#bcd3f2"; x.font = NU(700, 32); x.fillText(`du ${dLong(data.du)} au ${dLong(data.au)} · station par station`, 540, 372);
     x.font = NU(800, 22); x.fillStyle = "#e6eefb";
     x.fillText("AU SOL", 70 + 940 - 190 - 12 - 95 - 14, 438); x.fillText("PRÉVU 7 J", 70 + 940 - 95 - 14, 438);
-    x.textAlign = "left"; x.globalAlpha = 1;
+    x.textAlign = "left"; x.globalAlpha = 1; x.shadowColor = "transparent"; x.shadowBlur = 0; x.shadowOffsetY = 0;
     // lignes : de la dernière à la première (suspense)
     const RH = 62, GAP = 9, Y0 = 458, start = 1.1, step = 0.3;
     S.forEach((s, i) => {
@@ -204,12 +232,12 @@
     x.fillStyle = "#e6eefb"; x.font = NU(700, 25); x.fillText("Nos 4 villages en rouge · prévisions Open-Meteo, susceptibles d'évoluer", 540, yb + 10);
     x.fillStyle = "#fff"; x.font = NU(800, 40); x.fillText("megeveparcoeur.fr/meteo", 540, yb + 62);
     x.textAlign = "left"; x.globalAlpha = 1;
-    snow(x, fl, t, true);
+    if (!vid) snow(x, fl, t, true);
   }
 
   // ------------------------------------------------------------------ musique (AAC déjà encodé, découpé en trames ADTS)
-  async function music() {
-    const r = await fetch("/sons/reel-neige.aac"); if (!r.ok) throw new Error("musique " + r.status);
+  async function music(src) {
+    const r = await fetch(src); if (!r.ok) throw new Error("musique " + r.status);
     const b = new Uint8Array(await r.arrayBuffer()), out = []; let i = 0, cfg = null;
     const RATES = [96000, 88200, 64000, 48000, 44100, 32000, 24000, 22050, 16000, 12000, 11025, 8000, 7350];
     while (i + 7 <= b.length) {
@@ -237,13 +265,15 @@
     busy = true; made = null; bGo.disabled = bSh.disabled = bDl.disabled = true; cap.hidden = true; prog(0);
     try {
       status("Chargement des données…");
-      const [data, logo, mus, vcfg] = await Promise.all([
-        fetch("/api/neige").then(r => r.json()), loadImg("/img/logo-rond.png"), music(), pickCodec(), loadScript("/assets/mp4-muxer.min.js"),
+      const [data, logo, mus, vcfg, , , vid] = await Promise.all([
+        fetch("/api/neige").then(r => r.json()), loadImg("/img/logo-rond.png"), music("/sons/reel-neige.aac"), pickCodec(), loadScript("/assets/mp4-muxer.min.js"),
         document.fonts ? Promise.all([document.fonts.load(FR(600, 80)), document.fonts.load(FR(500, 34)), document.fonts.load(NU(800, 32)), document.fonts.load(NU(700, 32))]) : null,
+        loadVideo("/videos/reel-neige-fond.mp4"),
       ]);
       if (!data || !data.stations) throw new Error("prévisions indisponibles");
       if (!vcfg || typeof Mp4Muxer === "undefined") throw Object.assign(new Error("codec"), { msg: "Ce navigateur ne sait pas fabriquer de vidéo MP4. Ouvrez la page dans Chrome (Android) ou Safari récent." });
-      const A = { bg: scene(), fl: flakes(), logo, data };
+      // sans la vidéo de fond (fichier introuvable), on revient au décor dessiné
+      const A = { bg: vid ? null : scene(), fl: flakes(), logo, data, vid };
       const c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
       pv.innerHTML = ""; pv.appendChild(c);
       const muxer = new Mp4Muxer.Muxer({
@@ -257,7 +287,7 @@
       let cover = null;
       for (let f = 0; f < NF; f++) {
         if (encErr) throw encErr;
-        const t = f / FPS; frame(x, t, A);
+        const t = f / FPS; if (vid) await seek(vid, t); frame(x, t, A);
         const vf = new VideoFrame(c, { timestamp: Math.round(f * 1e6 / FPS), duration: Math.round(1e6 / FPS) });
         enc.encode(vf, { keyFrame: f % (FPS * 2) === 0 }); vf.close();
         if (f === FPS * 12) cover = await new Promise(ok => c.toBlob(ok, "image/jpeg", 0.9));
