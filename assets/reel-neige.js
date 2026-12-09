@@ -29,9 +29,15 @@
 
   // ------------------------------------------------------------------ interface
   const css = `
-.rn-btn{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;font:800 .95rem var(--body);color:#fff;border:0;border-radius:999px;padding:11px 18px;cursor:pointer;
-  background:linear-gradient(45deg,#f09433,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888);box-shadow:0 10px 24px rgba(188,24,136,.25)}
-.rn-btn:hover{filter:brightness(1.07)}
+.rn-btn{display:flex;align-items:center;gap:14px;width:100%;max-width:760px;margin:0 0 18px;padding:14px 18px;border:0;border-radius:18px;cursor:pointer;text-align:left;color:#fff;font-family:var(--body);
+  background:linear-gradient(45deg,#f09433,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888);box-shadow:0 12px 28px rgba(188,24,136,.35);transition:transform .15s,box-shadow .15s,filter .15s}
+.rn-btn:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(188,24,136,.45);filter:brightness(1.06)}
+.rn-btn:active{transform:translateY(0)}
+.rn-btn .ic{flex:0 0 auto;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.22);font-size:1.6rem;line-height:1}
+.rn-btn .tx{flex:1;min-width:0}.rn-btn b{display:block;font-weight:800;font-size:1.08rem;line-height:1.2}
+.rn-btn small{display:block;font-weight:600;font-size:.85rem;opacity:.92;margin-top:2px}
+.rn-btn .go{flex:0 0 auto;background:#fff;color:#cc2366;font-weight:800;font-size:.9rem;border-radius:999px;padding:9px 14px;white-space:nowrap}
+@media(max-width:560px){.rn-btn{padding:12px 12px;gap:10px}.rn-btn .ic{width:42px;height:42px;font-size:1.35rem}.rn-btn b{font-size:1rem}.rn-btn .go{padding:8px 11px;font-size:.82rem}}
 .rn-dlg{border:0;border-radius:24px;padding:0;width:min(460px,94vw);max-height:94vh;background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.45)}
 .rn-dlg::backdrop{background:rgba(5,12,24,.7)}
 .rn-in{padding:16px 16px 18px;display:flex;flex-direction:column;gap:10px}
@@ -51,7 +57,7 @@
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
   const btn = document.createElement("button");
-  btn.type = "button"; btn.className = "rn-btn"; btn.innerHTML = "❄️ Partager ce tableau en Reel";
+  btn.type = "button"; btn.className = "rn-btn"; btn.innerHTML = '<span class="ic" aria-hidden="true">🎬</span><span class="tx"><b>Partager ce tableau en Reel</b><small>Vidéo de 15 s avec musique, prête pour Instagram</small></span><span class="go">Créer ▶</span>';
   const place = () => { const cl = document.getElementById("classement"); if (!cl || cl.hidden || btn.isConnected) return !!btn.isConnected; const tb = cl.querySelector(".cls-t"); if (!tb) return false; cl.insertBefore(btn, tb); return true; };
   if (!place()) { const cl = document.getElementById("classement"); if (cl) new MutationObserver((m, o) => { if (place()) o.disconnect(); }).observe(cl, { attributes: true, childList: true }); }
 
