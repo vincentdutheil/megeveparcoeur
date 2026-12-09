@@ -8,10 +8,10 @@
   const T = EN
     ? { t: "Snow this week", more: "Full forecast →", sol: "on the ground", prev: "next 7 days", hs: "On the ground", hp: "Next 7 days",
         h2: "Snow this week, resort by resort", lead: (a, b) => `Estimated snow on the ground today and total snowfall expected from ${a} to ${b}, at ski-area altitude. Our six villages are in red.`,
-        src: "Model estimates (Open-Meteo), updated several times a day; they may differ from the depths measured on the pistes.", meteo: "/en/meteo/#neige", loc: "en-GB" }
+        src: "Model estimates (Open-Meteo), updated several times a day; they may differ from the depths measured on the pistes.", meteo: "/en/neige/", loc: "en-GB" }
     : { t: "La neige cette semaine", more: "Tout le détail →", sol: "au sol", prev: "prévus sur 7 j", hs: "Au sol", hp: "Prévu 7 j",
         h2: "La neige cette semaine, station par station", lead: (a, b) => `Neige au sol estimée aujourd'hui et cumul des chutes prévues du ${a} au ${b}, à l'altitude des domaines. Nos six villages sont en rouge.`,
-        src: "Estimations des modèles (Open-Meteo), mises à jour plusieurs fois par jour ; elles peuvent différer des hauteurs mesurées sur les pistes.", meteo: "/meteo/#neige", loc: "fr-FR" };
+        src: "Estimations des modèles (Open-Meteo), mises à jour plusieurs fois par jour ; elles peuvent différer des hauteurs mesurées sur les pistes.", meteo: "/neige/", loc: "fr-FR" };
   const HOME = ["Megève", "Combloux", "Demi-Quartier", "Praz-sur-Arly", "Saint-Gervais", "Saint-Nicolas-de-Véroce"];
   const css = `
 #snowbox{max-width:780px;margin:0 auto 14px}

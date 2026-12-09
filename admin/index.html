@@ -405,7 +405,7 @@ async function loadCpt(){
     <div class="cleg"><span style="--c:#7aa7d8">Site</span><span style="--c:#c8323d">Appli</span><span style="margin-left:auto">30 derniers jours</span></div>
     <p class="muted" style="margin-top:12px">Une visite = une session (plusieurs pages vues d'affilée comptent pour une). Une ouverture de l'appli = un lancement depuis l'icône de l'écran d'accueil. Installations : détectées à l'installation sur Android et ordinateur, à la première ouverture sur iPhone.</p>`;
 }
-const PNAMES={"/":"Accueil","/en/":"Accueil (EN)","/meteo/":"Météo & neige","/webcams/":"Webcams","/balades/":"Balades","/carte/":"Carte","/boutique/":"Boutique",
+const PNAMES={"/":"Accueil","/en/":"Accueil (EN)","/meteo/":"Météo & neige","/neige/":"Neige cette semaine","/webcams/":"Webcams","/balades/":"Balades","/carte/":"Carte","/boutique/":"Boutique",
  "/que-faire/":"Que faire ?","/que-faire/ce-week-end/":"Ce week-end","/que-faire/aujourd-hui/":"Aujourd'hui","/que-faire/avec-des-enfants/":"Avec des enfants",
  "/que-faire/quand-il-pleut/":"Quand il pleut","/que-faire/gratuit/":"Gratuit","/venir/":"Venir & se déplacer","/proposer/":"Proposer un événement","/merci/":"Merci (newsletter)"};
 const pname=p=>PNAMES[p]||(p.startsWith("/en/")&&PNAMES[p.slice(3)]?PNAMES[p.slice(3)]+" (EN)":p);

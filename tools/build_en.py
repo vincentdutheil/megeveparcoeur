@@ -13,7 +13,7 @@ import re, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://www.megeveparcoeur.fr"
-SUB = "meteo|webcams|galerie|balades|carte|boutique"
+SUB = "meteo|neige|webcams|galerie|balades|carte|boutique"
 
 NAV_FR = [("#agenda", "Agenda"), ("meteo/", "Météo &amp; neige"), ("webcams/", "Webcams"), ("galerie/", "Galerie"), ("skier/", "Ski"), ("balades/", "Balades"),
           ("carte/", "Carte"), ("enfants/", "Le coin des enfants"), ("boutique/", "Boutique")]
@@ -252,6 +252,8 @@ METEO = [
     ('>🏔️ En altitude (~1 850 m)</button>', '>🏔️ Up the mountain (~1,850 m)</button>'),
     ('<span class="upd" id="upd">Chargement…</span>', '<span class="upd" id="upd">Loading…</span>'),
     ('<p class="skel">Chargement de la météo…</p>', '<p class="skel">Loading the weather…</p>'),
+    ('<b>La neige cette semaine, station par station</b><small>Neige au sol et chutes prévues sur 7 jours dans les stations du coin</small>',
+     '<b>Snow this week, resort by resort</b><small>Snow on the ground and snowfall expected over 7 days at the nearby resorts</small>'),
     ('<span>📏 <b>Au sol</b> : hauteur de neige estimée par les modèles</span><span>🆕 <b>Tombée 24 h</b> : neige fraîche des dernières 24 h</span><span>📅 <b>À venir 7 j</b> : cumul des chutes prévues</span>',
      '<span>📏 <b>On the ground</b>: snow depth estimated by the models</span><span>🆕 <b>Last 24 h</b>: fresh snow over the past 24 hours</span><span>📅 <b>Next 7 days</b>: total expected snowfall</span>'),
     ('Estimations des modèles météo (Météo-France, ECMWF…) fournies par', 'Weather model estimates (Météo-France, ECMWF…) provided by'),
@@ -290,6 +292,26 @@ METEO = [
     ('"Mis à jour à "+t.toLocaleTimeString("fr-FR"', '"Updated at "+t.toLocaleTimeString("en-GB"'),
     ('$("upd").textContent="Chargement…"', '$("upd").textContent="Loading…"'),
     ("La météo n\\'a pas pu se charger. Réessayez dans un instant.", 'The weather could not load. Please try again in a moment.'),
+]
+
+# ---------------------------------------------------------------- neige
+NEIGE = [
+    ('<title>La neige cette semaine, station par station · Megève, Combloux, Saint-Gervais · Megève par cœur</title>',
+     '<title>Snow this week, resort by resort · Megève, Combloux, Saint-Gervais · Megève par cœur</title>'),
+    ('content="Combien de neige cette semaine ? Neige au sol et cumul des chutes prévues sur 7 jours dans les stations autour de Megève : Combloux, Praz-sur-Arly, Saint-Gervais, Les Saisies, La Clusaz, Chamonix…"',
+     'content="How much snow this week? Snow on the ground and total snowfall expected over 7 days at the resorts around Megève: Combloux, Praz-sur-Arly, Saint-Gervais, Les Saisies, La Clusaz, Chamonix…"'),
+    ('<h1>La neige <em>cette semaine</em></h1>', '<h1>Snow <em>this week</em></h1>'),
+    ('<p>Neige au sol et chutes prévues sur 7 jours dans les stations du coin, de la plus enneigée à la moins enneigée.</p>',
+     '<p>Snow on the ground and snowfall expected over 7 days at the nearby resorts, from the snowiest down.</p>'),
+    ('>🌤️ Météo détaillée village par village →</a>', '>🌤️ Detailed weather, village by village →</a>'),
+    ('<p class="skel">Chargement des prévisions…</p>', '<p class="skel">Loading the forecast…</p>'),
+    ('Estimations des modèles météo (Météo-France, ECMWF…) fournies par', 'Weather model estimates (Météo-France, ECMWF…) provided by'),
+    (", mises à jour plusieurs fois par jour. Elles peuvent différer de l'enneigement mesuré sur les pistes : pour l'ouverture des pistes et les bulletins officiels, consultez",
+     ', updated several times a day. They may differ from the snow measured on the slopes: for slope openings and official reports, see'),
+    ('>Météo-France montagne</a> et les offices de tourisme de', '>Météo-France mountain</a> and the tourist offices of'),
+    ('>Praz-sur-Arly</a> et <a href="https://www.saintgervais.com/"', '>Praz-sur-Arly</a> and <a href="https://www.saintgervais.com/"'),
+    (">L'agenda de Megève &amp; alentours</a>", ">What's on in Megève &amp; around</a>"),
+    ('· Données météo :', '· Weather data:'),
 ]
 
 # ---------------------------------------------------------------- webcams
@@ -496,6 +518,7 @@ PAGES = [
     ("", HOME, [], home_special),
     ("galerie/", HOME + GALERIE_ONLY, [], galerie_special),
     ("meteo/", METEO, [], None),
+    ("neige/", NEIGE, [], None),
     ("webcams/", WEBCAMS, [], None),
     ("balades/", BALADES, BALADES_ALL, balades_special),
     ("carte/", CARTE, CARTE_ALL, None),

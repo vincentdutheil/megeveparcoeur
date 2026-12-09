@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La neige cette semaine, station par station · Megève, Combloux, Saint-Gervais · Megève par cœur</title>
+<link rel="canonical" href="https://www.megeveparcoeur.fr/neige/">
+<link rel="alternate" hreflang="fr" href="https://www.megeveparcoeur.fr/neige/">
+<link rel="alternate" hreflang="en" href="https://www.megeveparcoeur.fr/en/neige/">
+<link rel="alternate" hreflang="x-default" href="https://www.megeveparcoeur.fr/neige/">
+<meta name="description" content="Combien de neige cette semaine ? Neige au sol et cumul des chutes prévues sur 7 jours dans les stations autour de Megève : Combloux, Praz-sur-Arly, Saint-Gervais, Les Saisies, La Clusaz, Chamonix…">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0a1424">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Megève ❤">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<meta property="og:image" content="https://www.megeveparcoeur.fr/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..700,100;1,9..144,400..700,100&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0a1424;--night-2:#12284a;--wool:#f1f4f9;--card:#ffffff;--ink:#1c2533;--muted:#5d6878;--line:#dbe3ee;
+  --ice:#bcd3ee;--snow:#4b8fd6;--snow-2:#8fc0f0;--glow:#f3c27a;--heart:#c8323d;--pine:#3f6150;
+  --display:"Fraunces",Georgia,serif;--body:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{--wool:#0e1522;--card:#162133;--ink:#e9eef6;--muted:#a3b0c2;--line:#26344a;--snow:#7cb6ee;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wool);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--glow);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.1;margin:0;font-variation-settings:"SOFT" 100}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+header.top{background:var(--night);color:#fbf3e6;position:relative;z-index:3}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--display);font-size:1.3rem}
+.brand img{width:40px;height:40px}
+.nav ul{list-style:none;display:flex;gap:22px;margin:0;padding:0;flex-wrap:wrap;font-weight:600;font-size:.95rem}
+.nav ul a{text-decoration:none;opacity:.85}.nav ul a:hover,.nav ul a[aria-current]{opacity:1;color:var(--glow)}
+
+/* bandeau */
+.hero{position:relative;overflow:hidden;color:#f4f8ff;padding:46px 0 120px;
+  background:radial-gradient(50% 60% at 80% 20%,rgba(150,190,255,.18),transparent 70%),linear-gradient(180deg,#050c18,#0b1c36 55%,#16345a 90%,#244a73)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative;z-index:2}
+.kicker{font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--glow);font-size:.8rem}
+.hero h1{font-size:clamp(2.2rem,6vw,3.6rem);margin-top:8px}
+.hero h1 em{color:#ff8a97}
+.hero p{margin:10px 0 0;opacity:.88;max-width:640px}
+.peaks{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:110px;z-index:1}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px}
+.seg{display:inline-flex;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px}
+.seg button{font:700 .92rem var(--body);border:0;background:transparent;color:#e8f0fb;padding:9px 16px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#fff;color:#0b1c36}
+.upd{font-size:.85rem;opacity:.75}
+
+/* temps forts */
+.alert{margin:-70px auto 0;position:relative;z-index:4}
+.alert .in{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 22px;display:flex;gap:16px;align-items:center;box-shadow:0 18px 40px rgba(10,20,40,.18)}
+.alert .ic{font-size:2.4rem;line-height:1}
+.alert b{font-family:var(--display);font-size:1.25rem;font-weight:600}
+.alert p{margin:2px 0 0;color:var(--muted);font-size:.95rem}
+
+/* cartes */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin:28px auto 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 10px 30px rgba(10,20,40,.06);min-width:0}
+.card .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.card h2{font-size:1.6rem}
+.alt{font-size:.82rem;font-weight:700;color:var(--muted);background:var(--wool);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.now{display:flex;align-items:center;gap:16px;margin-top:12px}
+.now .big{font-size:3.4rem;line-height:1}
+.now .t{font-family:var(--display);font-size:3rem;line-height:1;font-weight:600}
+.now .lb{font-weight:700}
+.now .sub{color:var(--muted);font-size:.9rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.st{background:var(--wool);border-radius:16px;padding:12px;text-align:center}
+.st .v{font-family:var(--display);font-size:1.7rem;font-weight:600;color:var(--snow);line-height:1.1}
+.st .v small{font-size:.9rem;font-family:var(--body);font-weight:700}
+.st .k{font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-top:4px}
+.gauge{height:6px;border-radius:99px;background:var(--line);margin-top:8px;overflow:hidden}
+.gauge i{display:block;height:100%;background:linear-gradient(90deg,var(--snow-2),var(--snow));border-radius:99px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.day{text-align:center;font-size:.82rem;min-width:0}
+.day .n{font-weight:800;text-transform:capitalize}
+.day .i{font-size:1.5rem;line-height:1.5}
+.day .mx{font-weight:800}.day .mn{color:var(--muted)}
+.bar{height:56px;display:flex;align-items:flex-end;justify-content:center;margin-top:6px}
+.bar i{display:block;width:60%;max-width:22px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--snow-2),var(--snow));min-height:2px}
+.bar.zero i{background:var(--line)}
+.day .cm{font-weight:800;color:var(--snow);font-size:.78rem;height:1.2em}
+.day.today .n{color:var(--heart)}
+.skel{color:var(--muted);text-align:center;padding:40px 0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--muted);font-size:.85rem;margin:6px 0 0}
+.note{color:var(--muted);font-size:.88rem;margin:22px 0 50px}
+.note a{font-weight:700}
+footer{background:var(--night);color:#cfd8e6;padding:30px 0 40px;font-size:.92rem}
+footer a{color:#fff}
+@media (max-width:860px){
+  .grid{grid-template-columns:1fr}
+  .days{gap:2px}.day{font-size:.75rem}.day .i{font-size:1.25rem}
+  .now .t{font-size:2.5rem}.now .big{font-size:2.8rem}
+  .st{padding:10px 6px}.st .k{font-size:.66rem;letter-spacing:0}.st .v{font-size:1.45rem}
+}
+
+/* menu en une ligne qui défile sur mobile */
+@media(max-width:720px){.nav ul{flex-wrap:nowrap;overflow-x:auto;width:100%;gap:18px;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.nav ul::-webkit-scrollbar{display:none}.nav ul li{flex:0 0 auto;white-space:nowrap}}
+.back{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:.92rem;text-decoration:none;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:9px 16px}
+.back:hover{background:rgba(255,255,255,.2)}
+main .cls{margin:-60px 0 10px;position:relative;z-index:4;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 18px 40px rgba(10,20,40,.14)}
+@media(max-width:560px){main .cls{padding:16px 12px}}
+</style>
+<link rel="stylesheet" href="/assets/ciel.css">
+<script src="/assets/ciel.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="../" aria-label="Megève par cœur, accueil"><img src="../img/logo.png" alt="" width="40" height="40">Megève par cœur</a>
+    <ul>
+      <li><a href="/#agenda">Agenda</a></li>
+      <li><a href="/meteo/">Météo &amp; neige</a></li>
+      <li><a href="/webcams/">Webcams</a></li>
+      <li><a href="/galerie/">Galerie</a></li>
+      <li><a href="/skier/">Ski</a></li>
+      <li><a href="/balades/">Balades</a></li>
+      <li><a href="/carte/">Carte</a></li>
+      <li><a href="/enfants/">Le coin des enfants</a></li>
+      <li><a href="/boutique/">Boutique</a></li>
+      <li><a class="lang" href="/en/neige/" lang="en" hreflang="en">EN</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="hero">
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="kicker">❄ Megève · Combloux · Demi-Quartier · Praz-sur-Arly · Saint-Gervais · Saint-Nicolas-de-Véroce</div>
+    <h1>La neige <em>cette semaine</em></h1>
+    <p>Neige au sol et chutes prévues sur 7 jours dans les stations du coin, de la plus enneigée à la moins enneigée.</p>
+    <div class="ctrl"><a class="back" href="/meteo/">🌤️ Météo détaillée village par village →</a></div>
+  </div>
+  <svg class="peaks" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true"><path fill="#2a4a74" d="M0 80L140 40 230 62 360 18 470 60 600 30 730 66 860 14 990 58 1100 36 1250 70 1440 40V110H0z"/><g fill="#e9f1fb" opacity=".85"><path d="M360 18l-20 14 9-1 9 6 8-8 12 4z"/><path d="M860 14l-22 16 10-2 9 6 9-8 13 4z"/></g><path fill="var(--wool)" d="M0 96C200 86 420 102 720 92S1200 84 1440 96V110H0z"/></svg>
+</section>
+
+<main class="wrap">
+  <section class="cls" id="neige"><div id="classement"><p class="skel">Chargement des prévisions…</p></div></section>
+  <p class="note">Estimations des modèles météo (Météo-France, ECMWF…) fournies par <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>, mises à jour plusieurs fois par jour. Elles peuvent différer de l'enneigement mesuré sur les pistes : pour l'ouverture des pistes et les bulletins officiels, consultez <a href="https://meteofrance.com/meteo-montagne" target="_blank" rel="noopener">Météo-France montagne</a> et les offices de tourisme de <a href="https://www.megeve-tourisme.fr/" target="_blank" rel="noopener">Megève</a>, <a href="https://www.combloux.com/" target="_blank" rel="noopener">Combloux</a>, <a href="https://www.prazsurarly.com/" target="_blank" rel="noopener">Praz-sur-Arly</a> et <a href="https://www.saintgervais.com/" target="_blank" rel="noopener">Saint-Gervais</a>.</p>
+</main>
+
+<footer><div class="wrap">© Megève par cœur · <a href="../">Accueil</a> · <a href="../#agenda">L'agenda de Megève &amp; alentours</a> · <a href="../webcams/">Webcams</a> · Données météo : <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0)</div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+/* neige qui tombe dans le bandeau */
+(function(){const c=$("snow");if(!c||matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.hasAttribute("data-ciel"))return;const x=c.getContext("2d");let W2,H2,f=[];
+function sz(){const r=c.getBoundingClientRect();W2=c.width=r.width;H2=c.height=r.height;}sz();addEventListener("resize",sz);
+for(let i=0;i<120;i++){const z=Math.random();f.push({x:Math.random()*W2,y:Math.random()*H2,z,r:.6+z*z*3,s:.3+z*1.1,d:Math.random()*6});}
+(function t(){x.clearRect(0,0,W2,H2);x.fillStyle="#fff";for(const p of f){p.y+=p.s;p.d+=.01;p.x+=Math.sin(p.d)*.4*p.z;if(p.y>H2+5){p.y=-5;p.x=Math.random()*W2;}x.globalAlpha=.35+p.z*.6;x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fill();}requestAnimationFrame(t);})();})();
+</script>
+<script src="/assets/app.js" defer></script>
+<script src="/assets/neige.js" defer></script>
+<script src="/assets/reel-neige.js" defer></script>
+</body>
+</html>

@@ -1,16 +1,18 @@
-// Bouton « Partager ce tableau en Reel » (page Météo & neige, réservé à Vincent).
+// Bouton « Partager ce tableau en Reel » (page Neige /neige/, réservé à Vincent).
 // Visible seulement dans un navigateur connecté à l'admin (clé GitHub enregistrée par /admin/, « mpc_tok »).
 // 1. Le Reel (1080×1920, 15 s, 30 i/s) est fabriqué dans le navigateur : vidéo de fond filmée à Megève
 //    (/videos/reel-neige-fond.mp4, à partir de la 3e seconde de la vidéo d'origine, éclaircie ; à défaut, neige dessinée qui tombe sur les sapins),
 //    le classement « La neige cette semaine » (données /api/neige) qui apparaît station par station,
-//    et la chanson d'Akhilleus « Megève c'est le rêve » (extrait déjà encodé en AAC : /sons/reel-neige.aac).
+//    La vidéo de fond est lue en temps réel (requestVideoFrameCallback) pendant l'encodage : ~15-30 s au lieu
+//    de plusieurs minutes avec une recherche image par image (gardée en secours si le navigateur ne sait pas faire).
+//    Musique : la chanson d'Akhilleus « Megève c'est le rêve » (extrait déjà encodé en AAC : /sons/reel-neige.aac).
 //    Encodage H.264 avec WebCodecs + mp4-muxer (MP4 « faststart », comme le demande Instagram).
-// 2. « Publier sur Instagram » : la vidéo, sa couverture et instagram/reels/<clé>.json (légende, 7 comptes
+// 2. « Publier sur Instagram » : la vidéo, sa couverture et instagram/reels/<clé>.json (légende, 8 comptes
 //    identifiés, lieu Megève) sont envoyés dans le dépôt avec la clé GitHub de l'admin ; une fois le site
 //    redéployé, /api/reel?key=<clé> publie le Reel sur @megeveparcoeur (comme les reels webcams).
 // Autres choix : « Partager… » (feuille de partage du téléphone) ou « Télécharger ».
 (function () {
-  if (!/\/meteo\//.test(location.pathname) || document.documentElement.lang === "en") return;
+  if (!/\/neige\//.test(location.pathname) || document.documentElement.lang === "en") return;
   const get = k => { try { return localStorage.getItem(k); } catch (_) { return null; } };
   const put = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (_) {} };
   // Le bouton s'affiche si la clé de l'admin est enregistrée dans ce navigateur, ou si la page a été ouverte
@@ -21,7 +23,7 @@
 
   const OWNER = "vincentdutheil", REPO = "megeveparcoeur", BRANCH = "main", SITE = "https://www.megeveparcoeur.fr";
   const HOME = ["Megève", "Combloux", "Demi-Quartier", "Praz-sur-Arly", "Saint-Gervais", "Saint-Nicolas-de-Véroce"];
-  const TAGS = ["megeve_officiel", "skimegeve", "megeve_afterski", "lepalaismegeve", "comblouxtourisme", "esfcombloux", "comblouxparcoeur"];
+  const TAGS = ["megeveparcoeur", "megeve_officiel", "skimegeve", "megeve_afterski", "lepalaismegeve", "comblouxtourisme", "esfcombloux", "comblouxparcoeur"];
   const LOCATION = "24274852196"; // Megève (instagram/lieu-megeve.json)
   const W = 1080, H = 1920, FPS = 30, DUR = 15, NF = FPS * DUR;
 
@@ -148,7 +150,10 @@
   async function loadVideo(src) {
     try {
       const r = await fetch(src); if (!r.ok) return null;
-      const v = document.createElement("video"); v.muted = true; v.playsInline = true; v.preload = "auto";
+      const v = document.createElement("video"); v.muted = true; v.defaultMuted = true; v.playsInline = true; v.preload = "auto";
+      v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
+      v.style.cssText = "position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:-1";
+      document.body.appendChild(v);
       v.src = URL.createObjectURL(await r.blob());
       await new Promise((ok, ko) => { v.onloadeddata = ok; v.onerror = ko; setTimeout(ko, 15000); });
       return v;
@@ -161,6 +166,34 @@
       let done = false; const fin = () => { if (!done) { done = true; ok(); } };
       v.addEventListener("seeked", () => (v.requestVideoFrameCallback ? v.requestVideoFrameCallback(fin) : fin()), { once: true });
       setTimeout(fin, 1500); v.currentTime = tt;
+    });
+  }
+  // Lecture en temps réel : à chaque image affichée par la vidéo, on encode toutes les images du Reel
+  // jusqu'à cet instant. Si l'encodeur prend du retard, la vidéo est mise en pause le temps qu'il rattrape.
+  function playCapture(v, one, enc) {
+    return new Promise((ok, ko) => {
+      let f = 0, done = false, busy = false, last = Date.now();
+      const stop = () => { done = true; clearInterval(dog); v.pause(); };
+      const fin = async () => { if (done) return; stop(); try { while (f < NF) await one(f++); ok(); } catch (e) { ko(e); } };
+      const dog = setInterval(() => { if (!done && !busy && Date.now() - last > 4000) fin(); }, 1000); // vidéo bloquée : on finit avec la dernière image
+      const step = async (now, meta) => {
+        if (done) return;
+        last = Date.now(); busy = true;
+        try {
+          while (f < NF && f / FPS <= meta.mediaTime + 0.5 / FPS) await one(f++);
+          if (enc.encodeQueueSize > 6) { v.pause(); while (enc.encodeQueueSize > 2) await sleep(5); }
+          busy = false;
+          if (f >= NF || v.ended) return fin();
+          last = Date.now();
+          v.requestVideoFrameCallback(step);
+          if (v.paused) await v.play();
+        } catch (e) { stop(); ko(e); }
+      };
+      v.addEventListener("ended", () => { if (!busy) fin(); }, { once: true });
+      v.currentTime = 0;
+      v.requestVideoFrameCallback(step);
+      v.play().catch(() => { stop(); // lecture refusée : retour à la méthode image par image
+        (async () => { try { for (; f < NF; f++) { await seek(v, f / FPS); await one(f); while (enc.encodeQueueSize > 3) await sleep(5); } ok(); } catch (e) { ko(e); } })(); });
     });
   }
   function drawVideo(x, v) {
@@ -230,7 +263,7 @@
     x.globalAlpha = a1; x.textAlign = "center";
     x.fillStyle = "rgba(8,19,38,.78)"; rr(x, 90, yb - 22, 900, 108, 24); x.fill();
     x.fillStyle = "#e6eefb"; x.font = NU(700, 25); x.fillText("Nos 4 villages en rouge · prévisions Open-Meteo, susceptibles d'évoluer", 540, yb + 10);
-    x.fillStyle = "#fff"; x.font = NU(800, 40); x.fillText("megeveparcoeur.fr/meteo", 540, yb + 62);
+    x.fillStyle = "#fff"; x.font = NU(800, 40); x.fillText("megeveparcoeur.fr/neige", 540, yb + 62);
     x.textAlign = "left"; x.globalAlpha = 1;
     if (!vid) snow(x, fl, t, true);
   }
@@ -285,16 +318,22 @@
       const enc = new VideoEncoder({ output: (ch, meta) => muxer.addVideoChunk(ch, meta), error: e => { encErr = e; } });
       enc.configure(vcfg);
       let cover = null;
-      for (let f = 0; f < NF; f++) {
+      const one = async f => { // dessine et encode l'image n° f (la vidéo de fond doit déjà être au bon endroit)
         if (encErr) throw encErr;
-        const t = f / FPS; if (vid) await seek(vid, t); frame(x, t, A);
+        const t = f / FPS; frame(x, t, A);
         const vf = new VideoFrame(c, { timestamp: Math.round(f * 1e6 / FPS), duration: Math.round(1e6 / FPS) });
         enc.encode(vf, { keyFrame: f % (FPS * 2) === 0 }); vf.close();
         if (f === FPS * 12) cover = await new Promise(ok => c.toBlob(ok, "image/jpeg", 0.9));
         if (f % 5 === 0) { prog(f / NF); status(`Fabrication du Reel… ${Math.round(f / NF * 100)} %`); }
+      };
+      if (vid && vid.requestVideoFrameCallback) await playCapture(vid, one, enc);
+      else for (let f = 0; f < NF; f++) {
+        if (vid) await seek(vid, f / FPS);
+        await one(f);
         while (enc.encodeQueueSize > 3) await sleep(5);
         if (f % 10 === 0) await sleep(0);
       }
+      if (vid) { vid.pause(); vid.remove(); }
       await enc.flush(); enc.close();
       if (encErr) throw encErr;
       // musique : trames AAC de 1024 échantillons, jusqu'à la fin de la vidéo
@@ -331,7 +370,7 @@
       V.forEach(s => L.push(`• ${s.nom} : ${s.sol} cm au sol`));
       L.push("", `Pas de nouvelle neige annoncée d'ici le ${dLong(d.au)}… on croise les doigts pour la suite ! 🤞`, "", "Et vous, vous montez quand ? ⛷️");
     }
-    L.push("", "🎵 Megève c'est le rêve – Akhilleus", "👉 Le classement mis à jour en continu sur megeveparcoeur.fr/meteo (lien en bio)",
+    L.push("", "🎵 Megève c'est le rêve – Akhilleus", "👉 Le classement mis à jour en continu sur megeveparcoeur.fr/neige (lien en bio)",
       "📍 Megève · Combloux · Demi-Quartier · Praz-sur-Arly · Saint-Gervais · Saint-Nicolas-de-Véroce", "", "#megeve #combloux #prazsurarly #saintgervais #demiquartier #neige #ski #poudreuse #hautesavoie #montblanc #alpes");
     return L.join("\n");
   }
@@ -358,7 +397,7 @@
   }
   async function publish() {
     if (!made || busy) return;
-    if (!confirm("Publier ce Reel maintenant sur @megeveparcoeur (avec la musique, le lieu Megève et les 7 comptes identifiés) ?")) return;
+    if (!confirm("Publier ce Reel maintenant sur @megeveparcoeur (avec la musique, le lieu Megève et les 8 comptes identifiés) ?")) return;
     if (!TOK) {
       const k = (prompt("Clé GitHub de l'admin (github_pat_…), demandée une seule fois sur cet appareil :") || "").trim();
       if (!k) return;
@@ -371,7 +410,7 @@
       const { key, mp4, cover } = made, base = `instagram/reel-${key}`;
       const json = { video: `${SITE}/${base}.mp4`, cover: `${SITE}/${base}-cover.jpg`, caption: cap.value.trim(), tags: TAGS, require_audio: false, location_id: LOCATION };
       await commit([[`${base}.mp4`, mp4], [`${base}-cover.jpg`, cover], [`instagram/reels/${key}.json`, new Blob([JSON.stringify(json, null, 1) + "\n"])]],
-        `Instagram : reel neige ${key.slice(6, 16)} (bouton de la page météo)`);
+        `Instagram : reel neige ${key.slice(6, 16)} (bouton de la page neige)`);
       put("mpc_reel_neige", key);
       await publishStep(key);
     } catch (e) {
@@ -414,6 +453,6 @@
     if (!made) return;
     try { await navigator.clipboard.writeText(cap.value); } catch (_) {}
     navigator.share({ files: [new File([made.mp4], made.key + ".mp4", { type: "video/mp4" })], text: cap.value }).catch(() => {});
-    status("Légende copiée : collez-la dans Instagram, puis identifiez les 7 comptes.");
+    status("Légende copiée : collez-la dans Instagram, puis identifiez les 8 comptes.");
   };
 })();
