@@ -50,8 +50,9 @@
 .rn-cap{width:100%;min-height:150px;font:500 .85rem/1.4 var(--body);border:1.5px solid var(--line);border-radius:12px;padding:9px;background:transparent;color:var(--ink);resize:vertical}
 .rn-meta{margin:0;color:var(--muted);font-size:.78rem;line-height:1.4}
 .rn-act{display:flex;gap:8px;flex-wrap:wrap}.rn-act button{flex:1 1 130px;font:800 .9rem var(--body);border-radius:999px;padding:11px 12px;cursor:pointer}
-.rn-act .go{border:0;color:#fff;background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888)}
+.rn-act .pri{border:0;color:#fff;background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888)}
 .rn-act .sec{border:1.5px solid var(--line);background:transparent;color:var(--ink)}
+.rn-act .go{flex-basis:100%;border:0;background:transparent;color:var(--muted);font-weight:700;font-size:.82rem;padding:6px;text-decoration:underline;text-underline-offset:3px}
 .rn-act button:disabled{opacity:.45;cursor:default}
 @media(max-width:560px){.rn-pv canvas,.rn-pv video{height:38vh}}`;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
@@ -69,7 +70,7 @@
     <p class="rn-st" aria-live="polite"></p>
     <textarea class="rn-cap" aria-label="Légende du Reel" hidden></textarea>
     <p class="rn-meta">🎵 Megève c'est le rêve – Akhilleus · 📍 Megève<br>Identifiés : ${TAGS.map(t => "@" + t).join(" ")}</p>
-    <div class="rn-act"><button type="button" class="go" disabled>Publier sur Instagram</button><button type="button" class="sec sh" hidden disabled>Partager…</button><button type="button" class="sec dl" disabled>Télécharger</button></div>
+    <div class="rn-act"><button type="button" class="pri sh" hidden disabled>Partager…</button><button type="button" class="sec dl" disabled>Télécharger</button><button type="button" class="go" disabled>ou publier directement sur @megeveparcoeur</button></div>
   </div>`;
   document.body.appendChild(dlg);
   const q = s => dlg.querySelector(s), pv = q(".rn-pv"), bar = q(".rn-bar i"), stx = q(".rn-st"), cap = q(".rn-cap");
@@ -355,9 +356,12 @@
       pv.innerHTML = ""; const v = document.createElement("video");
       v.src = URL.createObjectURL(mp4); if (cover) v.poster = URL.createObjectURL(cover); v.controls = true; v.playsInline = true; v.loop = true; pv.appendChild(v);
       cap.value = caption(data); cap.hidden = false; prog(1);
-      status(`Reel prêt (${(mp4.size / 1e6).toFixed(1)} Mo). Vérifiez-le, puis publiez.`);
+      status(`Reel prêt (${(mp4.size / 1e6).toFixed(1)} Mo) : partagez-le ou téléchargez-le.`);
       bGo.disabled = bDl.disabled = false;
-      try { const fl = new File([mp4], key + ".mp4", { type: "video/mp4" }); if (navigator.canShare && navigator.canShare({ files: [fl] })) { bSh.hidden = false; bSh.disabled = false; } } catch (_) {}
+      let canSh = false;
+      try { const fl = new File([mp4], key + ".mp4", { type: "video/mp4" }); canSh = !!(navigator.canShare && navigator.canShare({ files: [fl] })); } catch (_) {}
+      bSh.hidden = !canSh; bSh.disabled = !canSh;
+      bDl.className = (canSh ? "sec" : "pri") + " dl"; // sans feuille de partage (ordinateur), Télécharger devient le bouton principal
     } catch (e) {
       status(e.msg || "Le Reel n'a pas pu être fabriqué : " + (e.message || e), true);
     } finally { busy = false; }
@@ -403,7 +407,7 @@
   }
   async function publish() {
     if (!made || busy) return;
-    if (!confirm("Publier ce Reel maintenant sur @megeveparcoeur (avec la musique, le lieu Megève et les 8 comptes identifiés) ?")) return;
+    if (!confirm("Publier ce Reel tout de suite sur le compte Instagram @megeveparcoeur, sans passer par l'appli ?\n\n(Musique, lieu Megève et 8 comptes identifiés ajoutés automatiquement. Pour le partager vous-même, choisissez plutôt « Partager… » ou « Télécharger ».)")) return;
     if (!TOK) {
       const k = (prompt("Clé GitHub de l'admin (github_pat_…), demandée une seule fois sur cet appareil :") || "").trim();
       if (!k) return;
@@ -414,9 +418,14 @@
     busy = true; bGo.disabled = bSh.disabled = bDl.disabled = true; cap.readOnly = true;
     try {
       const { key, mp4, cover } = made, base = `instagram/reel-${key}`;
-      const json = { video: `${SITE}/${base}.mp4`, cover: `${SITE}/${base}-cover.jpg`, caption: cap.value.trim(), tags: TAGS, require_audio: false, location_id: LOCATION };
-      await commit([[`${base}.mp4`, mp4], [`${base}-cover.jpg`, cover], [`instagram/reels/${key}.json`, new Blob([JSON.stringify(json, null, 1) + "\n"])]],
-        `Instagram : reel neige ${key.slice(6, 16)} (bouton de la page neige)`);
+      // 1) la vidéo et sa couverture ; 2) le JSON qui pointe vers elles via jsDelivr (lisible tout de suite,
+      //    sans attendre que le site soit redéployé), avec l'adresse du site en secours
+      const sha = await commit([[`${base}.mp4`, mp4], [`${base}-cover.jpg`, cover]], `Instagram : reel neige ${key.slice(6, 16)} (vidéo)`);
+      const CDN = `https://cdn.jsdelivr.net/gh/${OWNER}/${REPO}@${sha}`;
+      const json = { video: `${CDN}/${base}.mp4`, cover: `${CDN}/${base}-cover.jpg`, video_site: `${SITE}/${base}.mp4`, cover_site: `${SITE}/${base}-cover.jpg`,
+        caption: cap.value.trim(), tags: TAGS, require_audio: false, location_id: LOCATION };
+      fetch(json.video, { mode: "no-cors" }).catch(() => {}); // prépare le cache jsDelivr pendant l'envoi du JSON
+      await commit([[`instagram/reels/${key}.json`, new Blob([JSON.stringify(json, null, 1) + "\n"])]], `Instagram : reel neige ${key.slice(6, 16)} (bouton de la page neige)`);
       put("mpc_reel_neige", key);
       await publishStep(key);
     } catch (e) {
@@ -427,16 +436,8 @@
   async function publishStep(key) {
     busy = true; bGo.disabled = true;
     try {
-      const video = `${SITE}/instagram/reel-${key}.mp4`;
-      for (let k = 0; ; k++) { // attendre la mise en ligne du site (~1 à 3 min)
-        status(`Mise en ligne de la vidéo sur le site… (${k * 10} s)`); prog(Math.min(0.6, k / 30));
-        const r = await fetch(video + "?v=" + Date.now(), { method: "HEAD", cache: "no-store" }).catch(() => null);
-        if (r && r.ok) break;
-        if (k > 42) throw new Error("la vidéo n'est toujours pas en ligne après 7 min ; rouvrez cette fenêtre plus tard pour reprendre");
-        await sleep(10000);
-      }
       for (let k = 0; ; k++) {
-        status("Publication sur Instagram…" + (k ? ` (traitement de la vidéo, ${k})` : "")); prog(0.6 + Math.min(0.39, k / 25));
+        status("Publication sur Instagram…" + (k ? ` (traitement de la vidéo, ${k * 5} s)` : "")); prog(0.3 + Math.min(0.69, k / 30));
         const r = await fetch("/api/reel?key=" + encodeURIComponent(key), { cache: "no-store" });
         const j = await r.json().catch(() => ({}));
         if (j.ok) {
@@ -444,8 +445,8 @@
           stx.innerHTML = j.link ? `✅ Reel publié ! <a href="${j.link}" target="_blank" rel="noopener">Le voir sur Instagram</a>` : "✅ Reel publié !";
           stx.className = "rn-st"; return;
         }
-        if (j.pending || r.status === 202) { if (k > 15) throw new Error("Instagram traite encore la vidéo ; rouvrez cette fenêtre dans quelques minutes"); await sleep(15000); continue; }
-        if (r.status === 404 && k < 6) { await sleep(10000); continue; } // fichier JSON pas encore visible
+        if (j.pending || r.status === 202) { if (k > 60) throw new Error("Instagram traite encore la vidéo ; rouvrez cette fenêtre dans quelques minutes"); await sleep(5000); continue; }
+        if (r.status === 404 && k < 20) { await sleep(3000); continue; } // fichier JSON pas encore visible
         put("mpc_reel_neige", null);
         throw new Error(j.error || "erreur " + r.status);
       }

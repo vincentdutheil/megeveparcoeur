@@ -8,6 +8,8 @@
 // Sécurité : seul un Reel déjà enregistré dans le dépôt (donc poussé par Vincent ou ses tâches) peut être publié,
 // une seule fois (état dans Redis reel:<clé>), et pas avant son heure « after ».
 // Fichier JSON : { "video": "https://www.megeveparcoeur.fr/instagram/....mp4", "caption": "...",
+//   (ou "video": "https://cdn.jsdelivr.net/gh/vincentdutheil/megeveparcoeur@<commit>/instagram/....mp4", disponible
+//    dès l'envoi dans le dépôt, sans attendre le redéploiement du site ; "video_site" = l'adresse sur le site, en secours)
 //   "audio_id": "123" | null, "audio_query": "Megève c'est le rêve Akhilleus", "audio_title": "Megève c'est le rêve",
 //   "tags": ["megeve_officiel", ...], "cover": "https://.../cover.jpg", "thumb_offset": 1000,
 //   "audio_volume": 100, "video_volume": 0, "after": "2026-11-22T09:00:00+01:00", "require_audio": true,
@@ -80,12 +82,19 @@ module.exports = async (req, res) => {
     const r = await fetch(`https://raw.githubusercontent.com/${OWNER}/${REPO}/main/instagram/reels/${key}.json?t=${Date.now()}`);
     if (!r.ok) return send(404, { ok: false, error: "instagram/reels/" + key + ".json introuvable sur main" });
     const c = await r.json();
-    if (!/^https:\/\/(www\.)?megeveparcoeur\.fr\//.test(c.video || "")) return send(400, { ok: false, error: "la vidéo doit être hébergée sur megeveparcoeur.fr" });
+    const OK_URL = u => /^https:\/\/(www\.)?megeveparcoeur\.fr\//.test(u || "") || new RegExp(`^https://cdn\\.jsdelivr\\.net/gh/${OWNER}/${REPO}@[0-9a-f]{40}/`).test(u || "");
+    if (!OK_URL(c.video) || (c.cover && !OK_URL(c.cover)) || (c.video_site && !OK_URL(c.video_site))) return send(400, { ok: false, error: "la vidéo doit être hébergée sur megeveparcoeur.fr (ou le dépôt via jsDelivr)" });
     if (c.after && Date.now() < Date.parse(c.after)) return send(425, { ok: false, error: "trop tôt : publication prévue après " + c.after });
 
     const st = JSON.parse((await redis("GET", "reel:" + key)) || "{}");
     if (st.published) return send(200, { ok: true, already: true, ...st });
 
+    // secours : si Instagram n'a pas pu lire la vidéo jsDelivr, on repart avec l'adresse du site (une fois en ligne)
+    if (st.useSite) {
+      const h = await fetch(c.video_site, { method: "HEAD" }).catch(() => null);
+      if (!h || !h.ok) return send(202, { ok: false, pending: true, status: "SITE", message: "mise en ligne de la vidéo sur le site…" });
+      c.video = c.video_site; c.cover = c.cover_site || c.cover;
+    }
     if (!st.container) {
       let audioId = c.audio_id || null, audioInfo = null;
       if (!audioId && c.audio_query) {
@@ -114,7 +123,10 @@ module.exports = async (req, res) => {
       const s2 = await graph("/" + st.container, { fields: "status_code,status", access_token: auth.pageToken });
       status = s2.status_code;
       if (status === "FINISHED") break;
-      if (status === "ERROR" || status === "EXPIRED") { await redis("DEL", "reel:" + key); return send(502, { ok: false, error: "traitement Instagram : " + (s2.status || status) }); }
+      if (status === "ERROR" || status === "EXPIRED") {
+        if (c.video_site && !st.useSite) { await redis("SET", "reel:" + key, JSON.stringify({ useSite: true })); return send(202, { ok: false, pending: true, status: "RETRY", message: "nouvel essai avec la vidéo du site" }); }
+        await redis("DEL", "reel:" + key); return send(502, { ok: false, error: "traitement Instagram : " + (s2.status || status) });
+      }
       await sleep(4000);
     }
     if (status !== "FINISHED") return send(202, { ok: false, pending: true, status, message: "vidéo encore en traitement : rappeler la même adresse dans une minute" });
