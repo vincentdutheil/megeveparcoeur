@@ -10,11 +10,11 @@ Usage : python3 tools/story_webcams.py AAAA-MM-JJ [--meteo FICHIER.json] [--cams
     --meteo FICHIER.json : réponse brute d'Open-Meteo (tableau de 2 lieux) déjà téléchargée (ex. via WebFetch).
 Sortie : instagram/webcams-AAAA-MM-JJ-story.jpg (1080x1920, fond bleu nuit uni), puis un résumé
 et une ligne « TAGS {...} » : centre vertical (0-1) de chaque webcam, pour placer les identifications.
-Option --reel [--audio MUSIQUE.mp3] : crée aussi instagram/reel-webcams-AAAA-MM-JJ.mp4 (1080x1920, 20 s, 30 i/s :
+Option --reel [--audio MUSIQUE.mp3] : crée aussi instagram/reel-webcams-AAAA-MM-JJ.mp4 (1080x1920, 14 s, 30 i/s :
 ouverture en plein écran sur la webcam du Mont d'Arbois (panoramique du Mont-Blanc au Mont Joly, sommets nommés),
  qui se dézoome, la météo apparaissant en haut,
- pour laisser apparaître les 3 webcams ensemble (village, Mont d'Arbois, Jaillet), chacune parcourue en entier par
- un panoramique régulier ; pour finir « Belle journée à tous ! » et l'invitation à s'abonner)
+ pour laisser apparaître les 3 webcams ensemble (village, Mont d'Arbois, Jaillet), chacune avec un lent panoramique
+ (une partie du panorama) ; pour finir « Belle journée à tous ! » et l'invitation à s'abonner)
 et instagram/reel-webcams-AAAA-MM-JJ-cover.jpg. Avec --audio, la musique est la bande-son (fondu à la fin).
 Affiche « ATTENTION » si une webcam manque, est trop sombre (nuit) ou si l'image est trop ancienne."""
 import json, sys, pathlib, html, tempfile, datetime as dt, urllib.request, subprocess
@@ -170,7 +170,8 @@ padding:8px 18px 8px 8px;border-radius:999px;font-weight:800;font-size:28px}}
 
 
 # ------------------------------------------------------------------ reel
-FPS, DUREE, END = 30, 20.0, 3.4                 # i/s, durée totale du reel, durée de la carte de fin (s)
+FPS, DUREE, END = 30, 14.0, 3.0                 # i/s, durée totale du reel, durée de la carte de fin (s)
+PAN = 0.5                                       # panoramique : au plus une demi-largeur de bande sur tout le reel
 ZOOM_CAM = "mont-d-arbois"                      # webcam de l'ouverture en plein écran
 ZOOM_HOLD, ZOOM_OUT = 2.4, 1.5                  # plein écran (s), puis durée du dézoom (s)
 # Sommets nommés (comme sur Skaping), en pixels d'une image de référence 2734x720 de la webcam
@@ -310,7 +311,7 @@ def reel(date, ok, m, base_png, audio, tmp):
         for j, ((im, mx, my), ov) in enumerate(layers):
             if j == iz and s_ < 1:
                 continue
-            x, y = round(mx * k), round(my * 0.5)
+            x, y = round(min(mx, bw * PAN) * k), round(my * 0.5)
             band = im.crop((x, y, x + bw, y + bh)).convert("RGBA")
             band.alpha_composite(ov)
             pos = (ZONE[0], ZONE[1] + j * (bh + GAP))
@@ -329,7 +330,7 @@ def reel(date, ok, m, base_png, audio, tmp):
             r0 = src.width / cfg["ref"][0] if cfg else 1
             p0, p1 = [v * r0 for v in cfg.get("pan", (src.width * 0.2, src.width * 0.2))]
             c_hold = p0 + (p1 - p0) * ease(min(t / ZOOM_HOLD, 1))
-            c_band = (zmx * k + bw / 2) / zsc
+            c_band = (min(zmx, bw * PAN) * k + bw / 2) / zsc
             cx = c_hold + (c_band - c_hold) * s_
             h0, h1 = src.height * 0.97, bh / zsc
             sh = h0 + (h1 - h0) * s_
