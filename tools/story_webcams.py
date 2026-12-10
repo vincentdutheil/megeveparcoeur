@@ -239,7 +239,7 @@ def end_card(bw, bh):
     x0, y0 = (bw - w) / 2, cy - 40
     d.rounded_rectangle((x0, y0, x0 + w, y0 + h), radius=h // 2, fill=(255, 255, 255))
     d.text((x0 + 48 - l, y0 + 24 - t), txt, font=f, fill=(12, 26, 52))
-    centre("Ton bain de montagne,", fnt(50, "Bold"), cy + 105, (188, 211, 242))
+    centre("Le bon air de la montagne,", fnt(50, "Bold"), cy + 105, (188, 211, 242))
     centre("chaque matin", fnt(50, "Bold"), cy + 168, (188, 211, 242))
     centre("@megeveparcoeur", fnt(40, "Bold"), cy + 290, (255, 255, 255))
     return ov
