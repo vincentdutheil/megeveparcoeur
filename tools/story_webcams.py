@@ -10,7 +10,7 @@ Usage : python3 tools/story_webcams.py AAAA-MM-JJ [--meteo FICHIER.json] [--cams
     --meteo FICHIER.json : réponse brute d'Open-Meteo (tableau de 2 lieux) déjà téléchargée (ex. via WebFetch).
 Sortie : instagram/webcams-AAAA-MM-JJ-story.jpg (1080x1920, fond bleu nuit uni), puis un résumé
 et une ligne « TAGS {...} » : centre vertical (0-1) de chaque webcam, pour placer les identifications.
-Option --reel [--audio MUSIQUE.mp3] : crée aussi instagram/reel-webcams-AAAA-MM-JJ.mp4 (1080x1920, 14 s, 30 i/s :
+Option --reel [--audio MUSIQUE.mp3] : crée aussi instagram/reel-webcams-AAAA-MM-JJ.mp4 (1080x1920, 12 s, 30 i/s :
 ouverture en plein écran sur la webcam du Mont d'Arbois (panoramique du Mont-Blanc au Mont Joly, sommets nommés),
  qui se dézoome, la météo apparaissant en haut,
  pour laisser apparaître les 3 webcams ensemble (village, Mont d'Arbois, Jaillet), chacune avec un lent panoramique
@@ -170,7 +170,7 @@ padding:8px 18px 8px 8px;border-radius:999px;font-weight:800;font-size:28px}}
 
 
 # ------------------------------------------------------------------ reel
-FPS, DUREE, END = 30, 14.0, 3.0                 # i/s, durée totale du reel, durée de la carte de fin (s)
+FPS, DUREE, END = 30, 12.0, 2.8                 # i/s, durée totale du reel, durée de la carte de fin (s)
 PAN = 0.5                                       # panoramique : au plus une demi-largeur de bande sur tout le reel
 ZOOM_CAM = "mont-d-arbois"                      # webcam de l'ouverture en plein écran
 ZOOM_HOLD, ZOOM_OUT = 2.4, 1.5                  # plein écran (s), puis durée du dézoom (s)
