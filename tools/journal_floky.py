@@ -32,7 +32,8 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FONTS = pathlib.Path("/usr/share/fonts/truetype/google-fonts")
 SON = ROOT / "sons/megeve-c-est-le-reve.mp3"
-LAT, LON, ALT = 45.857, 6.617, 1113          # village de Megève
+LAT, LON, ALT = 45.857, 6.617, 1113          # village de Megève (neige qui tombe au moment du montage)
+ALT_METEO = 1500                              # prévisions du journal : « sur les hauteurs », comme /api/neige
 W, H = 1080, 1920
 NAVY, RED, WHITE = (14, 28, 70), (220, 30, 40), (255, 255, 255)
 MAX_CHARS = 840
@@ -105,14 +106,14 @@ def meteo(jours):
     try:
         d = get_json("https://api.open-meteo.com/v1/forecast?latitude=%s&longitude=%s&elevation=%s&timezone=Europe%%2FParis"
                      "&daily=weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum,precipitation_sum"
-                     "&start_date=%s&end_date=%s" % (LAT, LON, ALT, jours[0], jours[-1]))["daily"]
+                     "&start_date=%s&end_date=%s" % (LAT, LON, ALT_METEO, jours[0], jours[-1]))["daily"]
         if "error" in d: raise ValueError(d)
         return [{"date": j, "type": wmo(d["weather_code"][i], d["snowfall_sum"][i]), "min": round(d["temperature_2m_min"][i]),
                  "max": round(d["temperature_2m_max"][i]), "neige_cm": round(d["snowfall_sum"][i] or 0),
                  "source": "Open-Meteo"} for i, j in enumerate(jours)]
     except Exception as e:
         print("Open-Meteo indisponible (%s), repli sur MET Norway" % e)
-    d = get_json(f"https://api.met.no/weatherapi/locationforecast/2.0/compact?lat={LAT}&lon={LON}&altitude={ALT}")
+    d = get_json(f"https://api.met.no/weatherapi/locationforecast/2.0/compact?lat={LAT}&lon={LON}&altitude={ALT_METEO}")
     out = []
     for j in jours:
         temps, syms, pr = [], [], 0.0
@@ -359,7 +360,7 @@ def fiche(s, sam, k=1.0, opaque=False):
     r = round(22 * k); bw = round(150 * k)
     d.rounded_rectangle([0, 0, w - 1, h - 1], r, fill=(255, 255, 255, 250 if opaque else 235))
     d.rounded_rectangle([0, 0, bw, h - 1], r, fill=RED + (255,)); d.rectangle([bw - r, 0, bw, h - 1], fill=RED + (255,))
-    jour = {"sam. et dim.": "SAM. + DIM.", "sam.": "SAMEDI", "dim.": "DIMANCHE"}[jour_court(s["jours"], sam)]
+    jour = s.get("etiquette") or {"sam. et dim.": "SAM. + DIM.", "sam.": "SAMEDI", "dim.": "DIMANCHE"}[jour_court(s["jours"], sam)]   # « etiquette » : saisie à la main dans donnees.json
     heure = s.get("heure") or ""
     if len(heure) > 9: heure = heure.split(" et ")[0].split("-")[0].split("–")[0]
     f1, f2 = font("Bold", round(22 * k)), font("Bold", round(30 * k))
@@ -406,6 +407,29 @@ def calque_sorties(sorties, sam, lignes, apres, duree, tmp):
     print("fiches sorties à", ", ".join(f"{x:.1f} s" for x in t0s))
     return animer(el, 960, 760, duree, tmp, "sorties")
 
+def ecran_idees(idees, sam, tmp, duree=7.0):
+    """« D'autres idées ce weekend » : une fiche par village, qui arrivent l'une après l'autre (idees dans donnees.json)."""
+    fond_ = fond_etoile(); out = tmp / "idees.mp4"; k = 1.5
+    fiches = [fiche(x, sam, k, opaque=True) for x in idees[:6]]
+    pas = fiches[0].height + 26 if fiches else 0; y0 = 470 + (6 - len(fiches)) * pas // 2
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+                          "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", str(out)], stdin=subprocess.PIPE)
+    for f in range(round(duree * FPS)):
+        t = f / FPS; im = fond_.copy().convert("RGBA"); d = ImageDraw.Draw(im)
+        a = ease(t / 0.4)
+        for txt, ff, yy, col in (("D'AUTRES IDÉES", font("Bold", 78), 230, WHITE), ("ce weekend autour de Megève", font("Medium", 46), 330, (200, 215, 245))):
+            tl = Image.new("RGBA", (W, 120), (0, 0, 0, 0)); td = ImageDraw.Draw(tl)
+            td.text(((W - td.textlength(txt, font=ff)) / 2, 0), txt, font=ff, fill=col)
+            tl.putalpha(tl.split()[3].point(lambda v: int(v * a))); im.alpha_composite(tl, (0, yy))
+        for i, g in enumerate(fiches):
+            b = ease_back((t - 0.5 - 0.45 * i) / 0.45) if t > 0.5 + 0.45 * i else 0
+            if b <= 0: continue
+            x = round((W - g.width) / 2 + (1 - b) * W)
+            im.alpha_composite(g, (max(-g.width + 1, min(W - 1, x)), y0 + i * pas))
+        p.stdin.write(im.convert("RGB").tobytes())
+    p.stdin.close(); p.wait()
+    return out
+
 def ecran_fin(tmp, duree=3.5):
     """Écran de fin : le logo surgit, puis « Tout le programme sur megeveparcoeur.fr » en grand."""
     fond_ = fond_etoile(); R = 460
@@ -441,7 +465,7 @@ def fond_etoile():
         gd.ellipse([x - r, y - r, x + r, y + r], fill=(190, 205, 240))
     return fond_
 
-def generique(sam, tmp, duree=4.3):
+def generique(sam, tmp, duree=2.6):
     """Générique : le logo surgit, tourne sur lui-même et s'arrête sur son verso « MEGÈVE NEWS », puis le titre apparaît."""
     s = dt.date.fromisoformat(sam); dim = s + dt.timedelta(days=1)
     dates = f"{s.day}-{dim.day} {MOIS[dim.month - 1]}" if s.month == dim.month else f"{s.day} {MOIS[s.month - 1]} - {dim.day} {MOIS[dim.month - 1]}"
@@ -462,12 +486,12 @@ def generique(sam, tmp, duree=4.3):
     cy = 820
     for f in range(round(duree * FPS)):
         t = f / FPS; im = fond_.copy().convert("RGBA")
-        k = 0.15 + 0.85 * ease_back(t / 0.35)                               # le logo surgit
-        th = 5 * math.pi * (1 - (1 - min(1, max(0, (t - 0.25) / 1.75))) ** 3)   # 2,5 tours, ralentit, finit sur le verso
+        k = 0.15 + 0.85 * ease_back(t / 0.3)                                # le logo surgit
+        th = 3 * math.pi * (1 - (1 - min(1, max(0, (t - 0.15) / 1.0))) ** 3)    # 1,5 tour, ralentit, finit sur le verso
         c = math.cos(th); img = face if c >= 0 else dos
         w_ = max(4, round(R * k * abs(c))); h_ = round(R * k)
         im.alpha_composite(img.resize((w_, h_), Image.LANCZOS), ((W - w_) // 2, cy - h_ // 2))
-        a = ease((t - 2.0) / 0.45)                                           # titre
+        a = ease((t - 1.0) / 0.4)                                            # titre
         if a > 0:
             tl = Image.new("RGBA", (W, 260), (0, 0, 0, 0)); td = ImageDraw.Draw(tl)
             for txt, fs, yy, col in (("LE JOURNAL DU WEEKEND", 64, 0, WHITE), (f"avec Floky  ·  {dates}", 40, 95, (200, 215, 245))):
@@ -635,13 +659,15 @@ def montage(sam, video, nom_fond="webcam", relire=False, neige_force=None):
     webcam = nom_fond == "webcam"
     calque_ui(sam, donnees["meteo"], "Image en direct : webcam Skaping de la place du village" if webcam else None, cartes=False).save(tmp / "ui.png")
     etiquette().save(tmp / "etiq.png")
-    bandeau = "     •     ".join(f"{s['titre'].split(' (')[0]}, {s['lieu']} · {jour_court(s['jours'], sam)}" + (f" {s['heure']}" if s["heure"] else "")
+    bandeau = "     •     ".join(f"{s['titre'].split(' (')[0]}, {s['lieu']} · {s.get('quand') or jour_court(s['jours'], sam)}" + (f" {s['heure']}" if s["heure"] else "")
                                   + (", gratuit" if s["gratuit"] else "") for s in donnees["sorties"]) + "     •     Tout l'agenda sur megeveparcoeur.fr     •     "
     (tmp / "bandeau.txt").write_text(bandeau * 3)
     larg = ImageDraw.Draw(Image.new("RGB", (1, 1))).textlength(bandeau, font=font("Bold", 38))
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "1", "-i", str(video), "-frames:v", "1", str(tmp / "f.png")], check=True)
-    vi = Image.open(tmp / "f.png").convert("RGB"); vw, vh = vi.size; vert = "0x%02X%02X%02X" % vi.getpixel((5, 5))
-    c = round(vw * 0.972); cx, cy = round(vw * 0.014), round(vh * 0.047)
+    vi = Image.open(tmp / "f.png").convert("RGB"); vw, vh = vi.size; vert = "0x%02X%02X%02X" % vi.getpixel((5, vh // 2))
+    # exports HeyGen avec bandes noires en haut/bas : on démarre le cadrage sous la bande noire
+    haut = next((y for y in range(vh) if sum(vi.getpixel((5, y))) > 60), 0)
+    c = round(vw * 0.972); cx, cy = round(vw * 0.014), max(round(vh * 0.047), haut + 2)
     duree = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(video)],
                                  capture_output=True, text=True, check=True).stdout)
     avec_neige = neige_force if neige_force is not None else (neige_maintenant() if webcam else True)
@@ -670,7 +696,14 @@ def montage(sam, video, nom_fond="webcam", relire=False, neige_force=None):
            "-crf", "18", "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", "-t", f"{duree:.2f}", str(principal)]
     subprocess.run(cmd, check=True)
     # générique (logo qui tourne, verso « MEGÈVE NEWS ») enchaîné en fondu, puis musique sur l'ensemble
-    gen = generique(sam, tmp); fin = ecran_fin(tmp); TG, TF, XF = 4.3, 3.5, 0.4; dec = TG - XF; total = dec + duree - XF + TF
+    gen = generique(sam, tmp); fin = ecran_fin(tmp); TG, TF, XF = 2.6, 3.5, 0.4
+    if donnees.get("idees"):        # « D'autres idées ce weekend » avant l'écran de fin
+        idees = ecran_idees(donnees["idees"], sam, tmp); fin2 = tmp / "fin2.mp4"; TI = 7.0
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(idees), "-i", str(fin), "-filter_complex",
+                        f"[0:v]fps={FPS},format=yuv420p,setsar=1[a];[1:v]fps={FPS},format=yuv420p,setsar=1[b];[a][b]xfade=transition=fade:duration={XF}:offset={TI - XF}[v]",
+                        "-map", "[v]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", str(fin2)], check=True)
+        fin = fin2; TF = TI - XF + TF
+    dec = TG - XF; total = dec + duree - XF + TF
     fc2 = (f"[0:v]fps={FPS},format=yuv420p,setsar=1[g];[1:v]fps={FPS},format=yuv420p,setsar=1[m];[2:v]fps={FPS},format=yuv420p,setsar=1[e];"
            f"[g][m]xfade=transition=fade:duration={XF}:offset={dec:.2f}[gm];[gm][e]xfade=transition=fade:duration={XF}:offset={dec + duree - XF:.2f}[v];"
            f"[1:a]adelay={int(dec * 1000)}|{int(dec * 1000)},apad[voix]")
