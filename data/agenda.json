@@ -708,7 +708,7 @@
   "h": "19h (sam. 11h)",
   "lieu": "Megève",
   "cat": "Sport",
-  "t": "Hockey féminin U18 : France – Norvège",
+  "t": "Hockey U18 féminin : France–Norvège",
   "x": "Trois matches internationaux des moins de 18 ans à la patinoire de Megève : jeudi 10 et vendredi 11 à 19h, samedi 12 à 11h. Entrée gratuite.",
   "u": "https://www.megeve-tourisme.fr/agenda/hockey-sur-glace-feminin-u18-france-norvege/",
   "t_en": "Women's U18 ice hockey: France – Norway",
@@ -728,6 +728,18 @@
   "free": true,
   "t_en": "Saint-Gervais market",
   "x_en": "The Thursday morning market on the Promenade du Mont-Blanc: honey, cheese and jams from small mountain producers, plus fruit and veg, fish and crafts."
+ },
+ {
+  "d": "2026-12-10",
+  "h": "9h",
+  "lieu": "Combloux",
+  "cat": "Culture",
+  "t": "Atelier d'initiation à la réflexologie",
+  "x": "Une matinée pour découvrir les bases de la réflexologie et quelques gestes simples de bien-être.",
+  "u": "https://www.haute-savoie-tourisme.org/8076353-atelier-initiation-a-la-reflexologie",
+  "indoor": true,
+  "t_en": "Introduction to reflexology workshop",
+  "x_en": "A morning session to learn the basics of reflexology and a few simple wellbeing techniques."
  },
  {
   "d": "2026-12-11",
@@ -781,6 +793,18 @@
  },
  {
   "d": "2026-12-12",
+  "lieu": "Praz-sur-Arly",
+  "cat": "Famille",
+  "t": "Atelier carte de Noël",
+  "x": "Un atelier créatif pour fabriquer sa propre carte de vœux de Noël.",
+  "u": "https://www.prazsurarly.com/en/objet_touristique/3034",
+  "kids": true,
+  "indoor": true,
+  "t_en": "Christmas card workshop",
+  "x_en": "A creative workshop to make your own Christmas card."
+ },
+ {
+  "d": "2026-12-12",
   "lieu": "Megève",
   "cat": "Ski",
   "t": "Ouverture progressive des pistes",
@@ -788,6 +812,19 @@
   "u": "https://www.haute-savoie-tourisme.org/services/transport/navettes/4978672-megeve-domaine-skiable",
   "t_en": "Slopes opening gradually",
   "x_en": "Partial opening every day until 18 December, depending on snow."
+ },
+ {
+  "d": "2026-12-12",
+  "d2": "2026-12-13",
+  "h": "10h–12h30, 15h–19h30",
+  "lieu": "Megève",
+  "cat": "Noël",
+  "t": "Mazots des Associations",
+  "x": "Cinq mazots sur la place de l'Église tenus par les associations de Megève : douceurs, spécialités savoyardes, boissons chaudes, musique et grande roue.",
+  "u": "https://www.haute-savoie-tourisme.org/8085638-mazots-des-associations",
+  "kids": true,
+  "t_en": "Local associations' Christmas huts",
+  "x_en": "Five wooden huts on the church square run by Megève's local associations: sweet treats, Savoyard specialities, hot drinks, music and a big wheel."
  },
  {
   "d": "2026-12-12",
@@ -829,7 +866,7 @@
  },
  {
   "d": "2026-12-12",
-  "h": "14h",
+  "h": "14h30",
   "lieu": "Saint-Gervais",
   "cat": "Noël",
   "t": "Arrivée du Père Noël au Parc thermal",
@@ -855,6 +892,20 @@
  },
  {
   "d": "2026-12-12",
+  "h": "19h30",
+  "lieu": "Saint-Gervais",
+  "cat": "Sport",
+  "t": "Hockey : les Yétis Mont-Blanc contre Caen",
+  "x": "Match de championnat des Yétis à la patinoire de Saint-Gervais (ouverture des portes à 18h30). Adulte 14 €, enfant 6 €.",
+  "u": "https://hautesavoiemontblanc-tourisme.com/offres/matchs-de-hockey-les-yetis-mont-blanc-a-saint-gervais-saint-gervais-les-bains-fr-6168577/",
+  "free": false,
+  "indoor": true,
+  "kids": true,
+  "t_en": "Ice hockey: Mont-Blanc Yétis v Caen",
+  "x_en": "League match for the Yétis at the Saint-Gervais ice rink (doors open 6.30pm). Adults €14, children €6."
+ },
+ {
+  "d": "2026-12-12",
   "h": "20h30",
   "lieu": "Megève",
   "cat": "Spectacle",
@@ -876,6 +927,18 @@
   "indoor": true,
   "t_en": "Let's play and sing Savoy together!",
   "x_en": "A join-in music morning at the Loucafé: bring an instrument, your voice or simply the urge to sing Savoyard songs."
+ },
+ {
+  "d": "2026-12-13",
+  "h": "17h30",
+  "lieu": "Megève",
+  "cat": "Concert",
+  "t": "Concert de l'Orchestre d'Harmonie de Megève",
+  "x": "L'harmonie de Megève présente son concert « Palette sonore », sous la direction de Walter Demontrond. Entrée libre.",
+  "u": "https://www.haute-savoie-tourisme.org/5984902-lorchestre-dharmonie-megeve-en-concert",
+  "free": true,
+  "t_en": "Megève Concert Band in concert",
+  "x_en": "Megève's concert band performs its 'Palette sonore' programme, conducted by Walter Demontrond. Free entry."
  },
  {
   "d": "2026-12-15",
@@ -903,6 +966,32 @@
   "free": true,
   "kids": true,
   "indoor": true
+ },
+ {
+  "d": "2026-12-16",
+  "h": "14h30–17h30",
+  "lieu": "Combloux",
+  "cat": "Noël",
+  "t": "Marché de Noël : dégustation de brioche des rois",
+  "x": "Après-midi gourmand en ambiance café : dégustation de brioche des rois et kits de pâtisserie en vente. Accès libre.",
+  "u": "https://hautesavoiemontblanc-tourisme.com/offres/marche-de-noel-combloux-fr-6946676/",
+  "free": true,
+  "kids": true,
+  "t_en": "Christmas market: brioche tasting",
+  "x_en": "A cosy café-style afternoon with brioche des rois tastings and baking kits for sale. Free entry."
+ },
+ {
+  "d": "2026-12-16",
+  "h": "16h30",
+  "lieu": "Saint-Gervais",
+  "cat": "Famille",
+  "t": "Goûter conté",
+  "x": "Un goûter accompagné d'histoires pour les enfants, à l'Hôtel des 2 Gares au Fayet.",
+  "u": "https://www.haute-savoie-tourisme.org/8022034-gouter-conte",
+  "kids": true,
+  "indoor": true,
+  "t_en": "Storytelling tea party",
+  "x_en": "An afternoon snack with stories for children at the Hôtel des 2 Gares in Le Fayet."
  },
  {
   "d": "2026-12-17",
@@ -942,6 +1031,19 @@
  },
  {
   "d": "2026-12-18",
+  "h": "18h et 20h",
+  "lieu": "Saint-Gervais",
+  "cat": "Concert",
+  "t": "Concert de Noël des Chambelles",
+  "x": "Le chœur des Chambelles donne son concert de Noël à l'église réformée : séance pour les enfants à 18h, pour les adultes à 20h. Participation libre au profit d'une association, vin chaud offert.",
+  "u": "https://www.planeteski.com/station/gervais-mont-blanc/134-99497-231-noel-avec-les-chambelles.html",
+  "indoor": true,
+  "kids": true,
+  "t_en": "Les Chambelles Christmas concert",
+  "x_en": "The Chambelles choir's Christmas concert at the Reformed church: a session for children at 6pm and for adults at 8pm. Donations go to a charity; mulled wine offered."
+ },
+ {
+  "d": "2026-12-18",
   "h": "19h",
   "lieu": "Megève",
   "cat": "Spectacle",
@@ -955,6 +1057,20 @@
  },
  {
   "d": "2026-12-19",
+  "d2": "2027-04-30",
+  "lieu": "Saint-Gervais",
+  "cat": "Expo",
+  "t": "Expo « Rouge comme neige »",
+  "x": "Exposition à la Maison forte de Hautetour sur la neige et ses couleurs, avec visites-ateliers en famille pendant les vacances.",
+  "u": "https://hautesavoiemontblanc-tourisme.com/en/offers/visite-atelier-famille-exposition-rouge-comme-neige-saint-gervais-les-bains-en-6823137/",
+  "always": true,
+  "kids": true,
+  "indoor": true,
+  "t_en": "'Rouge comme neige' exhibition",
+  "x_en": "An exhibition at the Maison Forte de Hautetour about snow and its colours, with family tour-and-workshop sessions during the holidays."
+ },
+ {
+  "d": "2026-12-19",
   "d2": "2027-12-19",
   "lieu": "Megève",
   "cat": "Expo",
@@ -965,6 +1081,19 @@
   "t_en": "La Vie d'Artiste studio-gallery",
   "x_en": "Sculptures and paintings to discover in the artist's studio, allée des Planes, by appointment.",
   "indoor": true
+ },
+ {
+  "d": "2026-12-19",
+  "d2": "2027-04-04",
+  "lieu": "Saint-Gervais",
+  "cat": "Famille",
+  "t": "Luge by night avec l'ESF",
+  "x": "3 km de luge de nuit entre le Mont d'Arbois et le Bettex, les mardis, mercredis et jeudis (28 €, luge fournie, forfait en plus, dès 8 ans avec un adulte). Sur réservation.",
+  "u": "https://hautesavoiemontblanc-tourisme.com/offres/luge-by-night-esf-saint-gervais-mont-blanc-saint-gervais-les-bains-fr-6234695/",
+  "free": false,
+  "kids": true,
+  "t_en": "Night sledging with the ESF",
+  "x_en": "A 3 km night-time sledge run from Mont d'Arbois down to Le Bettex on Tuesdays, Wednesdays and Thursdays (€28, sledge included, lift pass extra, from age 8 with an adult). Booking required."
  },
  {
   "d": "2026-12-19",
@@ -1026,6 +1155,34 @@
  },
  {
   "d": "2026-12-19",
+  "d2": "2026-12-30",
+  "h": "10h–12h30, 15h–19h30",
+  "lieu": "Megève",
+  "cat": "Noël",
+  "t": "Mazots des Associations (tous les jours)",
+  "x": "Les mazots des associations reviennent chaque jour sur la place de l'Église : gourmandises, boissons chaudes, animations musicales et sportives, grande roue.",
+  "u": "https://www.haute-savoie-tourisme.org/8085638-mazots-des-associations",
+  "kids": true,
+  "t_en": "Local associations' Christmas huts (daily)",
+  "x_en": "The associations' huts are back every day on the church square: treats, hot drinks, music and sports activities, plus a big wheel."
+ },
+ {
+  "d": "2026-12-19",
+  "d2": "2027-03-28",
+  "h": "10h–16h",
+  "lieu": "Megève",
+  "cat": "Famille",
+  "t": "Le Village des Lutins à Rochebrune",
+  "x": "Espace de jeux pour les enfants au sommet du téléphérique de Rochebrune, avec un thème d'animation différent chaque semaine. Gratuit (forfait piéton ou ski nécessaire).",
+  "u": "https://www.megeve-tourisme.fr/en/agenda/animation-au-village-des-lutins/",
+  "always": true,
+  "free": true,
+  "kids": true,
+  "t_en": "The Elves' Village at Rochebrune",
+  "x_en": "A play area for children at the top of the Rochebrune cable car, with a different activity theme each week. Free (lift pass needed)."
+ },
+ {
+  "d": "2026-12-19",
   "d2": "2026-12-20",
   "h": "10h–18h (dim. 17h)",
   "lieu": "Saint-Gervais",
@@ -1081,6 +1238,20 @@
  },
  {
   "d": "2026-12-19",
+  "h": "16h",
+  "lieu": "Saint-Gervais",
+  "cat": "Spectacle",
+  "t": "« L'orange de Noël », théâtre musical",
+  "x": "Un conte musical de Noël au Théâtre Montjoie, à voir en famille.",
+  "u": "https://www.billetreduc.com/spectacle/l-orange-de-noel-381921",
+  "free": false,
+  "kids": true,
+  "indoor": true,
+  "t_en": "'L'orange de Noël', musical theatre",
+  "x_en": "A musical Christmas tale at the Théâtre Montjoie, ideal for families (in French)."
+ },
+ {
+  "d": "2026-12-19",
   "h": "16h–18h",
   "lieu": "Megève",
   "cat": "Culture",
@@ -1090,6 +1261,46 @@
   "t_en": "Book signing with Marilyn Vitry",
   "x_en": "Book signing at the library.",
   "indoor": true
+ },
+ {
+  "d": "2026-12-19",
+  "d2": "2027-04-04",
+  "h": "17h",
+  "lieu": "Saint-Gervais",
+  "cat": "Ski",
+  "t": "Les P'tits Flambeaux de l'ESF au Bettex",
+  "x": "Descente aux flambeaux depuis le Mont d'Arbois jusqu'au Bettex par la piste verte, au profit d'une association (rendez-vous 17h à l'ESF du Bettex, 15 €, niveau 2ᵉ étoile). Dates à confirmer auprès de l'ESF.",
+  "u": "https://hautesavoiemontblanc-tourisme.com/en/offers/les-ptits-flambeaux-esf-saint-gervais-mont-blanc-saint-gervais-les-bains-en-6216189/",
+  "free": false,
+  "kids": true,
+  "t_en": "ESF torchlight descent at Le Bettex",
+  "x_en": "Charity torchlit descent from Mont d'Arbois down to Le Bettex on a green run (meet 5pm at the Le Bettex ESF, €15, 2nd-star level). Dates to be confirmed with the ski school."
+ },
+ {
+  "d": "2026-12-19",
+  "h": "17h30–19h30",
+  "lieu": "Saint-Gervais",
+  "cat": "Noël",
+  "t": "Rencontre avec le Père Noël et déambulation des lutins",
+  "x": "Photos avec le Père Noël sur la promenade du Mont-Blanc, puis des lutins farceurs jongleurs déambulent dans les rues. Gratuit.",
+  "u": "https://www.saintgervais.com/jai-envie/evenement-et-animation/agenda/noel-a-st-gervais-deambulation-de-noel-saint-gervais-les-bains-fr-6938295/",
+  "free": true,
+  "kids": true,
+  "t_en": "Meet Father Christmas and the elves' parade",
+  "x_en": "Photos with Father Christmas on the Promenade du Mont-Blanc, followed by mischievous juggling elves roaming the streets. Free."
+ },
+ {
+  "d": "2026-12-19",
+  "h": "18h",
+  "lieu": "Saint-Gervais",
+  "cat": "Spectacle",
+  "t": "« Sous le sapin… les emmerdes ! »",
+  "x": "Comédie de fin d'année au Théâtre Montjoie.",
+  "u": "https://www.billetreduc.com/spectacle/sous-le-sapin-les-emmerdes-348386",
+  "free": false,
+  "indoor": true,
+  "t_en": "'Sous le sapin… les emmerdes !'",
+  "x_en": "A festive comedy at the Théâtre Montjoie (in French)."
  },
  {
   "d": "2026-12-19",
@@ -1142,6 +1353,19 @@
   "indoor": true,
   "t_en": "Christmas concert by the Combloux Harmonicas",
   "x_en": "Christmas carols and popular tunes in Sainte-Marie-Madeleine church with the Harmonicas de Combloux group."
+ },
+ {
+  "d": "2026-12-20",
+  "h": "17h30",
+  "lieu": "Saint-Gervais",
+  "cat": "Fête",
+  "t": "Pot d'accueil musical et parade de Noël",
+  "x": "Pot d'accueil en musique avec le duo Mr & Mrs Ginger sur la promenade du Mont-Blanc, puis parade des Elfyzarine à 18h30. Gratuit.",
+  "u": "https://hautesavoiemontblanc-tourisme.com/offres/noel-a-st-gervais-dimanche-20-programme-complet-saint-gervais-les-bains-fr-6948576/",
+  "free": true,
+  "kids": true,
+  "t_en": "Musical welcome drink and Christmas parade",
+  "x_en": "Welcome drink with live Christmas songs by the duo Mr & Mrs Ginger on the Promenade du Mont-Blanc, then the Elfyzarine parade at 6.30pm. Free."
  },
  {
   "d": "2026-12-20",
@@ -1465,6 +1689,18 @@
  },
  {
   "d": "2026-12-23",
+  "lieu": "Saint-Gervais",
+  "cat": "Famille",
+  "t": "Histoires d'ombres",
+  "x": "Contes en théâtre d'ombres pour les enfants dès 3 ans, accompagnés d'un adulte. Réservation par SMS au 07 60 04 15 84 jusqu'à la veille 18h.",
+  "u": "https://www.planeteski.com/station/gervais-mont-blanc/134-94618-231-animation-histoires-ombres.html",
+  "kids": true,
+  "indoor": true,
+  "t_en": "Shadow stories",
+  "x_en": "Shadow-puppet storytelling for children aged 3 and over with an adult. Book by text on 07 60 04 15 84 by 6pm the day before."
+ },
+ {
+  "d": "2026-12-23",
   "h": "11h",
   "lieu": "Megève",
   "cat": "Noël",
@@ -1596,6 +1832,17 @@
  },
  {
   "d": "2026-12-24",
+  "lieu": "Praz-sur-Arly",
+  "cat": "Spectacle",
+  "t": "Spectacle de feu",
+  "x": "Un spectacle de feu pour la veille de Noël au village.",
+  "u": "https://www.planeteski.com/station/praz-sur-arly/134-98828-231-spectacle-feu.html",
+  "kids": true,
+  "t_en": "Fire show",
+  "x_en": "A fire show in the village on Christmas Eve."
+ },
+ {
+  "d": "2026-12-24",
   "d2": "2027-03-04",
   "h": "10h30",
   "lieu": "Praz-sur-Arly",
@@ -1723,6 +1970,19 @@
  },
  {
   "d": "2026-12-25",
+  "d2": "2026-12-26",
+  "lieu": "Praz-sur-Arly",
+  "cat": "Noël",
+  "t": "Atterrissage du Père Noël en parapente",
+  "x": "Le Père Noël arrive du ciel en parapente pour retrouver les enfants à Praz-sur-Arly.",
+  "u": "https://www.planeteski.com/station/praz-sur-arly/134-99027-231-atterissage-pere-noel-parapente.html",
+  "kids": true,
+  "free": true,
+  "t_en": "Father Christmas lands by paraglider",
+  "x_en": "Father Christmas drops in by paraglider to meet the children in Praz-sur-Arly."
+ },
+ {
+  "d": "2026-12-25",
   "h": "10h",
   "lieu": "Combloux",
   "cat": "Noël",
@@ -1733,6 +1993,19 @@
   "indoor": true,
   "t_en": "Christmas Day Mass",
   "x_en": "Christmas Day Mass in the baroque Saint-Nicolas church."
+ },
+ {
+  "d": "2026-12-25",
+  "h": "14h–16h",
+  "lieu": "Combloux",
+  "cat": "Noël",
+  "t": "Balade de Noël et goûter à la ferme",
+  "x": "Balade guidée dans Combloux décoré pour Noël, puis goûter à la Ferme à Isidore avec un lutin, et peut-être le Père Noël. 5 €, sur réservation.",
+  "u": "https://www.haute-savoie-tourisme.org/7601400-balade-decouverte-de-noel-et-gouter-a-la-ferme",
+  "free": false,
+  "kids": true,
+  "t_en": "Christmas walk and farm snack",
+  "x_en": "A guided walk through Combloux in its Christmas finery, then a snack at the Ferme à Isidore with an elf, and maybe Father Christmas. €5, booking required."
  },
  {
   "d": "2026-12-25",
@@ -1974,6 +2247,20 @@
  },
  {
   "d": "2026-12-30",
+  "h": "16h30",
+  "lieu": "Saint-Gervais",
+  "cat": "Spectacle",
+  "t": "« Trouillette à l'école des lutins farceurs »",
+  "x": "Spectacle pour enfants au Théâtre Montjoie pendant les vacances de Noël.",
+  "u": "https://www.billetreduc.com/spectacle/trouillette-a-l-ecole-des-lutins-farceurs-420492",
+  "free": false,
+  "kids": true,
+  "indoor": true,
+  "t_en": "'Trouillette at the school for prankster elves'",
+  "x_en": "A children's show at the Théâtre Montjoie during the Christmas holidays (in French)."
+ },
+ {
+  "d": "2026-12-30",
   "h": "16h–18h",
   "lieu": "Megève",
   "cat": "Culture",
@@ -2007,6 +2294,20 @@
   "kids": true,
   "t_en": "Night Nordic skiing at La Livraz",
   "x_en": "The cross-country area opens after dark: headlamp skiing, laser biathlon with the ESF, a lit sledging run and snacks."
+ },
+ {
+  "d": "2026-12-30",
+  "h": "18h–19h15",
+  "lieu": "Saint-Gervais",
+  "cat": "Culture",
+  "t": "Visite de l'église de Saint-Gervais à la torche",
+  "x": "Découverte de l'église à la lueur des lampes torches avec une guide (apportez la vôtre). 2 €, réservation la veille avant 18h au 04 50 47 78 95.",
+  "u": "https://hautesavoiemontblanc-tourisme.com/en/offers/visite-de-leglise-de-saint-gervais-a-la-torche-saint-gervais-les-bains-en-6825786/",
+  "free": false,
+  "indoor": true,
+  "kids": true,
+  "t_en": "Torchlit tour of Saint-Gervais church",
+  "x_en": "Explore the church by torchlight with a guide (bring your own torch). €2, book by 6pm the day before on 04 50 47 78 95."
  },
  {
   "d": "2026-12-30",
@@ -2080,6 +2381,18 @@
   "t_en": "Tof Mercier concert",
   "x_en": "The Combloux-born singer-songwriter plays live before New Year's Eve, at the tourist office. Free.",
   "free": true
+ },
+ {
+  "d": "2026-12-31",
+  "h": "19h",
+  "lieu": "Saint-Gervais",
+  "cat": "Fête",
+  "t": "Soirée du Nouvel An sur la promenade",
+  "x": "Réveillon en plein air sur la promenade du Mont-Blanc : vœux de l'office de tourisme, vin chaud, jus de pomme chaud, DJ et surprises.",
+  "u": "https://www.saintgervais.com/jai-envie/evenement-et-animation/agenda/soiree-du-nouvel-an-a-saint-gervais-mont-blanc-saint-gervais-les-bains-fr-5305106/",
+  "kids": true,
+  "t_en": "New Year's Eve on the Promenade",
+  "x_en": "An open-air New Year's Eve on the Promenade du Mont-Blanc: greetings from the tourist office, mulled wine, hot apple juice, a DJ and surprises."
  },
  {
   "d": "2026-12-31",
@@ -2202,6 +2515,18 @@
   "u": "https://www.prazsurarly.com/fr/agenda/evenements-et-animations/36eme-montgolfiades-internationales",
   "t_en": "36th International Montgolfiades",
   "x_en": "Around thirty hot-air balloons take off above the snowy peaks, with first flights and activities. Programme being finalised."
+ },
+ {
+  "d": "2027-01-09",
+  "d2": "2027-03-04",
+  "lieu": "Praz-sur-Arly",
+  "cat": "Famille",
+  "t": "Atelier des bambins des bois",
+  "x": "Atelier créatif pour les enfants autour du bois et de la nature, pendant la saison d'hiver.",
+  "u": "https://www.planeteski.com/station/praz-sur-arly/134-98827-231-atelier-des-bambins-des-bois.html",
+  "kids": true,
+  "t_en": "Little woodland workshop",
+  "x_en": "A creative workshop for children around wood and nature during the winter season."
  },
  {
   "d": "2027-01-09",
@@ -2328,6 +2653,20 @@
  },
  {
   "d": "2027-01-23",
+  "h": "19h30",
+  "lieu": "Saint-Gervais",
+  "cat": "Sport",
+  "t": "Hockey : les Yétis Mont-Blanc contre Meudon",
+  "x": "Match à domicile des Yétis à la patinoire de Saint-Gervais. Adulte 14 €, enfant 6 €, pack famille 34 €.",
+  "u": "https://hautesavoiemontblanc-tourisme.com/offres/matchs-de-hockey-les-yetis-mont-blanc-a-saint-gervais-saint-gervais-les-bains-fr-6168577/",
+  "free": false,
+  "indoor": true,
+  "kids": true,
+  "t_en": "Ice hockey: Mont-Blanc Yétis v Meudon",
+  "x_en": "Home match for the Yétis at the Saint-Gervais ice rink. Adults €14, children €6, family pack €34."
+ },
+ {
+  "d": "2027-01-23",
   "h": "20h30",
   "lieu": "Megève",
   "cat": "Spectacle",
@@ -2337,6 +2676,20 @@
   "t_en": "Jérôme Commandeur",
   "x_en": "“Jérôme Commandeur tente des trucs” (comedy, in French), at the Palais. Sold out.",
   "indoor": true
+ },
+ {
+  "d": "2027-01-24",
+  "h": "15h",
+  "lieu": "Saint-Gervais",
+  "cat": "Spectacle",
+  "t": "« Patapon et la forêt des chansons »",
+  "x": "Théâtre musical pour les tout-petits au Théâtre Montjoie.",
+  "u": "https://www.billetreduc.com/spectacle/patapon-et-la-foret-des-chansons-385343",
+  "free": false,
+  "kids": true,
+  "indoor": true,
+  "t_en": "'Patapon and the forest of songs'",
+  "x_en": "A musical show for young children at the Théâtre Montjoie (in French)."
  },
  {
   "d": "2027-01-24",
@@ -2350,6 +2703,19 @@
   "indoor": true,
   "t_en": "Le connard parfait n'existe pas",
   "x_en": "A couples comedy at the Théâtre Montjoie (in French)."
+ },
+ {
+  "d": "2027-01-24",
+  "h": "19h",
+  "lieu": "Saint-Gervais",
+  "cat": "Spectacle",
+  "t": "« Una Roberta débarque à Saint-Gervais »",
+  "x": "Seule-en-scène humoristique au Théâtre Montjoie.",
+  "u": "https://www.billetreduc.com/spectacle/una-roberta-a-saint-gervais-les-bains-411339",
+  "free": false,
+  "indoor": true,
+  "t_en": "'Una Roberta lands in Saint-Gervais'",
+  "x_en": "A comedy one-woman show at the Théâtre Montjoie (in French)."
  },
  {
   "d": "2027-01-27",
@@ -2377,6 +2743,20 @@
   "free": true,
   "kids": true,
   "indoor": true
+ },
+ {
+  "d": "2027-01-30",
+  "h": "19h30",
+  "lieu": "Saint-Gervais",
+  "cat": "Sport",
+  "t": "Hockey : les Yétis Mont-Blanc contre Cholet",
+  "x": "Match à domicile des Yétis à la patinoire de Saint-Gervais. Adulte 14 €, enfant 6 €, pack famille 34 €.",
+  "u": "https://hautesavoiemontblanc-tourisme.com/offres/matchs-de-hockey-les-yetis-mont-blanc-a-saint-gervais-saint-gervais-les-bains-fr-6168577/",
+  "free": false,
+  "indoor": true,
+  "kids": true,
+  "t_en": "Ice hockey: Mont-Blanc Yétis v Cholet",
+  "x_en": "Home match for the Yétis at the Saint-Gervais ice rink. Adults €14, children €6, family pack €34."
  },
  {
   "d": "2027-01-30",
@@ -2465,6 +2845,20 @@
   "u": "https://www.escapadesmontblanc.com/fete-et-manifestation/parent-malgre-lui-spectacle-de-thomas-dillinger/",
   "t_en": "“Parent malgré lui”, ventriloquism",
   "x_en": "The ventriloquism show is back for the winter holidays (6, 8, 15, 22, 27 February and 1 March). Pay what you like."
+ },
+ {
+  "d": "2027-02-06",
+  "h": "19h30",
+  "lieu": "Saint-Gervais",
+  "cat": "Sport",
+  "t": "Hockey : les Yétis Mont-Blanc contre Valenciennes",
+  "x": "Match à domicile des Yétis à la patinoire de Saint-Gervais. Adulte 14 €, enfant 6 €, pack famille 34 €.",
+  "u": "https://hautesavoiemontblanc-tourisme.com/offres/matchs-de-hockey-les-yetis-mont-blanc-a-saint-gervais-saint-gervais-les-bains-fr-6168577/",
+  "free": false,
+  "indoor": true,
+  "kids": true,
+  "t_en": "Ice hockey: Mont-Blanc Yétis v Valenciennes",
+  "x_en": "Home match for the Yétis at the Saint-Gervais ice rink. Adults €14, children €6, family pack €34."
  },
  {
   "d": "2027-02-07",
@@ -2570,6 +2964,19 @@
   "indoor": true,
   "t_en": "Neon spin class (Tuesdays)",
   "x_en": "An indoor cycling class with music and neon lights at the Palais fitness area."
+ },
+ {
+  "d": "2027-02-09",
+  "h": "18h30–20h",
+  "lieu": "Saint-Gervais",
+  "cat": "Culture",
+  "t": "Conférence « Couleurs de neige »",
+  "x": "Marie Dumont, du Centre d'études de la neige, explique pourquoi la neige change de couleur et l'effet du réchauffement. Entrée libre, à Hautetour.",
+  "u": "https://hautesavoiemontblanc-tourisme.com/offres/conference-couleurs-de-neige-par-marie-dumont-saint-gervais-les-bains-fr-6822921/",
+  "free": true,
+  "indoor": true,
+  "t_en": "Talk: 'The colours of snow'",
+  "x_en": "Marie Dumont of the Snow Research Centre explains why snow changes colour and how warming affects it. Free entry, at Hautetour."
  },
  {
   "d": "2027-02-09",
@@ -2828,6 +3235,20 @@
  },
  {
   "d": "2027-02-16",
+  "d2": "2027-02-18",
+  "h": "19h30",
+  "lieu": "Saint-Gervais",
+  "cat": "Concert",
+  "t": "Festival d'hiver de la Fondation Gautier Capuçon",
+  "x": "Trois soirées de concerts classiques à l'église de Saint-Gervais, avec tables rondes et ateliers en journée. Tarifs et programme à venir.",
+  "u": "https://hautesavoiemontblanc-tourisme.com/offres/festival-dhiver-fondation-gautier-capucon-saint-gervais-les-bains-fr-6157218/",
+  "free": false,
+  "indoor": true,
+  "t_en": "Gautier Capuçon Foundation Winter Festival",
+  "x_en": "Three evenings of classical concerts in Saint-Gervais church, with round tables and daytime workshops. Prices and programme to be announced."
+ },
+ {
+  "d": "2027-02-16",
   "h": "19h30",
   "lieu": "Megève",
   "cat": "Sport",
@@ -2968,6 +3389,19 @@
   "indoor": true
  },
  {
+  "d": "2027-02-23",
+  "h": "18h30–19h45",
+  "lieu": "Saint-Gervais",
+  "cat": "Culture",
+  "t": "Conférence « Saint-Gervais/Courmayeur : des guides de bonnes compagnies »",
+  "x": "Julien Pelloux retrace les liens entre les compagnies de guides de Saint-Gervais et de Courmayeur. Gratuit, places limitées, à Hautetour.",
+  "u": "https://hautesavoiemontblanc-tourisme.com/offres/conference-saint-gervais-courmayeur-des-guides-de-bonnes-compagnies-par-julien-pelloux-saint-gervais-les-bains-fr-6297137/",
+  "free": true,
+  "indoor": true,
+  "t_en": "Talk: the guides of Saint-Gervais and Courmayeur",
+  "x_en": "Julien Pelloux traces the ties between the mountain guide companies of Saint-Gervais and Courmayeur. Free, limited places, at Hautetour."
+ },
+ {
   "d": "2027-02-24",
   "h": "19h30–22h30",
   "lieu": "Megève",
@@ -3043,6 +3477,19 @@
   "t_en": "Repair Café",
   "x_en": "Volunteers fix small appliances and clothes for free, under the presbytery. No appointment needed.",
   "kids": true
+ },
+ {
+  "d": "2027-03-01",
+  "d2": "2027-03-04",
+  "lieu": "Praz-sur-Arly",
+  "cat": "Famille",
+  "t": "Festival Street Art : Raclette Run",
+  "x": "Chasse au trésor sur smartphone à travers la station à la découverte des œuvres de street art. Gratuit et en famille.",
+  "u": "https://prazsurarly.labellemontagne.com/fr/evenements/",
+  "free": true,
+  "kids": true,
+  "t_en": "Street Art Festival: Raclette Run",
+  "x_en": "A smartphone treasure hunt around the resort to discover street art. Free and family-friendly."
  },
  {
   "d": "2027-03-02",
@@ -3159,6 +3606,17 @@
   "v": true,
   "t_en": "Geneva Banks Ski Cup",
   "x_en": "A sporting and charity event bringing together staff from Geneva's banks (meeting point: Cuchet car park)."
+ },
+ {
+  "d": "2027-03-07",
+  "lieu": "Praz-sur-Arly",
+  "cat": "Gastronomie",
+  "t": "Randonnée gourmande « Le chemin des Contrebandiers »",
+  "x": "Balade en raquettes ponctuée de haltes gourmandes sur l'ancien chemin des contrebandiers.",
+  "u": "https://www.planeteski.com/station/praz-sur-arly/134-99669-231-randonnee-gourmande-quot-chemin-des-contrebandiers-quot.html",
+  "free": false,
+  "t_en": "Gourmet hike: the Smugglers' Path",
+  "x_en": "A snowshoe walk with tasting stops along the old smugglers' path."
  },
  {
   "d": "2027-03-07",
