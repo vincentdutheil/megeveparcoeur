@@ -7,6 +7,7 @@
 //   GET  /api/compteur?days=30    → totaux + détail par jour (admin : en-tête X-GH-Token)
 const OWNER = "vincentdutheil", REPO = "megeveparcoeur";
 const KINDS = ["web", "app", "install"];
+const ALL = [...KINDS, "qr"]; // « qr » : scans des QR imprimés, comptés par /api/go
 const RURL = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const RTOK = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
 const okTokens = new Map();
@@ -60,14 +61,14 @@ module.exports = async (req, res) => {
     const n = Math.min(365, Math.max(1, parseInt(url.searchParams.get("days") || "30", 10) || 30));
     const days = [];
     for (let i = n - 1; i >= 0; i--) days.push(dayOf(new Date(Date.now() - i * 864e5)));
-    const r = await pipeline([["MGET", ...KINDS.map(k => "cpt:" + k)], ["GET", "cpt:depuis"], ...days.map(d => ["HGETALL", "cpt:j:" + d])]);
-    const total = {}; KINDS.forEach((k, i) => total[k] = +(r[0][i] || 0));
+    const r = await pipeline([["MGET", ...ALL.map(k => "cpt:" + k)], ["GET", "cpt:depuis"], ...days.map(d => ["HGETALL", "cpt:j:" + d])]);
+    const total = {}; ALL.forEach((k, i) => total[k] = +(r[0][i] || 0));
     const series = days.map((d, i) => {
-      const h = r[i + 2] || [], o = { day: d, web: 0, app: 0, install: 0 };
-      for (let j = 0; j < h.length; j += 2) if (KINDS.includes(h[j])) o[h[j]] = +h[j + 1];
+      const h = r[i + 2] || [], o = { day: d, web: 0, app: 0, install: 0, qr: 0 };
+      for (let j = 0; j < h.length; j += 2) if (ALL.includes(h[j])) o[h[j]] = +h[j + 1];
       return o;
     });
-    const period = {}; KINDS.forEach(k => period[k] = series.reduce((a, s) => a + s[k], 0));
+    const period = {}; ALL.forEach(k => period[k] = series.reduce((a, s) => a + s[k], 0));
     return send(200, { ok: true, since: r[1], total, period, days: n, series });
   } catch (e) {
     return send(e.code || 502, { ok: false, error: String(e.message || e).slice(0, 200) });

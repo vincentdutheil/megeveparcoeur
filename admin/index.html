@@ -392,15 +392,16 @@ async function loadCpt(){
   const b=$("cbody");
   let j;try{const r=await fetch("/api/compteur?days="+Math.max(sDays,30),{headers:{"X-GH-Token":token}});j=await r.json();}catch(e){j={ok:false,error:e.message};}
   if(!j.ok){b.innerHTML=`<p class="muted">${j.error==="auth"?"Accès refusé : reconnectez-vous à l'admin.":"Compteur indisponible : "+esc(j.error||"erreur")}</p>`;return;}
-  const T=j.total,ser=j.series.slice(-sDays),P={web:0,app:0,install:0};ser.forEach(s=>{P.web+=s.web;P.app+=s.app;P.install+=s.install;});
+  const T=j.total,ser=j.series.slice(-sDays),P={web:0,app:0,install:0,qr:0};ser.forEach(s=>{P.web+=s.web;P.app+=s.app;P.install+=s.install;P.qr+=s.qr||0;});
   const per=sDays===1?"aujourd'hui":`sur ${sDays} jours`;
   const s30=j.series.slice(-30),mx=Math.max(1,...s30.map(s=>s.web+s.app));
   b.innerHTML=`<div class="kpis">
     <div class="kpi big"><small>Visites au total${j.since?" depuis le "+fmt(j.since):""}</small><b>${nf(T.web+T.app)}</b></div>
     <div class="kpi"><small>Dont visites sur le site</small><b>${nf(T.web)}</b></div>
     <div class="kpi"><small>Dont ouvertures de l'appli</small><b>${nf(T.app)}</b></div>
-    <div class="kpi"><small>Installations de l'appli</small><b>${nf(T.install)}</b></div></div>
-    <p style="margin:4px 0 0"><b>${per[0].toUpperCase()+per.slice(1)} :</b> ${nf(P.web+P.app)} visites (${nf(P.web)} site · ${nf(P.app)} appli) · ${nf(P.install)} installation${P.install>1?"s":""}</p>
+    <div class="kpi"><small>Installations de l'appli</small><b>${nf(T.install)}</b></div>
+    <div class="kpi"><small>Scans des autocollants (QR → Instagram)</small><b>${nf(T.qr)}</b></div></div>
+    <p style="margin:4px 0 0"><b>${per[0].toUpperCase()+per.slice(1)} :</b> ${nf(P.web+P.app)} visites (${nf(P.web)} site · ${nf(P.app)} appli) · ${nf(P.install)} installation${P.install>1?"s":""} · ${nf(P.qr)} scan${P.qr>1?"s":""} d'autocollant</p>
     <div class="cchart">${s30.map(s=>`<div class="c" title="${new Date(s.day+"T12:00").toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"})} · ${s.web} site · ${s.app} appli${s.install?" · "+s.install+" install.":""}"><i class="w" style="height:${s.web/mx*100}%"></i><i class="a" style="height:${s.app/mx*100}%"></i></div>`).join("")}</div>
     <div class="cleg"><span style="--c:#7aa7d8">Site</span><span style="--c:#c8323d">Appli</span><span style="margin-left:auto">30 derniers jours</span></div>
     <p class="muted" style="margin-top:12px">Une visite = une session (plusieurs pages vues d'affilée comptent pour une). Une ouverture de l'appli = un lancement depuis l'icône de l'écran d'accueil. Installations : détectées à l'installation sur Android et ordinateur, à la première ouverture sur iPhone.</p>`;

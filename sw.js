@@ -1,12 +1,12 @@
 /* Service worker Megève par cœur : le site s'ouvre même sans réseau (dernière version vue). */
-const V="mpc-v29";
+const V="mpc-v30";
 const SHELL=["/","/meteo/","/neige/","/webcams/","/assets/agenda.js","/assets/app.js","/assets/compteur.js?v=1","/assets/ciel.js","/assets/ciel.css","/img/logo.png","/img/icon-192.png","/videos/hero-poster.jpg"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL).catch(()=>{})));self.skipWaiting();});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()));});
 self.addEventListener("fetch",e=>{
   const r=e.request; if(r.method!=="GET") return;
   const u=new URL(r.url); if(u.origin!==location.origin) return;            // météo, webcams, polices : réseau direct
-  if(u.pathname.startsWith("/admin")||u.pathname.startsWith("/api/")) return;
+  if(u.pathname.startsWith("/admin")||u.pathname.startsWith("/api/")||u.pathname==="/ig") return; // /ig : redirection vers Instagram
   if(/\.(mp4|webm)$/.test(u.pathname)) return;                               // vidéos : pas de cache
   const isData=u.pathname.startsWith("/data/")||r.mode==="navigate";
   if(isData){ // réseau d'abord (données fraîches), cache si hors ligne

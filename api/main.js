@@ -8,6 +8,7 @@
 const H = { // require paresseux : une erreur dans un module ne casse pas les autres
   chat: () => require("./_lib/chat.js"),
   compteur: () => require("./_lib/compteur.js"),
+  go: () => require("./_lib/go.js"), // liens courts des QR codes imprimés (/ig)
   ig: () => require("./_lib/ig.js"),
   "ig-auth": () => require("./_lib/ig.js"), // retour de Facebook (même module, branche selon l'adresse)
   meteo: () => require("./_lib/meteo.js"), // relais Open-Meteo pour les scripts lancés dans le cloud
