@@ -77,7 +77,8 @@ def rond(d=50, bleed=2, cut=False):
          f'<rect width="{W}" height="{W}" fill="{BLUE}"/>',
          arc_text('MEGÈVE PAR CŒUR', cx, cy, 17.6, 4.9, .35, top=True),
          arc_text("@MEGEVEPARCOEUR", cx, cy, 20.6, 3.1, .3, top=False),
-         qr_block(cx - q / 2, cy - q / 2 + .3, q, radius=1.8)]
+         qr_block(cx - q / 2, cy - q / 2 - .6, q, radius=1.8),
+         f'<text x="{cx}" y="{cy + q/2 + 2.6}" {FONT} font-size="2.1" fill="#fff" text-anchor="middle" letter-spacing=".3">SCANNE-MOI</text>']
     # petits cœurs de part et d'autre du texte du bas
     import math
     a = arc_text.half + 0.11
