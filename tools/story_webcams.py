@@ -11,7 +11,8 @@ Usage : python3 tools/story_webcams.py AAAA-MM-JJ [--meteo FICHIER.json] [--cams
 Sortie : instagram/webcams-AAAA-MM-JJ-story.jpg (1080x1920, fond bleu nuit uni), puis un résumé
 et une ligne « TAGS {...} » : centre vertical (0-1) de chaque webcam, pour placer les identifications.
 Option --reel [--audio MUSIQUE.mp3] : crée aussi instagram/reel-webcams-AAAA-MM-JJ.mp4 (1080x1920, 20 s, 30 i/s :
-météo en haut ; ouverture zoomée sur la webcam du Mont d'Arbois (tout l'espace sous la météo), qui se dézoome
+ouverture en plein écran sur la webcam du Mont d'Arbois (panoramique du Mont-Blanc au Mont Joly, sommets nommés),
+ qui se dézoome, la météo apparaissant en haut,
  pour laisser apparaître les 3 webcams ensemble (village, Mont d'Arbois, Jaillet), chacune parcourue en entier par
  un panoramique régulier ; pour finir « Belle journée à tous ! » et l'invitation à s'abonner)
 et instagram/reel-webcams-AAAA-MM-JJ-cover.jpg. Avec --audio, la musique est la bande-son (fondu à la fin).
@@ -170,8 +171,11 @@ padding:8px 18px 8px 8px;border-radius:999px;font-weight:800;font-size:28px}}
 
 # ------------------------------------------------------------------ reel
 FPS, DUREE, END = 30, 20.0, 3.4                 # i/s, durée totale du reel, durée de la carte de fin (s)
-ZOOM_CAM = "mont-d-arbois"                      # webcam de l'ouverture zoomée
-ZOOM_HOLD, ZOOM_OUT = 1.3, 1.5                  # plein cadre (s), puis durée du dézoom (s)
+ZOOM_CAM = "mont-d-arbois"                      # webcam de l'ouverture en plein écran
+ZOOM_HOLD, ZOOM_OUT = 2.4, 1.5                  # plein écran (s), puis durée du dézoom (s)
+# Sommets nommés (comme sur Skaping), en pixels d'une image de référence 2734x720 de la webcam
+SOMMETS = {"mont-d-arbois": {"ref": (2734, 720), "pan": (270, 560),   # plein écran : du Mont-Blanc vers le Mont Joly
+                             "pics": [("Mont Blanc", 270, 240), ("Mont Joux", 641, 293), ("Mont Joly", 689, 252)]}}
 ZONE = (40, 796, 1040, 1880)                    # zone des 3 webcams : tout l'espace sous la météo
 GAP = 18
 BH = (ZONE[3] - ZONE[1] - 2 * GAP) // 3         # hauteur d'une bande de webcam
@@ -245,6 +249,27 @@ def end_card(bw, bh):
     return ov
 
 
+def sommets(img, cid, src_w, src_h, to_xy, size):
+    """Noms des sommets (texte + trait vertical, façon Skaping) ; to_xy : pixel de l'image d'origine -> pixel de img."""
+    cfg = SOMMETS.get(cid)
+    if not cfg:
+        return
+    sx, sy = src_w / cfg["ref"][0], src_h / cfg["ref"][1]
+    d = ImageDraw.Draw(img)
+    f = fnt(round(size), "Bold")
+    for nom, x, y in cfg["pics"]:
+        X, Y = to_xy(x * sx, y * sy)
+        if not (0 <= X <= img.width and 0 <= Y <= img.height):
+            continue
+        lg = size * 1.6
+        d.line((X, Y - size * 0.3, X, Y - lg), fill=(255, 255, 255, 230), width=max(2, round(size / 14)))
+        l, t, r, b = d.textbbox((0, 0), nom, font=f)
+        tx, ty = X - (r - l) / 2 - l, Y - lg - size * 0.25 - (b - t) - t
+        for ox, oy in ((2, 2), (-1, 1), (1, -1)):
+            d.text((tx + ox, ty + oy), nom, font=f, fill=(0, 0, 0, 140))
+        d.text((tx, ty), nom, font=f, fill=(255, 255, 255, 255))
+
+
 def rmask(w, h, r=24):
     m = Image.new("L", (w, h), 0)
     ImageDraw.Draw(m).rounded_rectangle((0, 0, w - 1, h - 1), radius=r, fill=255)
@@ -294,29 +319,48 @@ def reel(date, ok, m, base_png, audio, tmp):
             else:
                 fr.paste(band.convert("RGB"), pos, bmask)
         if iz is not None and s_ < 1:
-            # cadre affiché : de toute la zone (s=0) à la place de la webcam (s=1)
+            # cadre affiché : tout l'écran (s=0) -> la place de la webcam (s=1)
             ty = ZONE[1] + iz * (bh + GAP)
-            dy, dh = ZONE[1] + (ty - ZONE[1]) * s_, zh + (bh - zh) * s_
-            # région de l'image d'origine : toute la hauteur au départ (léger zoom avant pendant le plein cadre),
-            # puis exactement la bande du panoramique
-            cx = (mx_ := zmx * k + bw / 2) / zsc               # centre horizontal du panoramique (image d'origine)
-            h0 = src.height * (1 - 0.06 * min(t / ZOOM_HOLD, 1))
-            h1 = bh / zsc
+            dx, dy = ZONE[0] * s_, ty * s_
+            dw, dh = 1080 + (bw - 1080) * s_, 1920 + (bh - 1920) * s_
+            # région de l'image d'origine : toute la hauteur, panoramique de gauche (Mont-Blanc) à droite,
+            # puis exactement la bande du panoramique des 3 webcams
+            cfg = SOMMETS.get(ok[iz]["id"], {})
+            r0 = src.width / cfg["ref"][0] if cfg else 1
+            p0, p1 = [v * r0 for v in cfg.get("pan", (src.width * 0.2, src.width * 0.2))]
+            c_hold = p0 + (p1 - p0) * ease(min(t / ZOOM_HOLD, 1))
+            c_band = (zmx * k + bw / 2) / zsc
+            cx = c_hold + (c_band - c_hold) * s_
+            h0, h1 = src.height * 0.97, bh / zsc
             sh = h0 + (h1 - h0) * s_
-            sw = sh * bw / dh
+            sw = sh * dw / dh
             scy = src.height / 2 + ((zmy * 0.5 + bh / 2) / zsc - src.height / 2) * s_
             sx0 = min(max(cx - sw / 2, 0), src.width - sw)
             sy0 = min(max(scy - sh / 2, 0), src.height - sh)
-            dhi = round(dh)
-            view = src.resize((bw, dhi), Image.LANCZOS, box=(sx0, sy0, sx0 + sw, sy0 + sh)).convert("RGBA")
-            view.alpha_composite(overlay(ok[iz], bw, dhi))
-            fr.paste(view.convert("RGB"), (ZONE[0], round(dy)), rmask(bw, dhi, round(28 - 4 * s_)))
+            dwi, dhi = round(dw), round(dh)
+            view = src.resize((dwi, dhi), Image.LANCZOS, box=(sx0, sy0, sx0 + sw, sy0 + sh)).convert("RGBA")
+            if s_ < 0.4:                                       # titre et sommets, qui s'effacent au début du dézoom
+                ti = Image.new("RGBA", (dwi, dhi), (0, 0, 0, 0)); d = ImageDraw.Draw(ti)
+                sommets(ti, ok[iz]["id"], src.width, src.height,
+                        lambda a, b_: ((a - sx0) * dwi / sw, (b_ - sy0) * dhi / sh), 40)
+                a = 255
+                for txt, y in (("Ce matin", 210), ("à Megève", 330)):
+                    f = fnt(104)
+                    l, t_, r, b = d.textbbox((0, 0), txt, font=f)
+                    x = (dwi - (r - l)) / 2 - l
+                    d.text((x + 4, y + 5 - t_), txt, font=f, fill=(0, 0, 0, a // 2))
+                    d.text((x, y - t_), txt, font=f, fill=(255, 255, 255, a))
+                if s_ > 0:
+                    ti.putalpha(ti.getchannel("A").point(lambda v: round(v * (1 - s_ / 0.4))))
+                view.alpha_composite(ti)
+            view.alpha_composite(overlay(ok[iz], dwi, dhi))
+            fr.paste(view.convert("RGB"), (round(dx), round(dy)), rmask(dwi, dhi, max(1, round(28 * s_))))
         if t > total - END:                                    # « Belle journée à tous ! »
             a_ = min((t - (total - END)) / 0.4, 1)
             z = fr.crop((ZONE[0], ZONE[1], ZONE[0] + bw, ZONE[1] + zh)).convert("RGBA")
             z2 = z.copy(); z2.alpha_composite(fin)
             fr.paste(Image.blend(z, z2, a_).convert("RGB"), (ZONE[0], ZONE[1]), zmask)
-        if t < 0.4:
+        if t < 0.4 and iz is None:
             fr = Image.blend(Image.new("RGB", fr.size, (10, 20, 36)), fr, t / 0.4)
         if fi == round(4.0 * FPS):                           # couverture : les 3 webcams
             fr.save(cover, quality=90)
