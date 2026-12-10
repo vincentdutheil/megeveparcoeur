@@ -119,5 +119,14 @@
     "citation": "Quand je danse, je danse ; quand je dors, je dors.",
     "publie_par": "site /api/reel (reel https://www.instagram.com/reel/DguG0xWv1sl/) + Buffer story 6b190b9ba36ac38d49b45d44",
     "avertissements": []
+  },
+  {
+    "date": "2026-12-10",
+    "heure_webcams": "village 08h30, Mont d'Arbois 08h30, Jaillet 08h50",
+    "temperature": 2,
+    "neige_sol_sommet_cm": 50,
+    "citation": "Un voyage de mille lieues commence par un premier pas.",
+    "publie_par": "en cours",
+    "avertissements": []
   }
 ]
