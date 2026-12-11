@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reel « Ce soir à Megève » (17h, mardi, mercredi, vendredi, samedi) : la webcam de la place du village.
+"""Reel « Ce soir à Megève » (17h45, sapin illuminé ; mardi, mercredi, vendredi, samedi) : la webcam de la place du village.
 Usage : python3 tools/reel_soir.py FICHIER.json [--cams DOSSIER] [--audio MUSIQUE.mp3]
         python3 tools/reel_soir.py --candidats AAAA-MM-JJ   (aide : événements de l'agenda de ce jour, avec indices)
 
@@ -11,7 +11,7 @@ FICHIER.json (préparé par la tâche, à partir de data/agenda.json, rien d'inv
    {"date":"AAAA-MM-JJ", "mode":"adresse",
     "adresse":{"nom":"Les 5 Rues","village":"Megève","type":"Club de jazz","texte":"…","emoji":"🎷"}}
 Déroulé (1080x1920, 12 s, 30 i/s) : 0-2,6 s la place du village en plein écran (de l'église vers le sapin),
-« Que faire ce soir ? » et la date ; 2,6-4 s dézoom : la webcam se range dans la moitié basse, les idées de
+« Que faire ce soir ? » au milieu (police Pacifico, tools/fonts) et la date ; 2,6-4 s dézoom : la webcam se range dans la moitié basse, les idées de
 sorties apparaissent en haut ; lent panoramique ; 9,2-12 s « Bonne soirée à tous ! » + Abonne-toi
 « Plongez dans l'ambiance de Megève chaque soir ».
 Sorties : instagram/reel-soir-AAAA-MM-JJ.mp4, -cover.jpg (image à 6 s) et instagram/soir-AAAA-MM-JJ-story.jpg."""
@@ -145,9 +145,14 @@ def main():
     cw, ch = CAM[2] - CAM[0], CAM[3] - CAM[1]
     finov = fin(1080, 1920)
     titre = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0)); d = ImageDraw.Draw(titre)
-    for txt, y, f in (("Que faire", 190, fnt(108)), ("ce soir ?", 320, fnt(108)), (jour, 470, fnt(46, "Bold"))):
+    from PIL import ImageFont, ImageFilter
+    pac = ImageFont.truetype(str(R / "tools/fonts/Pacifico.ttf"), 150)     # titre au milieu, police Pacifico (OFL)
+    for txt, y, f in (("Que faire", 760, pac), ("ce soir ?", 950, pac), (jour, 1170, fnt(50, "Bold"))):
         l, t_, r, b_ = d.textbbox((0, 0), txt, font=f); x = (1080 - (r - l)) / 2 - l
-        d.text((x + 4, y + 5 - t_), txt, font=f, fill=(0, 0, 0, 130)); d.text((x, y - t_), txt, font=f, fill=(255, 255, 255, 255))
+        d.text((x + 5, y + 7 - t_), txt, font=f, fill=(0, 0, 0, 150)); d.text((x, y - t_), txt, font=f, fill=(255, 255, 255, 255))
+    ombre = titre.getchannel("A").filter(ImageFilter.GaussianBlur(18)).point(lambda v: min(255, v * 2) * 0.55)
+    halo = Image.new("RGBA", (1080, 1920), (8, 16, 32, 0)); halo.putalpha(ombre.convert("L"))
+    halo.alpha_composite(titre); titre = halo
     for fi in range(round(DUREE * FPS)):
         t = fi / FPS
         s_ = ease(min(max((t - HOLD) / OUT, 0), 1))
