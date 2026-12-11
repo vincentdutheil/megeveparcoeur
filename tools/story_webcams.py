@@ -398,6 +398,13 @@ def reel(date, ok, m, base_png, audio, tmp):
                     x = (dwi - (r - l)) / 2 - l
                     d.text((x + 4, y + 5 - t_), txt, font=f, fill=(0, 0, 0, a // 2))
                     d.text((x, y - t_), txt, font=f, fill=(255, 255, 255, a))
+                f = fnt(40, "Bold"); txt = "en direct"             # étiquette « ● en direct »
+                l, t_, r, b = d.textbbox((0, 0), txt, font=f)
+                w_, h_ = (r - l) + 110, (b - t_) + 34
+                x0, y0 = (dwi - w_) / 2, 440
+                d.rounded_rectangle((x0, y0, x0 + w_, y0 + h_), radius=h_ // 2, fill=(10, 20, 36, 200))
+                d.ellipse((x0 + 30, y0 + h_ / 2 - 12, x0 + 54, y0 + h_ / 2 + 12), fill=(235, 40, 50, 255))
+                d.text((x0 + 72 - l, y0 + 17 - t_), txt, font=f, fill=(255, 255, 255, 255))
                 if s_ > 0:
                     ti.putalpha(ti.getchannel("A").point(lambda v: round(v * (1 - s_ / 0.4))))
                 view.alpha_composite(ti)
