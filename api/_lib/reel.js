@@ -4,8 +4,6 @@
 //
 //   GET /api/reel?audio=<recherche>   → titres de la bibliothèque musicale disponibles via l'API (pour trouver audio_id)
 //   GET /api/reel?key=<clé>           → publie le Reel décrit dans instagram/reels/<clé>.json (dépôt GitHub, branche main)
-//   GET /api/reel?compte=<nom>         → profil public d'un compte Instagram professionnel (nom, bio, site web, abonnés),
-//                                        pour vérifier un compte avant de l'identifier (Business Discovery, lecture seule)
 //
 // Sécurité : seul un Reel déjà enregistré dans le dépôt (donc poussé par Vincent ou ses tâches) peut être publié,
 // une seule fois (état dans Redis reel:<clé>), et pas avant son heure « after ».
@@ -50,14 +48,6 @@ module.exports = async (req, res) => {
     const s = await redis("GET", "ig:auth"); const auth = s ? JSON.parse(s) : null;
     if (!auth) return send(503, { ok: false, error: "Instagram n'est pas connecté (admin → Identifications → Connecter Instagram)" });
 
-    if (url.searchParams.has("compte")) {
-      const nom = (url.searchParams.get("compte") || "").replace(/^@/, "").trim().toLowerCase();
-      if (!/^[a-z0-9._]{1,30}$/.test(nom)) return send(400, { ok: false, error: "nom de compte invalide" });
-      try {
-        const j = await graph("/" + auth.igId, { fields: `business_discovery.username(${nom}){username,name,biography,website,followers_count,media_count}`, access_token: auth.pageToken });
-        return send(200, { ok: true, compte: j.business_discovery });
-      } catch (e) { return send(200, { ok: false, compte: nom, error: e.message }); }
-    }
     if (url.searchParams.has("diag")) {
       let perms = null;
       try {
