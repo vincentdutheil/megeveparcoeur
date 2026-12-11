@@ -20,7 +20,7 @@ Affiche « ATTENTION » si une webcam manque, est trop sombre (nuit) ou si l'ima
 import json, sys, pathlib, html, tempfile, datetime as dt, urllib.request, subprocess
 from zoneinfo import ZoneInfo
 from playwright.sync_api import sync_playwright
-from PIL import Image, ImageStat, ImageDraw, ImageFont
+from PIL import Image, ImageStat, ImageDraw, ImageFont, ImageChops
 
 R = pathlib.Path(__file__).resolve().parent.parent
 CAMS = [("village", "Village de Megève", "Megève", "#1f3d7a"),
@@ -176,7 +176,51 @@ ZOOM_CAM = "mont-d-arbois"                      # webcam de l'ouverture en plein
 ZOOM_HOLD, ZOOM_OUT = 2.4, 1.5                  # plein écran (s), puis durée du dézoom (s)
 # Sommets nommés (comme sur Skaping), en pixels d'une image de référence 2734x720 de la webcam
 SOMMETS = {"mont-d-arbois": {"ref": (2734, 720), "pan": (270, 560),   # plein écran : du Mont-Blanc vers le Mont Joly
-                             "pics": [("Mont Blanc", 270, 240), ("Mont Joux", 641, 293), ("Mont Joly", 689, 252)]}}
+                             "pics": [("Mont Blanc", 270, 240), ("Mont Joux", 641, 293), ("Mont Joly", 689, 252)]},
+           "village": {"ref": (1777, 720), "pan": (520, 760), "pics": []}}   # plein écran : de l'église vers le sapin
+# Règle de Vincent (11/12/2026) : gros brouillard au Mont d'Arbois ET neige sur la place du village
+# -> le reel s'ouvre sur la webcam de la place du village. Seuils calibrés sur les images de 8h30
+# du 20/11 au 10/12/2026 (brouillard : contraste < 25 et détails < 0,7 ; neige : sol >= 80 et >= 0,72 x l'image).
+
+
+def _pct(hist, q):
+    n, acc = sum(hist), 0
+    for i, v in enumerate(hist):
+        acc += v
+        if acc >= q * n:
+            return i
+    return 255
+
+
+def brouillard(path):
+    """Gros brouillard sur la webcam du Mont d'Arbois : le paysage lointain n'a presque plus de contraste."""
+    im = Image.open(path).convert("L")
+    w, h = im.size
+    b = im.crop((0, int(h * .28), int(w * .66), int(h * .45)))
+    hi = b.histogram()
+    contraste = _pct(hi, .95) - _pct(hi, .05)
+    details = ImageStat.Stat(ImageChops.difference(b.crop((1, 0, b.width, b.height)), b.crop((0, 0, b.width - 1, b.height)))).mean[0]
+    return contraste < 25 and details < 0.7, {"contraste": contraste, "details": round(details, 2)}
+
+
+def neige_place(path):
+    """Neige sur la place du village : le sol (bas gauche de l'image) est nettement clair."""
+    im = Image.open(path).convert("L")
+    w, h = im.size
+    sol = _pct(im.crop((0, int(h * .72), int(w * .62), h)).histogram(), .5)
+    tout = max(_pct(im.histogram(), .5), 1)
+    return sol >= 80 and sol / tout >= 0.72, {"sol": sol, "rapport": round(sol / tout, 2)}
+
+
+def ouverture(ok):
+    """Webcam de l'ouverture plein écran : Mont d'Arbois, sauf gros brouillard là-haut avec de la neige sur la place."""
+    par = {c["id"]: c for c in ok}
+    if "mont-d-arbois" in par and "village" in par:
+        b, mb = brouillard(par["mont-d-arbois"]["src"].replace("file://", ""))
+        n, mn = neige_place(par["village"]["src"].replace("file://", ""))
+        info = f"brouillard au Mont d'Arbois : {'oui' if b else 'non'} {mb} ; neige sur la place : {'oui' if n else 'non'} {mn}"
+        return ("village" if b and n else "mont-d-arbois"), info
+    return ("mont-d-arbois" if "mont-d-arbois" in par else None), "Mont d'Arbois ou village indisponible"
 ZONE = (40, 796, 1040, 1880)                    # zone des 3 webcams : tout l'espace sous la météo
 GAP = 18
 BH = (ZONE[3] - ZONE[1] - 2 * GAP) // 3         # hauteur d'une bande de webcam
@@ -422,6 +466,9 @@ def main():
             pg.goto(fr.as_uri()); pg.wait_for_timeout(600)
             pg.evaluate("document.querySelector('.ft').style.display='none'")
             rp = tmp / "r.png"; pg.screenshot(path=str(rp)); b.close()
+        global ZOOM_CAM
+        ZOOM_CAM, info = ouverture(ok)
+        print("OUVERTURE", ZOOM_CAM, "—", info)
         mp4, cover, total = reel(date, ok, m, rp, opt("--audio"), tmp)
         print(mp4, f"{total:.1f} s", "avec musique" if opt("--audio") else "muette")
         print(cover)
