@@ -5,8 +5,9 @@ Usage : python3 tools/story_webcams.py AAAA-MM-JJ [--meteo FICHIER.json] [--cams
   - Météo en haut, puis les webcams (dans cet ordre) : village de Megève, Mont d'Arbois, sommet du Jaillet,
     lues via https://www.megeveparcoeur.fr/api/webcam?c=… (dernière image Skaping + heure de prise de vue).
     --cams DOSSIER : utiliser DOSSIER/village.jpg, mont-d-arbois.jpg, jaillet.jpg (tests, ou images déjà téléchargées).
-  - Météo : Open-Meteo, Megève uniquement. Village (1 113 m) : temps et température du moment, min/max du jour,
-    prévisions des 3 jours suivants. Neige au sol : au sommet du domaine de Megève (~2 000 m), estimation du modèle.
+  - Météo : Open-Meteo, EN ALTITUDE (domaine de Megève, ~2 000 m ; règle de Vincent) : temps et température du moment,
+    min/max du jour, prévisions des 3 jours suivants, neige au sol (estimation du modèle). Le village (1 113 m) ne sert
+    plus qu'au résumé (temperature_village).
     --meteo FICHIER.json : réponse brute d'Open-Meteo (tableau de 2 lieux) déjà téléchargée (ex. via WebFetch).
 Sortie : instagram/webcams-AAAA-MM-JJ-story.jpg (1080x1920, fond bleu nuit uni), puis un résumé
 et une ligne « TAGS {...} » : centre vertical (0-1) de chaque webcam, pour placer les identifications.
@@ -103,8 +104,9 @@ def cams(folder, tmp, apres=None):
 def page(date, cs, m):
     e = lambda s: html.escape(str(s))
     vil, top = m[0], m[1]
-    d = vil["daily"]
-    code = vil["current"]["weather_code"]; emo, lab = WMO.get(code, ("🌡️", "—"))
+    # Règle de Vincent (11/12/2026) : on donne la météo EN ALTITUDE (domaine de Megève, ~2 000 m), pas celle du village
+    d = top["daily"]
+    code = top["current"]["weather_code"]; emo, lab = WMO.get(code, ("🌡️", "—"))
     sol = round((top["current"].get("snow_depth") or 0) * 100)
     neige0 = d["snowfall_sum"][0] or 0
     blocks = ""
@@ -155,12 +157,13 @@ padding:8px 18px 8px 8px;border-radius:999px;font-weight:800;font-size:28px}}
 <h1>Ce matin à Megève<small>📍 en direct</small></h1>
 <div class="cams">{blocks}</div>
 <div class="met"><div class="now"><span class="big">{emo}</span>
-<span class="lab">{e(lab)}<small>Au village · aujourd'hui {deg(d["temperature_2m_min"][0])} / {deg(d["temperature_2m_max"][0])}{n0}</small></span>
-<span class="tp">{deg(vil["current"]["temperature_2m"])}</span></div>
+<span class="lab">{e(lab)}<small>À ~2 000 m · aujourd'hui {deg(d["temperature_2m_min"][0])} / {deg(d["temperature_2m_max"][0])}{n0}</small></span>
+<span class="tp">{deg(top["current"]["temperature_2m"])}</span></div>
 <div class="sol"><span>❄️ Neige au sol au sommet<br><small>Domaine de Megève · ~2 000 m · estimation</small></span><b>{sol} cm</b></div>
 <div class="prev">{prev}</div></div>
-<div class="ft"><div class="s">Webcams Skaping · prévisions Open-Meteo pour Megève</div><div class="u">megeveparcoeur.fr</div></div>"""
-    resume = {"temps": lab, "temperature": round(vil["current"]["temperature_2m"]),
+<div class="ft"><div class="s">Webcams Skaping · prévisions Open-Meteo en altitude (~2 000 m)</div><div class="u">megeveparcoeur.fr</div></div>"""
+    resume = {"altitude_m": 2000, "temps": lab, "temperature": round(top["current"]["temperature_2m"]),
+              "temperature_village": round(vil["current"]["temperature_2m"]),
               "min": round(d["temperature_2m_min"][0]), "max": round(d["temperature_2m_max"][0]),
               "neige_aujourdhui_cm": round(neige0), "neige_sol_sommet_cm": sol,
               "previsions": [{"date": d["time"][k], "temps": WMO.get(d["weather_code"][k], ("", "—"))[1],

@@ -3,7 +3,7 @@
 Usage : python3 tools/carrousel_semaine.py AAAA-MM-JJ (le dimanche) [--cams DOSSIER] [--meteo FICHIER.json] [--neige FICHIER.json]
   1. Couverture : webcam du Mont d'Arbois au coucher du soleil, en plein cadre (Mont Blanc, Mont Joux, Mont Joly nommés),
      titre « Météo & neige de la semaine » et les dates (lundi → dimanche suivants).
-  2. La météo de la semaine au village de Megève (1 113 m) : temps, min / max, neige prévue, jour par jour.
+  2. La météo de la semaine en altitude (domaine de Megève, ~2 000 m) : temps, min / max, neige prévue, jour par jour.
   3. La neige de la semaine : cumul prévu sur 7 jours et neige au sol, station par station (environ 1 500 m).
   4. Webcam du village de Megève au coucher du soleil, en plein cadre.
   5. « Le bon air de la montagne, chaque matin » + Abonne-toi, sur la webcam du Jaillet au coucher du soleil.
@@ -160,15 +160,14 @@ def slide_couv(c, per, cou):
 
 
 def slide_meteo(vil, top, jours):
-    d = vil["daily"]
+    # Règle de Vincent (11/12/2026) : météo EN ALTITUDE (domaine de Megève, ~2 000 m), pas celle du village
+    d = top["daily"]
     rows = ""
     for j in jours:
         k = d["time"].index(str(j))
         emo, lab = WMO.get(d["weather_code"][k], ("🌡️", "—"))
         sn = d["snowfall_sum"][k] or 0
-        snt = top["daily"]["snowfall_sum"][k] or 0
-        neige = (f'<b class="n">❄️ +{round(sn)} cm</b>' if sn >= 0.5 else
-                 (f'<b class="n s">❄️ +{round(snt)} cm en altitude</b>' if snt >= 0.5 else '<b class="n z">—</b>'))
+        neige = f'<b class="n">❄️ +{round(sn)} cm</b>' if sn >= 0.5 else '<b class="n z">—</b>'
         rows += (f'<div class="rw"><span class="j">{JOURS[j.weekday()].capitalize()} {j.day}</span><span class="e">{emo}</span>'
                  f'<span class="l">{html.escape(lab)}</span><span class="tp">{deg(d["temperature_2m_min"][k])} / '
                  f'{deg(d["temperature_2m_max"][k])}</span>{neige}</div>')
@@ -179,8 +178,8 @@ h1{{position:absolute;top:150px;left:50px;font-size:64px}}.sub{{position:absolut
 .j{{font-size:34px;font-weight:800}}.e{{font-size:54px}}.l{{font-size:25px;font-weight:700;color:#55657e;line-height:1.1;padding-right:8px}}
 .tp{{font-size:34px;font-weight:800;color:#1f4f9a}}.n{{font-size:30px;font-weight:800;text-align:right;color:#1f4f9a}}
 .n.s{{font-size:22px;color:#55657e}}.n.z{{color:#b5bfcf}}</style>
-{brand("Météo de la semaine")}<h1>La météo au village</h1><div class="sub">Megève · 1 113 m · prévisions jour par jour</div>
-<div class="tb">{rows}</div><div class="ft"><span>Prévisions Open-Meteo pour Megève</span><b>megeveparcoeur.fr</b></div>"""
+{brand("Météo de la semaine")}<h1>La météo en altitude</h1><div class="sub">Domaine de Megève · ~2 000 m · prévisions jour par jour</div>
+<div class="tb">{rows}</div><div class="ft"><span>Prévisions Open-Meteo · ~2 000 m</span><b>megeveparcoeur.fr</b></div>"""
 
 
 def slide_neige(st, nei):
@@ -278,13 +277,14 @@ img.c{{position:absolute;top:240px;left:60px;width:960px;border-radius:28px;box-
     for f in out:
         print(f)
     print(R / "instagram" / f"semaine-{dim}-story.jpg")
-    d = vil["daily"]
-    resume = {"periode": per, "coucher": hh(cou), "coucher_jour": str(cou.date()),
+    d = top["daily"]
+    dv = vil["daily"]
+    resume = {"altitude_m": 2000, "periode": per, "coucher": hh(cou), "coucher_jour": str(cou.date()),
               "jours": [{"date": str(j), "temps": WMO.get(d["weather_code"][d["time"].index(str(j))], ("", "—"))[1],
                          "min": round(d["temperature_2m_min"][d["time"].index(str(j))]),
                          "max": round(d["temperature_2m_max"][d["time"].index(str(j))]),
-                         "neige_village_cm": round(d["snowfall_sum"][d["time"].index(str(j))] or 0),
-                         "neige_altitude_cm": round(top["daily"]["snowfall_sum"][d["time"].index(str(j))] or 0)} for j in jours],
+                         "neige_altitude_cm": round(d["snowfall_sum"][d["time"].index(str(j))] or 0),
+                         "neige_village_cm": round(dv["snowfall_sum"][dv["time"].index(str(j))] or 0)} for j in jours],
               "neige_sol_sommet_cm": round((top["current"].get("snow_depth") or 0) * 100),
               "stations": [{"station": n, "prevu_7j_cm": round(p), "sol_cm": s} for n, p, s in items]}
     print("RESUME", json.dumps(resume, ensure_ascii=False))
