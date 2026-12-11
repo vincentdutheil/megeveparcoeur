@@ -6,7 +6,7 @@ Usage : python3 tools/reel_soir.py FICHIER.json [--cams DOSSIER] [--audio MUSIQU
 FICHIER.json (préparé par la tâche, à partir de data/agenda.json, rien d'inventé) :
   mode « agenda » (au moins 2 sorties ce soir) :
    {"date":"AAAA-MM-JJ", "mode":"agenda",
-    "sorties":[{"heure":"17h30","titre":"La Magie de Megève","lieu":"Megève","emoji":"✨"}, …]}  (2 à 4, Megève d'abord)
+    "sorties":[{"heure":"18h30","titre":"La Magie de Megève","salle":"Place du village","lieu":"Megève","emoji":"✨"}, …]}  (2 à 4, Megève d'abord)
   mode « adresse » (moins de 2 sorties) : une adresse de data/adresses-soir.json
    {"date":"AAAA-MM-JJ", "mode":"adresse",
     "adresse":{"nom":"Les 5 Rues","village":"Megève","type":"Club de jazz","texte":"…","emoji":"🎷"}}
@@ -61,7 +61,7 @@ def haut(c, jour):
         hnum = lambda s: (lambda m: int(m.group(1)) * 60 + int(m.group(2) or 0) if m else 9999)(re.search(r"(\d{1,2})h(\d{2})?", s.get("heure", "")))
         ss = sorted(c["sorties"][:4], key=lambda s: (ORDRE.index(s["lieu"]) if s["lieu"] in ORDRE else 9, hnum(s)))
         cards = "".join(f'<div class="s"><span class="em">{e(s.get("emoji", "⭐"))}</span><span class="h{' l' if len(s.get('heure', '')) > 6 else ''}">{e(s.get("heure", "")).replace(" &amp; ", "<br>&amp; ")}</span>'
-                        f'<span class="t">{e(s["titre"])}<small>{e(s["lieu"])}</small></span></div>' for s in ss)
+                        f'<span class="t">{e(s["titre"])}<small>{e(" · ".join(x for x in (s.get("salle"), s["lieu"]) if x))}</small></span></div>' for s in ss)
         a = c.get("adresse")                      # l'adresse du soir (resto ou bar), en dernière ligne
         if a:
             info = " · ".join(x for x in [
