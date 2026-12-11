@@ -1,0 +1,61 @@
+{
+ "_doc": "Comptes Instagram à identifier sur le reel du soir selon le lieu ou l'organisateur de chaque sortie. N'utiliser que les comptes \"ok\": true (confirmés par Vincent). Jamais de compte deviné. Les 7 comptes habituels sont toujours identifiés en plus (20 identifications au maximum par publication).",
+ "comptes": [
+  {
+   "cle": [
+    "Palais",
+    "Mageva",
+    "Auditorium du Palais",
+    "patinoire de Megève"
+   ],
+   "handle": "lepalaismegeve",
+   "ok": true
+  },
+  {
+   "cle": [
+    "Magie de Megève",
+    "Megève Tourisme",
+    "place du Village"
+   ],
+   "handle": "megeve_officiel",
+   "ok": true
+  },
+  {
+   "cle": [
+    "Combloux"
+   ],
+   "handle": "comblouxtourisme",
+   "ok": true
+  },
+  {
+   "cle": [
+    "Loges Blanches"
+   ],
+   "handle": null,
+   "ok": false
+  },
+  {
+   "cle": [
+    "Yétis",
+    "hockey Saint-Gervais"
+   ],
+   "handle": null,
+   "ok": false
+  },
+  {
+   "cle": [
+    "Saint-Gervais",
+    "Saint-Nicolas-de-Véroce"
+   ],
+   "handle": null,
+   "ok": false
+  },
+  {
+   "cle": [
+    "Praz-sur-Arly"
+   ],
+   "handle": null,
+   "ok": false
+  }
+ ]
+}
