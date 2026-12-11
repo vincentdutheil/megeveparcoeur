@@ -1,6 +1,36 @@
 {
- "_doc": "Adresses du soir pour le reel « Ce soir à Megève » quand l'agenda est vide. Vincent valide la liste : ok=false pour retirer une adresse. Textes réécrits d'après la page officielle (url). insta : compte Instagram seulement s'il est certain. En attente de la liste de Vincent (11/12/2026) : aucune adresse validée pour l'instant.",
+ "_doc": "Adresses du soir (restos et bars) choisies par Vincent pour le reel « Ce soir à Megève » : une par soir, en plus des sorties. ok=true : validée. date_prevue : soir imposé par Vincent. La tâche vérifie à chaque fois que l'adresse est ouverte ce soir-là (horaires Google / site officiel). note : note Google (relevée le jour même si possible). prix : €, €€, €€€ seulement d'après une source (carte, site, Google).",
  "adresses": [
+  {
+   "nom": "Breizh Café",
+   "village": "Megève",
+   "type": "Crêperie",
+   "emoji": "🥞",
+   "texte": "Galettes de sarrasin et crêpes bretonnes artisanales, au cœur du village.",
+   "note": "4,7",
+   "note_mois": "déc. 2026",
+   "prix": null,
+   "ouverture": "lun-ven 12h-15h et 18h30-21h30, sam-dim 12h-21h30 (Google, 11/12/2026)",
+   "url": "https://www.breizhcafe.com/megeve",
+   "insta": null,
+   "ok": true,
+   "date_prevue": "2026-12-11"
+  },
+  {
+   "nom": "Le Hibou Blanc",
+   "village": "Megève",
+   "type": "Brasserie",
+   "emoji": "🦉",
+   "texte": "Brasserie du centre de Megève, avec cheminée et terrasse chauffée, ouverte jusque tard.",
+   "note": "4,2",
+   "note_mois": "déc. 2026",
+   "prix": null,
+   "ouverture": "tous les jours 7h30-1h (Google, 11/12/2026)",
+   "url": "http://www.lehiboublanc.fr/",
+   "insta": null,
+   "ok": true,
+   "date_prevue": "2026-12-12"
+  },
   {
    "nom": "Les 5 Rues",
    "village": "Megève",

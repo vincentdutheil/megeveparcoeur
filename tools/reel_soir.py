@@ -62,7 +62,13 @@ def haut(c, jour):
         ss = sorted(c["sorties"][:4], key=lambda s: (ORDRE.index(s["lieu"]) if s["lieu"] in ORDRE else 9, hnum(s)))
         cards = "".join(f'<div class="s"><span class="em">{e(s.get("emoji", "⭐"))}</span><span class="h{' l' if len(s.get('heure', '')) > 6 else ''}">{e(s.get("heure", "")).replace(" &amp; ", "<br>&amp; ")}</span>'
                         f'<span class="t">{e(s["titre"])}<small>{e(s["lieu"])}</small></span></div>' for s in ss)
-        body = f'<div class="k">Que faire ce soir ?</div><div class="ls n{len(ss)}">{cards}</div>'
+        a = c.get("adresse")                      # l'adresse du soir (resto ou bar), en dernière ligne
+        if a:
+            info = " · ".join(x for x in [
+                f"⭐ {a['note']}/5 sur Google" if a.get("note") else "", a.get("prix") or "", "approuvé par Floky 🐻"] if x)
+            cards += (f'<div class="s r"><span class="em">{e(a.get("emoji", "🍷"))}</span><span class="h l">{e(a.get("quand", "Pour dîner"))}</span>'
+                      f'<span class="t">{e(a["nom"])} <i>· {e(a["village"])}</i><small>{e(info)}</small></span></div>')
+        body = f'<div class="k">Que faire ce soir ?</div><div class="ls n{len(ss) + (1 if a else 0)}">{cards}</div>'
     else:
         a = c["adresse"]
         body = (f'<div class="k">L\'adresse du soir</div><div class="ad"><span class="em">{e(a.get("emoji", "🍷"))}</span>'
@@ -75,7 +81,7 @@ h1{{position:absolute;top:226px;left:40px;font-size:66px;font-weight:800}}
 .k{{position:absolute;top:322px;left:40px;font-size:28px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#ffb38a}}
 .ls{{position:absolute;top:380px;left:40px;right:40px;bottom:940px;display:flex;flex-direction:column;gap:16px;justify-content:flex-start}}
 .s{{display:grid;grid-template-columns:72px 160px 1fr;align-items:center;background:#fff;color:#0c1a34;border-radius:26px;padding:0 26px;height:134px}}
-.n2 .s{{height:190px}}.n3 .s{{height:170px}}.em{{font-size:50px}}.h{{font-size:40px;font-weight:800;color:#1f4f9a}}.h.l{{font-size:30px;line-height:1.15}}
+.n2 .s{{height:190px}}.n3 .s{{height:170px}}.em{{font-size:50px}}.h{{font-size:40px;font-weight:800;color:#1f4f9a}}.h.l{{font-size:30px;line-height:1.15}}.s.r{{background:#ffe9c9}}.s.r .h{{color:#9a4a12}}.t i{{font-style:normal;font-weight:700;color:#55657e;font-size:30px}}
 .t{{font-size:37px;font-weight:800;line-height:1.1}}.t small{{display:block;font-size:26px;font-weight:700;color:#55657e;margin-top:4px}}
 .ad{{position:absolute;top:380px;left:40px;right:40px;height:560px;background:#fff;color:#0c1a34;border-radius:30px;padding:40px 44px;display:flex;flex-direction:column;gap:12px}}
 .ad .em{{font-size:84px}}.ad b{{font-size:76px;line-height:1.05}}.ad i{{font-style:normal;font-size:36px;font-weight:800;color:#1f4f9a}}
