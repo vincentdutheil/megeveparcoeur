@@ -29,18 +29,33 @@
   },
   {
    "cle": [
-    "Loges Blanches"
+    "Loges Blanches",
+    "Samedis musicaux",
+    "After-ski aux Loges Blanches"
    ],
-   "handle": null,
-   "ok": false
+   "handle": "leslogesblanches",
+   "ok": true,
+   "source": "profil vu par Vincent le 11/12/2026 (site leslogesblanches-megeve.com)"
+  },
+  {
+   "cle": [
+    "Bar des Cochers",
+    "Table des Cochers"
+   ],
+   "handle": "latabledescochers",
+   "ok": true,
+   "source": "cité dans le profil @leslogesblanches (11/12/2026)"
   },
   {
    "cle": [
     "Yétis",
-    "hockey Saint-Gervais"
+    "Yétis du Mont-Blanc",
+    "HC Mont-Blanc",
+    "match des Yétis"
    ],
-   "handle": null,
-   "ok": false
+   "handle": "hcmontblanc",
+   "ok": true,
+   "source": "profil « Compte officiel des Yétis du Mont-Blanc » vu par Vincent le 11/12/2026 ; seulement les matchs des Yétis, pas les autres matchs (ex. équipes de France)"
   },
   {
    "cle": [
