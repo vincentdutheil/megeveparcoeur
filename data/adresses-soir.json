@@ -12,9 +12,10 @@
    "prix": null,
    "ouverture": "lun-ven 12h-15h et 18h30-21h30, sam-dim 12h-21h30 (Google, 11/12/2026)",
    "url": "https://www.breizhcafe.com/megeve",
-   "insta": null,
+   "insta": "breizhcafe_fr",
    "ok": true,
-   "date_prevue": "2026-12-11"
+   "date_prevue": "2026-12-11",
+   "insta_source": "compte certifié de la marque Breizh Café, vu par Vincent le 11/12/2026 (le restaurant de Megève fait partie de la marque : breizhcafe.com/megeve)"
   },
   {
    "nom": "Le Hibou Blanc",
