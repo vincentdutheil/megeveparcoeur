@@ -1,0 +1,186 @@
+#!/usr/bin/env python3
+"""Reel « Ce soir à Megève » (17h, mardi, mercredi, vendredi, samedi) : la webcam de la place du village.
+Usage : python3 tools/reel_soir.py FICHIER.json [--cams DOSSIER] [--audio MUSIQUE.mp3]
+        python3 tools/reel_soir.py --candidats AAAA-MM-JJ   (aide : événements de l'agenda de ce jour, avec indices)
+
+FICHIER.json (préparé par la tâche, à partir de data/agenda.json, rien d'inventé) :
+  mode « agenda » (au moins 2 sorties ce soir) :
+   {"date":"AAAA-MM-JJ", "mode":"agenda",
+    "sorties":[{"heure":"17h30","titre":"La Magie de Megève","lieu":"Megève","emoji":"✨"}, …]}  (2 à 4, Megève d'abord)
+  mode « adresse » (moins de 2 sorties) : une adresse de data/adresses-soir.json
+   {"date":"AAAA-MM-JJ", "mode":"adresse",
+    "adresse":{"nom":"Les 5 Rues","village":"Megève","type":"Club de jazz","texte":"…","emoji":"🎷"}}
+Déroulé (1080x1920, 12 s, 30 i/s) : 0-2,6 s la place du village en plein écran (de l'église vers le sapin),
+« Que faire ce soir ? » et la date ; 2,6-4 s dézoom : la webcam se range dans la moitié basse, les idées de
+sorties apparaissent en haut ; lent panoramique ; 9,2-12 s « Bonne soirée ! » + Abonne-toi.
+Sorties : instagram/reel-soir-AAAA-MM-JJ.mp4, -cover.jpg (image à 6 s) et instagram/soir-AAAA-MM-JJ-story.jpg."""
+import json, sys, pathlib, html, tempfile, subprocess, datetime as dt, re
+from PIL import Image, ImageDraw
+from playwright.sync_api import sync_playwright
+
+R = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(R / "tools"))
+from story_webcams import cams, fnt, overlay, rmask, JOURS, MOIS, FPS  # noqa: E402
+
+DUREE, END = 12.0, 2.8
+HOLD, OUT = 2.6, 1.4
+CAM = (40, 1000, 1040, 1880)          # webcam dans la moitié basse
+PAN0, PAN1, REF = 600, 740, 1777       # plein écran : de l'église vers le sapin (image de référence 1777 px)
+ORDRE = ["Megève", "Demi-Quartier", "Combloux", "Praz-sur-Arly", "Saint-Gervais", "Saint-Nicolas-de-Véroce"]
+e = lambda s: html.escape(str(s))
+
+
+def candidats(day):
+    """Aide pour la tâche : événements de l'agenda ce jour-là (le tri final reste à faire avec discernement)."""
+    a = json.load(open(R / "data/agenda.json", encoding="utf-8"))
+    d = dt.date.fromisoformat(day)
+    jours = ["lundis", "mardis", "mercredis", "jeudis", "vendredis", "samedis", "dimanches"]
+    for x in a:
+        if x.get("always") or not (x["d"] <= day <= x.get("d2", x["d"])):
+            continue
+        t = x["t"].lower()
+        hebdo = [j for j in jours if j in t]
+        if hebdo and jours[d.weekday()] not in hebdo:
+            continue                         # activité hebdomadaire qui n'a pas lieu ce jour-là
+        h = x.get("h", "")
+        m = re.findall(r"(\d{1,2})h(\d{2})?", h)
+        hs = [int(a_) + int(b or 0) / 60 for a_, b in m]
+        # SOIR : commence à 16h30 ou plus tard ; FIN : commence avant mais dure jusqu'à 18h30 ou plus ; ? : horaire absent
+        lab = ("?     " if not hs else "SOIR  " if max(hs) >= 16.5 and hs[0] >= 16.5 else
+               "FIN   " if max(hs) >= 18.5 else "jour  ")
+        print(lab +
+              f"{h or '(horaire à vérifier)':<22} | {x['lieu']:<14} | {x['cat']:<11} | {x['t']} | {x.get('u', '')}")
+
+
+def haut(c, jour):
+    """Moitié haute (HTML) : idées de sorties ou adresse du soir."""
+    if c["mode"] == "agenda":
+        hnum = lambda s: (lambda m: int(m.group(1)) * 60 + int(m.group(2) or 0) if m else 9999)(re.search(r"(\d{1,2})h(\d{2})?", s.get("heure", "")))
+        ss = sorted(c["sorties"][:4], key=lambda s: (ORDRE.index(s["lieu"]) if s["lieu"] in ORDRE else 9, hnum(s)))
+        cards = "".join(f'<div class="s"><span class="em">{e(s.get("emoji", "⭐"))}</span><span class="h">{e(s.get("heure", ""))}</span>'
+                        f'<span class="t">{e(s["titre"])}<small>{e(s["lieu"])}</small></span></div>' for s in ss)
+        body = f'<div class="k">Que faire ce soir ?</div><div class="ls n{len(ss)}">{cards}</div>'
+    else:
+        a = c["adresse"]
+        body = (f'<div class="k">L\'adresse du soir</div><div class="ad"><span class="em">{e(a.get("emoji", "🍷"))}</span>'
+                f'<b>{e(a["nom"])}</b><i>{e(a["type"])} · {e(a["village"])}</i><p>{e(a["texte"])}</p></div>')
+    return f"""<!DOCTYPE html><meta charset=utf-8><style>*{{box-sizing:border-box;margin:0}}
+body{{width:1080px;height:1920px;background:linear-gradient(180deg,#0a1424,#132a4a);font-family:Inter,"DejaVu Sans",sans-serif;color:#fff;position:relative;overflow:hidden}}
+.brand{{position:absolute;top:120px;left:40px;right:40px;display:flex;align-items:center;gap:18px;font-family:"DejaVu Serif",Georgia,serif;font-size:34px}}
+.brand img{{width:84px;height:84px}}.brand .dt{{margin-left:auto;font-family:Inter,"DejaVu Sans",sans-serif;font-weight:800;font-size:28px;color:#bcd3f2}}
+h1{{position:absolute;top:226px;left:40px;font-size:66px;font-weight:800}}
+.k{{position:absolute;top:322px;left:40px;font-size:28px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#ffb38a}}
+.ls{{position:absolute;top:380px;left:40px;right:40px;bottom:940px;display:flex;flex-direction:column;gap:16px;justify-content:flex-start}}
+.s{{display:grid;grid-template-columns:72px 160px 1fr;align-items:center;background:#fff;color:#0c1a34;border-radius:26px;padding:0 26px;height:134px}}
+.n2 .s{{height:190px}}.n3 .s{{height:170px}}.em{{font-size:50px}}.h{{font-size:40px;font-weight:800;color:#1f4f9a}}
+.t{{font-size:37px;font-weight:800;line-height:1.1}}.t small{{display:block;font-size:26px;font-weight:700;color:#55657e;margin-top:4px}}
+.ad{{position:absolute;top:380px;left:40px;right:40px;height:560px;background:#fff;color:#0c1a34;border-radius:30px;padding:40px 44px;display:flex;flex-direction:column;gap:12px}}
+.ad .em{{font-size:84px}}.ad b{{font-size:76px;line-height:1.05}}.ad i{{font-style:normal;font-size:36px;font-weight:800;color:#1f4f9a}}
+.ad p{{font-size:40px;font-weight:600;line-height:1.3;color:#34415a;margin-top:10px}}</style>
+<div class="brand"><img src="{(R / 'img/logo-rond.png').as_uri()}">Megève par cœur<span class="dt">{e(jour)}</span></div>
+<h1>Ce soir à Megève</h1>{body}"""
+
+
+def fin(w, h):
+    ov = Image.new("RGBA", (w, h), (10, 20, 36, 226)); d = ImageDraw.Draw(ov)
+
+    def centre(txt, f, y, fill=(255, 255, 255)):
+        l, t, r, b = d.textbbox((0, 0), txt, font=f)
+        d.text(((w - (r - l)) / 2 - l, y - t), txt, font=f, fill=fill)
+
+    cy = h / 2
+    centre("Bonne soirée", fnt(96), cy - 330); centre("à tous !", fnt(96), cy - 215)
+    f = fnt(56); txt = "+  Abonne-toi"
+    l, t, r, b = d.textbbox((0, 0), txt, font=f); bw_, bh_ = r - l + 96, b - t + 48
+    x0, y0 = (w - bw_) / 2, cy - 30
+    d.rounded_rectangle((x0, y0, x0 + bw_, y0 + bh_), radius=bh_ // 2, fill=(255, 255, 255))
+    d.text((x0 + 48 - l, y0 + 24 - t), txt, font=f, fill=(12, 26, 52))
+    centre("Le bon air de la montagne,", fnt(50, "Bold"), cy + 120, (188, 211, 242))
+    centre("chaque matin", fnt(50, "Bold"), cy + 182, (188, 211, 242))
+    centre("@megeveparcoeur", fnt(40, "Bold"), cy + 300)
+    return ov
+
+
+def main():
+    a = sys.argv[1:]
+    if not a:
+        sys.exit(__doc__)
+    if a[0] == "--candidats":
+        return candidats(a[1])
+    c = json.load(open(a[0], encoding="utf-8"))
+    opt = lambda k: a[a.index(k) + 1] if k in a else None
+    if c["mode"] == "agenda" and len(c.get("sorties", [])) < 2:
+        sys.exit("ATTENTION : moins de 2 sorties : utilise le mode « adresse »")
+    date = dt.date.fromisoformat(c["date"])
+    jour = f"{JOURS[date.weekday()].capitalize()} {date.day} {MOIS[date.month - 1]}"
+    tmp = pathlib.Path(tempfile.mkdtemp())
+    vil = next((x for x in cams(opt("--cams"), tmp) if x and x["id"] == "village"), None)
+    if not vil:
+        sys.exit("ATTENTION : webcam du village indisponible, pas de reel")
+    if vil["lum"] < 25:
+        print(f"ATTENTION : webcam du village très sombre (luminosité {vil['lum']:.0f}/255)")
+    src = Image.open(vil["src"].replace("file://", "")).convert("RGB")
+    with sync_playwright() as p:
+        b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
+        pg = b.new_page(viewport={"width": 1080, "height": 1920})
+        f = tmp / "h.html"; f.write_text(haut(c, jour), encoding="utf-8"); pg.goto(f.as_uri()); pg.wait_for_timeout(500)
+        if pg.evaluate("[...document.querySelectorAll('.s,.ad,.ad p')].some(x => x.scrollHeight > x.clientHeight + 2 || x.getBoundingClientRect().bottom > 990)"):
+            print("ATTENTION : le texte du haut déborde (raccourcis les titres ou le texte)")
+        pg.screenshot(path=str(tmp / "h.png")); b.close()
+    base = Image.open(tmp / "h.png").convert("RGB")
+    vide = Image.new("RGB", (1080, 1920), base.getpixel((5, 1900)))
+    mp4 = R / "instagram" / f"reel-soir-{date}.mp4"
+    cover = R / "instagram" / f"reel-soir-{date}-cover.jpg"
+    audio = opt("--audio")
+    cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1920", "-r", str(FPS), "-i", "-"]
+    if audio:
+        cmd += ["-i", audio, "-map", "0:v", "-map", "1:a", "-af", f"afade=t=in:d=0.4,afade=t=out:st={DUREE - 1.6:.2f}:d=1.6",
+                "-c:a", "aac", "-b:a", "192k"]
+    cmd += ["-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
+            "-t", f"{DUREE:.2f}", str(mp4)]
+    pr = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    ease = lambda u: u * u * (3 - 2 * u)
+    r0 = src.width / REF
+    cw, ch = CAM[2] - CAM[0], CAM[3] - CAM[1]
+    finov = fin(1080, 1920)
+    titre = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0)); d = ImageDraw.Draw(titre)
+    for txt, y, f in (("Que faire", 190, fnt(108)), ("ce soir ?", 320, fnt(108)), (jour, 470, fnt(46, "Bold"))):
+        l, t_, r, b_ = d.textbbox((0, 0), txt, font=f); x = (1080 - (r - l)) / 2 - l
+        d.text((x + 4, y + 5 - t_), txt, font=f, fill=(0, 0, 0, 130)); d.text((x, y - t_), txt, font=f, fill=(255, 255, 255, 255))
+    for fi in range(round(DUREE * FPS)):
+        t = fi / FPS
+        s_ = ease(min(max((t - HOLD) / OUT, 0), 1))
+        fond = Image.blend(vide, base, min(max((t - HOLD - OUT * 0.5) / 0.6, 0), 1))
+        dx, dy = CAM[0] * s_, CAM[1] * s_
+        dw, dh = 1080 + (cw - 1080) * s_, 1920 + (ch - 1920) * s_
+        sh = src.height * 0.97
+        sw = sh * dw / dh
+        cx = (PAN0 + (PAN1 - PAN0) * ease(min(t / HOLD, 1))) * r0 + 50 * r0 * max(t - HOLD, 0) / (DUREE - HOLD)
+        sx0 = min(max(cx - sw / 2, 0), src.width - sw); sy0 = (src.height - sh) / 2
+        dwi, dhi = round(dw), round(dh)
+        view = src.resize((dwi, dhi), Image.LANCZOS, box=(sx0, sy0, sx0 + sw, sy0 + sh)).convert("RGBA")
+        if s_ < 0.4:
+            ti = titre.resize((dwi, dhi)) if s_ > 0 else titre
+            if s_ > 0:
+                ti.putalpha(ti.getchannel("A").point(lambda v: round(v * (1 - s_ / 0.4))))
+            view.alpha_composite(ti)
+        view.alpha_composite(overlay(vil, dwi, dhi))
+        fr = fond.copy(); fr.paste(view.convert("RGB"), (round(dx), round(dy)), rmask(dwi, dhi, max(1, round(28 * s_))))
+        if t > DUREE - END:
+            al = min((t - (DUREE - END)) / 0.4, 1)
+            o = finov.copy(); o.putalpha(o.getchannel("A").point(lambda v: round(v * al)))
+            fr = fr.convert("RGBA"); fr.alpha_composite(o); fr = fr.convert("RGB")
+        if fi == round(6 * FPS):
+            fr.save(cover, quality=90)
+        pr.stdin.write(fr.tobytes())
+    pr.stdin.close(); pr.wait()
+    # story de secours (image fixe : haut + webcam)
+    Image.open(cover).save(R / "instagram" / f"soir-{date}-story.jpg", quality=90)
+    print(mp4, f"{DUREE:.0f} s", "avec musique" if audio else "muette")
+    print(cover)
+    print(R / "instagram" / f"soir-{date}-story.jpg")
+    print("WEBCAM", json.dumps({"heure": vil.get("shot"), "luminosite": round(vil["lum"])}))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,75 @@
+{
+ "_doc": "Adresses du soir pour le reel « Ce soir à Megève » quand l'agenda est vide. Vincent valide la liste : ok=false pour retirer une adresse. Textes réécrits d'après la page officielle (url). insta : compte Instagram seulement s'il est certain.",
+ "adresses": [
+  {
+   "nom": "Les 5 Rues",
+   "village": "Megève",
+   "type": "Club de jazz",
+   "emoji": "🎷",
+   "texte": "L'un des plus anciens clubs de jazz de France : une cave chaleureuse au cœur du village, avec des musiciens en live.",
+   "url": "https://www.megeve-tourisme.fr/en/equipements/les-5-rues/",
+   "insta": null,
+   "ok": true
+  },
+  {
+   "nom": "Le piano-bar du Saint-Georges",
+   "village": "Megève",
+   "type": "Piano-bar",
+   "emoji": "🎹",
+   "texte": "Fauteuils arrondis, rideaux épais et lumière tamisée : un bar cosy qui s'anime en soirée.",
+   "url": "https://www.megeve-tourisme.fr/en/equipements/le-piano-bar-du-saint-georges/",
+   "insta": null,
+   "ok": true
+  },
+  {
+   "nom": "Le Piaf",
+   "village": "Megève",
+   "type": "Restaurant dansant et piano-bar",
+   "emoji": "🎤",
+   "texte": "Un restaurant et un bar à cocktails pensés pour la montagne, avec une programmation artistique pour les noctambules.",
+   "url": "https://www.auvergnerhonealpes-tourisme.com/en/fiches/le-piaf-megeve/",
+   "insta": null,
+   "ok": true
+  },
+  {
+   "nom": "Le Dévers",
+   "village": "Combloux",
+   "type": "Bar",
+   "emoji": "🍻",
+   "texte": "Bières artisanales, vins bio, cocktails maison et planches à partager, avec des jeux et des soirées animées au cœur de Combloux.",
+   "url": "https://www.haute-savoie-tourisme.org/7194737-le-devers",
+   "insta": null,
+   "ok": true
+  },
+  {
+   "nom": "Le Postillon",
+   "village": "Combloux",
+   "type": "Bar",
+   "emoji": "☕",
+   "texte": "Le bar du centre où se retrouve tout Combloux, ouvert de 6h à 23h.",
+   "url": "https://www.gillespudlowski.com/?p=416573",
+   "insta": null,
+   "ok": true
+  },
+  {
+   "nom": "Le Zip",
+   "village": "Combloux",
+   "type": "Café-bar",
+   "emoji": "🍹",
+   "texte": "Terrasse ensoleillée, salle conviviale et ambiance dolce vita, du café du matin à la soirée entre amis.",
+   "url": "https://hautesavoiemontblanc-tourisme.com/offres/le-zip-combloux-fr-6211722/",
+   "insta": null,
+   "ok": true
+  },
+  {
+   "nom": "Le Coin Savoyard",
+   "village": "Combloux",
+   "type": "Restaurant",
+   "emoji": "🧀",
+   "texte": "Une table du centre du village, avec grillades, salades et pâtisseries maison. Réservation conseillée.",
+   "url": "https://hautesavoiemontblanc-tourisme.com/offres/le-coin-savoyard-combloux-fr-5895796/",
+   "insta": null,
+   "ok": true
+  }
+ ]
+}
