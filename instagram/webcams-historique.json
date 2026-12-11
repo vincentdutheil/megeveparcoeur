@@ -128,5 +128,15 @@
     "citation": "Un voyage de mille lieues commence par un premier pas.",
     "publie_par": "site /api/reel (reel https://www.instagram.com/reel/DgwrtNaC2bv/) + Buffer story 6b1a5d4aeaf8fcd7acb1c31f",
     "avertissements": []
+  },
+  {
+    "date": "2026-12-11",
+    "heure_webcams": "village 08h30, Mont d'Arbois 08h31, Jaillet 08h50",
+    "temperature": 1,
+    "neige_sol_sommet_cm": 68,
+    "citation": "Ceux qui vivent, ce sont ceux qui luttent.",
+    "ouverture": "village",
+    "publie_par": "en cours",
+    "avertissements": []
   }
 ]
