@@ -11,14 +11,15 @@ FICHIER.json (préparé par la tâche, à partir de data/agenda.json, rien d'inv
    {"date":"AAAA-MM-JJ", "mode":"adresse",
     "adresse":{"nom":"Les 5 Rues","village":"Megève","type":"Club de jazz","texte":"…","emoji":"🎷"}}
 Option par sortie : "illus":"webcam" force la webcam en direct comme illustration (automatique si la salle est « Place du village »).
-Déroulé (1080x1920, 30 i/s, ~18 s pour 3 sorties + 1 adresse) :
-  0-2 s accroche : la place du village en plein écran (léger zoom vers le sapin), « Que faire ce soir ? » en Pacifico, la date,
+Déroulé (1080x1920, 30 i/s, ~14 s pour 3 sorties + 1 adresse) :
+  0-1,8 s accroche : la place du village en plein écran (léger zoom vers le sapin), « Que faire ce soir ? » en Pacifico, la date,
   « 3 idées + 1 adresse ↓ » et l'étiquette « en direct » ;
-  puis UN ÉCRAN PAR SORTIE (2,8 s chacun, glisse depuis la droite) : grande illustration en haut — la webcam en direct pour une
+  puis UN ÉCRAN PAR SORTIE (2,1 s chacun, glisse depuis la droite) : grande illustration en haut — la webcam en direct pour une
   sortie sur la place, sinon un dessin (dégradé + grand emoji de la sortie) —, l'heure en grand, le titre, « 📍 salle · village » ;
   puis l'écran de l'adresse (fond orangé, « ⭐ note/5 sur Google », « approuvé par Floky 🐻 ») ;
   puis le récapitulatif (toutes les sorties en haut, la webcam en bas) et la carte de fin « Bonne soirée à tous ! » + Abonne-toi
-  « Plongez dans l'ambiance de Megève chaque soir ».
+  « Plongez dans l'ambiance de Megève chaque soir » + « Enregistre-le pour ce soir ! ».
+  Fond de chaque écran : la webcam peu floutée (on garde l'ambiance du soir).
   Pas de photos de tiers (organisateurs, abonnés) : seulement la webcam et des illustrations dessinées.
 Sorties : instagram/reel-soir-AAAA-MM-JJ.mp4, -cover.jpg (l'accroche, à 1 s) et instagram/soir-AAAA-MM-JJ-story.jpg (le récapitulatif).
 La ligne CONTROLE donne les instants à extraire pour vérifier chaque écran."""
@@ -31,7 +32,7 @@ sys.path.insert(0, str(R / "tools"))
 from story_webcams import cams, fnt, overlay, rmask, JOURS, MOIS, FPS  # noqa: E402
 
 # Un écran par sortie (Vincent, 11/12/2026 : reel plus accrocheur, illustré) ; chaque écran reste assez longtemps pour être lu
-HOOK, CARTE, RECAP, END, TR = 2.0, 2.8, 2.5, 2.4, 0.35   # accroche, un écran par sortie, récapitulatif, carte de fin, transition
+HOOK, CARTE, RECAP, END, TR = 1.8, 2.1, 1.6, 2.4, 0.3   # accroche, un écran par sortie, récapitulatif, carte de fin, transition
 COVER = 1.0                            # image de couverture : l'accroche
 CAM = (40, 1000, 1040, 1880)          # webcam dans la moitié basse
 PAN0, PAN1, REF = 600, 740, 1777       # plein écran : de l'église vers le sapin (image de référence 1777 px)
@@ -115,6 +116,11 @@ def fin(w, h):
     centre("Plongez dans l'ambiance", fnt(50, "Bold"), cy + 120, (188, 211, 242))
     centre("de Megève chaque soir", fnt(50, "Bold"), cy + 182, (188, 211, 242))
     centre("@megeveparcoeur", fnt(40, "Bold"), cy + 300)
+    f = fnt(46); txt = "Enregistre-le pour ce soir !"          # les enregistrements aident la diffusion du reel
+    l, t, r, b = d.textbbox((0, 0), txt, font=f); bw_, bh_ = r - l + 80, b - t + 40
+    x0, y0 = (w - bw_) / 2, cy + 400
+    d.rounded_rectangle((x0, y0, x0 + bw_, y0 + bh_), radius=bh_ // 2, fill=(255, 179, 138))
+    d.text((x0 + 40 - l, y0 + 20 - t), txt, font=f, fill=(90, 36, 8))
     return ov
 
 
@@ -141,19 +147,19 @@ def carte(s, i, n, jour, bg, cam, adresse=False, texte=None):
         bas = f'<div class="t">{e(s["titre"])}</div><div class="l">📍 {e(" · ".join(x for x in (s.get("salle"), s["lieu"]) if x))}</div>'
     pts = "".join(f'<b class="{"on" if k == i else ""}"></b>' for k in range(n))
     return f"""<!DOCTYPE html><meta charset=utf-8><style>*{{box-sizing:border-box;margin:0}}
-body{{width:1080px;height:1920px;background:#0a1424 url('{bg}') center/cover;font-family:Inter,"DejaVu Sans",sans-serif;color:#fff;position:relative;overflow:hidden}}
+body{{width:1080px;height:1920px;background:linear-gradient(180deg,rgba(6,12,24,.55),rgba(6,12,24,.15) 30%,rgba(6,12,24,.75) 62%,rgba(6,12,24,.9)),#0a1424 url('{bg}') center/cover;font-family:Inter,"DejaVu Sans",sans-serif;color:#fff;position:relative;overflow:hidden}}
 .top{{position:absolute;top:110px;left:60px;right:60px;display:flex;align-items:center;font-size:34px;font-weight:800;color:#d8e4f5}}
 .top .n{{margin-left:auto;background:rgba(255,255,255,.16);border-radius:30px;padding:8px 22px}}
 .pts{{position:absolute;top:186px;left:60px;right:60px;display:flex;gap:10px}}.pts b{{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.25)}}.pts b.on{{background:#fff}}
-.ill{{position:absolute;top:230px;left:60px;right:60px;height:880px;border-radius:44px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}}
+.ill{{position:absolute;top:230px;left:60px;right:60px;height:960px;border-radius:44px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}}
 .cam{{width:100%;height:100%;object-fit:cover}}.dg{{width:100%;height:100%;position:relative;display:flex;align-items:center;justify-content:center}}
 .big{{font-size:430px;line-height:1;filter:drop-shadow(0 24px 40px rgba(0,0,0,.35))}}
 .o1,.o2{{position:absolute;border-radius:50%;background:rgba(255,255,255,.10)}}.o1{{width:520px;height:520px;right:-160px;top:-140px}}.o2{{width:380px;height:380px;left:-120px;bottom:-120px}}
 .live{{position:absolute;top:30px;left:30px;background:rgba(10,20,36,.8);border-radius:40px;padding:12px 26px;font-size:34px;font-weight:800;display:flex;align-items:center;gap:14px}}
 .live i{{width:22px;height:22px;border-radius:50%;background:#eb2832}}
-.h{{position:absolute;top:1060px;left:96px;background:{"#ffb38a" if adresse else "#fff"};color:{"#5a2408" if adresse else "#1f4f9a"};font-size:{56 if adresse else 84}px;font-weight:900;border-radius:30px;padding:14px 40px;box-shadow:0 14px 40px rgba(0,0,0,.35)}}
-.bas{{position:absolute;top:1230px;left:60px;right:60px}}
-.t{{font-size:82px;font-weight:900;line-height:1.08;max-height:184px;overflow:hidden}}.l{{font-size:46px;font-weight:700;color:#bcd3f2;margin-top:22px}}
+.h{{position:absolute;top:1140px;left:96px;background:{"#ffb38a" if adresse else "#fff"};color:{"#5a2408" if adresse else "#1f4f9a"};font-size:{56 if adresse else 84}px;font-weight:900;border-radius:30px;padding:14px 40px;box-shadow:0 14px 40px rgba(0,0,0,.35)}}
+.bas{{position:absolute;top:1310px;left:60px;right:60px}}
+.t{{font-size:82px;font-weight:900;text-shadow:0 4px 18px rgba(0,0,0,.6);line-height:1.08;max-height:184px;overflow:hidden}}.l{{font-size:46px;font-weight:700;color:#bcd3f2;margin-top:22px}}
 .p{{font-size:38px;font-weight:600;line-height:1.3;color:#dfe8f6;margin-top:22px;max-height:200px;overflow:hidden}}
 .g{{font-size:46px;font-weight:800;color:#ffd27a;margin-top:22px}}.f{{font-size:38px;font-weight:700;color:#bcd3f2;margin-top:10px}}</style>
 <div class="top">Ce soir à Megève · {e(jour)}<span class="n">{i + 1}/{n}</span></div><div class="pts">{pts}</div>
@@ -190,9 +196,9 @@ def main():
     sh = src.height * 0.97; sw = sh * 1080 / 1920; cx = PAN1 * r0
     sx0 = min(max(cx - sw / 2, 0), src.width - sw)
     bgim = src.resize((1080, 1920), Image.LANCZOS, box=(sx0, (src.height - sh) / 2, sx0 + sw, (src.height + sh) / 2))
-    bgim = ImageEnhance.Brightness(bgim.filter(ImageFilter.GaussianBlur(28))).enhance(0.45); bgim.save(tmp / "bg.jpg", quality=88)
-    vw = sh * 960 / 880; vx = min(max(cx - vw / 2 - 60 * r0, 0), src.width - vw)
-    src.resize((1440, 1320), Image.LANCZOS, box=(vx, (src.height - sh) / 2, vx + vw, (src.height + sh) / 2)).save(tmp / "place.jpg", quality=90)
+    bgim = ImageEnhance.Brightness(bgim.filter(ImageFilter.GaussianBlur(9))).enhance(0.8); bgim.save(tmp / "bg.jpg", quality=88)
+    vw = sh * 960 / 960; vx = min(max(cx - vw / 2 - 60 * r0, 0), src.width - vw)
+    src.resize((1440, 1440), Image.LANCZOS, box=(vx, (src.height - sh) / 2, vx + vw, (src.height + sh) / 2)).save(tmp / "place.jpg", quality=90)
     # écrans : une sortie par écran (Megève d'abord), puis l'adresse
     hnum = lambda s: (lambda m: int(m.group(1)) * 60 + int(m.group(2) or 0) if m else 9999)(re.search(r"(\d{1,2})h(\d{2})?", s.get("heure", "")))
     ss = sorted(c.get("sorties", [])[:4], key=lambda s: (ORDRE.index(s["lieu"]) if s["lieu"] in ORDRE else 9, hnum(s))) if c["mode"] == "agenda" else []
