@@ -12,7 +12,8 @@ FICHIER.json (préparé par la tâche, à partir de data/agenda.json, rien d'inv
     "adresse":{"nom":"Les 5 Rues","village":"Megève","type":"Club de jazz","texte":"…","emoji":"🎷"}}
 Déroulé (1080x1920, 12 s, 30 i/s) : 0-2,6 s la place du village en plein écran (de l'église vers le sapin),
 « Que faire ce soir ? » et la date ; 2,6-4 s dézoom : la webcam se range dans la moitié basse, les idées de
-sorties apparaissent en haut ; lent panoramique ; 9,2-12 s « Bonne soirée ! » + Abonne-toi.
+sorties apparaissent en haut ; lent panoramique ; 9,2-12 s « Bonne soirée à tous ! » + Abonne-toi
+« Plongez dans l'ambiance de Megève chaque soir ».
 Sorties : instagram/reel-soir-AAAA-MM-JJ.mp4, -cover.jpg (image à 6 s) et instagram/soir-AAAA-MM-JJ-story.jpg."""
 import json, sys, pathlib, html, tempfile, subprocess, datetime as dt, re
 from PIL import Image, ImageDraw
@@ -95,8 +96,8 @@ def fin(w, h):
     x0, y0 = (w - bw_) / 2, cy - 30
     d.rounded_rectangle((x0, y0, x0 + bw_, y0 + bh_), radius=bh_ // 2, fill=(255, 255, 255))
     d.text((x0 + 48 - l, y0 + 24 - t), txt, font=f, fill=(12, 26, 52))
-    centre("Le bon air de la montagne,", fnt(50, "Bold"), cy + 120, (188, 211, 242))
-    centre("chaque matin", fnt(50, "Bold"), cy + 182, (188, 211, 242))
+    centre("Plongez dans l'ambiance", fnt(50, "Bold"), cy + 120, (188, 211, 242))
+    centre("de Megève chaque soir", fnt(50, "Bold"), cy + 182, (188, 211, 242))
     centre("@megeveparcoeur", fnt(40, "Bold"), cy + 300)
     return ov
 
