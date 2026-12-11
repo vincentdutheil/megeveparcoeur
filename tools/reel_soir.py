@@ -46,9 +46,11 @@ def candidats(day):
         h = x.get("h", "")
         m = re.findall(r"(\d{1,2})h(\d{2})?", h)
         hs = [int(a_) + int(b or 0) / 60 for a_, b in m]
-        # SOIR : commence à 16h30 ou plus tard ; FIN : commence avant mais dure jusqu'à 18h30 ou plus ; ? : horaire absent
-        lab = ("?     " if not hs else "SOIR  " if max(hs) >= 16.5 and hs[0] >= 16.5 else
-               "FIN   " if max(hs) >= 18.5 else "jour  ")
+        # Règle de Vincent (11/12/2026) : le reel sort à 17h45, on ne propose que ce qui a lieu à partir de 18h30.
+        # SOIR : un horaire à 18h30 ou après ; EN COURS : commencé avant mais dure jusqu'à 19h30 ou plus
+        # (à présenter « jusqu'à 22h ») ; ? : horaire absent ; trop tôt : tout se passe avant 18h30.
+        lab = ("?       " if not hs else "SOIR    " if any(v >= 18.5 for v in hs[::2] or hs) or (len(hs) == 1 and hs[0] >= 18.5) else
+               "EN COURS" if max(hs) >= 19.5 else "trop tôt")
         print(lab +
               f"{h or '(horaire à vérifier)':<22} | {x['lieu']:<14} | {x['cat']:<11} | {x['t']} | {x.get('u', '')}")
 
@@ -112,6 +114,11 @@ def main():
     opt = lambda k: a[a.index(k) + 1] if k in a else None
     if c["mode"] == "agenda" and len(c.get("sorties", [])) < 2:
         sys.exit("ATTENTION : moins de 2 sorties : utilise le mode « adresse »")
+    for s_ in c.get("sorties", []):                      # règle : rien avant 18h30
+        h_ = s_.get("heure", "")
+        m_ = re.match(r"\s*(\d{1,2})h(\d{2})?", h_)
+        if m_ and not h_.lower().startswith("jusqu") and int(m_.group(1)) * 60 + int(m_.group(2) or 0) < 18 * 60 + 30:
+            sys.exit(f"ATTENTION : « {s_['titre']} » à {h_} : trop tôt (le reel sort à 17h45, sorties à partir de 18h30)")
     date = dt.date.fromisoformat(c["date"])
     jour = f"{JOURS[date.weekday()].capitalize()} {date.day} {MOIS[date.month - 1]}"
     tmp = pathlib.Path(tempfile.mkdtemp())
