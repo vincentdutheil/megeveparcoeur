@@ -11,7 +11,7 @@ FICHIER.json (préparé par la tâche, à partir de data/agenda.json, rien d'inv
    {"date":"AAAA-MM-JJ", "mode":"adresse",
     "adresse":{"nom":"Les 5 Rues","village":"Megève","type":"Club de jazz","texte":"…","emoji":"🎷"}}
 Déroulé (1080x1920, 15 s, 30 i/s) : 0-2,2 s la place du village en plein écran (de l'église vers le sapin),
-« Que faire ce soir ? » au milieu (police Pacifico, tools/fonts) et la date ; 2,2-3,4 s dézoom : la webcam se range dans la moitié basse, les idées de
+« Que faire ce soir ? » au milieu (police Pacifico, tools/fonts), la date et l'étiquette « en direct » ; 2,2-3,4 s dézoom : la webcam se range dans la moitié basse, les idées de
 sorties apparaissent en haut ; lent panoramique (les sorties restent ~9 s) ; 12,2-15 s « Bonne soirée à tous ! » + Abonne-toi
 « Plongez dans l'ambiance de Megève chaque soir ».
 Sorties : instagram/reel-soir-AAAA-MM-JJ.mp4, -cover.jpg (image à 6 s) et instagram/soir-AAAA-MM-JJ-story.jpg."""
@@ -163,6 +163,14 @@ def main():
     for txt, y, f in (("Que faire", 760, pac), ("ce soir ?", 950, pac), (jour, 1170, fnt(50, "Bold"))):
         l, t_, r, b_ = d.textbbox((0, 0), txt, font=f); x = (1080 - (r - l)) / 2 - l
         d.text((x + 5, y + 7 - t_), txt, font=f, fill=(0, 0, 0, 150)); d.text((x, y - t_), txt, font=f, fill=(255, 255, 255, 255))
+    # étiquette « en direct » (point rouge) sous la date
+    f_ = fnt(40, "Bold"); txt = "en direct"
+    l, t_, r, b_ = d.textbbox((0, 0), txt, font=f_)
+    w_, h_ = (r - l) + 110, (b_ - t_) + 34
+    x0, y0 = (1080 - w_) / 2, 1265
+    d.rounded_rectangle((x0, y0, x0 + w_, y0 + h_), radius=h_ // 2, fill=(10, 20, 36, 200))
+    d.ellipse((x0 + 30, y0 + h_ / 2 - 12, x0 + 54, y0 + h_ / 2 + 12), fill=(235, 40, 50, 255))
+    d.text((x0 + 72 - l, y0 + 17 - t_), txt, font=f_, fill=(255, 255, 255, 255))
     ombre = titre.getchannel("A").filter(ImageFilter.GaussianBlur(18)).point(lambda v: min(255, v * 2) * 0.55)
     halo = Image.new("RGBA", (1080, 1920), (8, 16, 32, 0)); halo.putalpha(ombre.convert("L"))
     halo.alpha_composite(titre); titre = halo
