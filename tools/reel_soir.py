@@ -10,9 +10,9 @@ FICHIER.json (préparé par la tâche, à partir de data/agenda.json, rien d'inv
   mode « adresse » (moins de 2 sorties) : une adresse de data/adresses-soir.json
    {"date":"AAAA-MM-JJ", "mode":"adresse",
     "adresse":{"nom":"Les 5 Rues","village":"Megève","type":"Club de jazz","texte":"…","emoji":"🎷"}}
-Déroulé (1080x1920, 12 s, 30 i/s) : 0-2,6 s la place du village en plein écran (de l'église vers le sapin),
-« Que faire ce soir ? » au milieu (police Pacifico, tools/fonts) et la date ; 2,6-4 s dézoom : la webcam se range dans la moitié basse, les idées de
-sorties apparaissent en haut ; lent panoramique ; 9,2-12 s « Bonne soirée à tous ! » + Abonne-toi
+Déroulé (1080x1920, 15 s, 30 i/s) : 0-2,2 s la place du village en plein écran (de l'église vers le sapin),
+« Que faire ce soir ? » au milieu (police Pacifico, tools/fonts) et la date ; 2,2-3,4 s dézoom : la webcam se range dans la moitié basse, les idées de
+sorties apparaissent en haut ; lent panoramique (les sorties restent ~9 s) ; 12,2-15 s « Bonne soirée à tous ! » + Abonne-toi
 « Plongez dans l'ambiance de Megève chaque soir ».
 Sorties : instagram/reel-soir-AAAA-MM-JJ.mp4, -cover.jpg (image à 6 s) et instagram/soir-AAAA-MM-JJ-story.jpg."""
 import json, sys, pathlib, html, tempfile, subprocess, datetime as dt, re
@@ -23,8 +23,8 @@ R = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(R / "tools"))
 from story_webcams import cams, fnt, overlay, rmask, JOURS, MOIS, FPS  # noqa: E402
 
-DUREE, END = 12.0, 2.8
-HOLD, OUT = 2.6, 1.4
+DUREE, END = 15.0, 2.8          # 15 s : les sorties restent ~9 s à l'écran (Vincent : 12 s était trop court pour lire)
+HOLD, OUT = 2.2, 1.2
 CAM = (40, 1000, 1040, 1880)          # webcam dans la moitié basse
 PAN0, PAN1, REF = 600, 740, 1777       # plein écran : de l'église vers le sapin (image de référence 1777 px)
 ORDRE = ["Megève", "Demi-Quartier", "Combloux", "Praz-sur-Arly", "Saint-Gervais", "Saint-Nicolas-de-Véroce"]
