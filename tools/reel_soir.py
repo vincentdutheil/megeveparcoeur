@@ -12,7 +12,7 @@ FICHIER.json (préparé par la tâche, à partir de data/agenda.json, rien d'inv
     "adresse":{"nom":"Les 5 Rues","village":"Megève","type":"Club de jazz","texte":"…","emoji":"🎷"}}
 Déroulé (1080x1920, 15 s, 30 i/s) : 0-2,2 s la place du village en plein écran (de l'église vers le sapin),
 « Que faire ce soir ? » au milieu (police Pacifico, tools/fonts), la date et l'étiquette « en direct » ; 2,2-3,4 s dézoom : la webcam se range dans la moitié basse, les idées de
-sorties apparaissent en haut ; lent panoramique (les sorties restent ~9 s) ; 12,2-15 s « Bonne soirée à tous ! » + Abonne-toi
+sorties apparaissent en haut ; à partir de 3,6 s chaque ligne (sorties puis adresse) grossit à tour de rôle pendant 1,5 s ; lent panoramique (les sorties restent ~9 s) ; 12,2-15 s « Bonne soirée à tous ! » + Abonne-toi
 « Plongez dans l'ambiance de Megève chaque soir ».
 Sorties : instagram/reel-soir-AAAA-MM-JJ.mp4, -cover.jpg (image à 6 s) et instagram/soir-AAAA-MM-JJ-story.jpg."""
 import json, sys, pathlib, html, tempfile, subprocess, datetime as dt, re
@@ -25,6 +25,7 @@ from story_webcams import cams, fnt, overlay, rmask, JOURS, MOIS, FPS  # noqa: E
 
 DUREE, END = 15.0, 2.8          # 15 s : les sorties restent ~9 s à l'écran (Vincent : 12 s était trop court pour lire)
 HOLD, OUT = 2.2, 1.2
+ZOOM0, ZOOMD, ZOOMF = 3.6, 1.5, 0.07   # Vincent (13/12/2026) : chaque ligne (sorties puis adresse) grossit à tour de rôle pendant 1,5 s
 CAM = (40, 1000, 1040, 1880)          # webcam dans la moitié basse
 PAN0, PAN1, REF = 600, 740, 1777       # plein écran : de l'église vers le sapin (image de référence 1777 px)
 ORDRE = ["Megève", "Demi-Quartier", "Combloux", "Praz-sur-Arly", "Saint-Gervais", "Saint-Nicolas-de-Véroce"]
@@ -140,6 +141,7 @@ def main():
         f = tmp / "h.html"; f.write_text(haut(c, jour), encoding="utf-8"); pg.goto(f.as_uri()); pg.wait_for_timeout(500)
         if pg.evaluate("[...document.querySelectorAll('.s,.ad,.ad p')].some(x => x.scrollHeight > x.clientHeight + 2 || x.getBoundingClientRect().bottom > 990)"):
             print("ATTENTION : le texte du haut déborde (raccourcis les titres ou le texte)")
+        boites = pg.evaluate("[...document.querySelectorAll('.ls .s')].map(x => {const r = x.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]})")
         pg.screenshot(path=str(tmp / "h.png")); b.close()
     base = Image.open(tmp / "h.png").convert("RGB")
     vide = Image.new("RGB", (1080, 1920), base.getpixel((5, 1900)))
@@ -193,12 +195,26 @@ def main():
             view.alpha_composite(ti)
         view.alpha_composite(overlay(vil, dwi, dhi))
         fr = fond.copy(); fr.paste(view.convert("RGB"), (round(dx), round(dy)), rmask(dwi, dhi, max(1, round(28 * s_))))
+        sans_zoom = fr                                   # couverture et story : sans zoom
+        k = int((t - ZOOM0) // ZOOMD) if t >= ZOOM0 else -1
+        if 0 <= k < len(boites) and t < DUREE - END:     # la ligne k grossit puis revient (zoom doux, 1,5 s)
+            u = (t - ZOOM0 - k * ZOOMD) / ZOOMD
+            z = 1 + ZOOMF * ease(min(u / 0.3, 1)) * ease(min((1 - u) / 0.3, 1))
+            x0, y0, x1, y1 = [round(v) for v in boites[k]]
+            carte_ = base.crop((x0, y0, x1, y1))
+            w2, h2 = round((x1 - x0) * z), round((y1 - y0) * z)
+            cx_, cy_ = (x0 + x1) / 2, (y0 + y1) / 2
+            ombre_ = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
+            ImageDraw.Draw(ombre_).rounded_rectangle((cx_ - w2 / 2, cy_ - h2 / 2 + 14, cx_ + w2 / 2, cy_ + h2 / 2 + 14), radius=30,
+                                                    fill=(0, 0, 0, round(140 * (z - 1) / ZOOMF)))
+            fr = fr.convert("RGBA"); fr.alpha_composite(ombre_.filter(ImageFilter.GaussianBlur(16))); fr = fr.convert("RGB")
+            fr.paste(carte_.resize((w2, h2), Image.LANCZOS), (round(cx_ - w2 / 2), round(cy_ - h2 / 2)), rmask(w2, h2, round(26 * z)))
         if t > DUREE - END:
             al = min((t - (DUREE - END)) / 0.4, 1)
             o = finov.copy(); o.putalpha(o.getchannel("A").point(lambda v: round(v * al)))
             fr = fr.convert("RGBA"); fr.alpha_composite(o); fr = fr.convert("RGB")
         if fi == round(6 * FPS):
-            fr.save(cover, quality=90)
+            sans_zoom.save(cover, quality=90)
         pr.stdin.write(fr.tobytes())
     pr.stdin.close(); pr.wait()
     # story de secours (image fixe : haut + webcam)
