@@ -226,6 +226,7 @@ def ouverture(ok):
     return ("mont-d-arbois" if "mont-d-arbois" in par else None), "Mont d'Arbois ou village indisponible"
 ZONE = (40, 796, 1040, 1880)                    # zone des 3 webcams : tout l'espace sous la météo
 GAP = 18
+CREDIT = "© webcam Skaping"                   # crédit affiché sur chaque webcam (reels du matin et du soir)
 BH = (ZONE[3] - ZONE[1] - 2 * GAP) // 3         # hauteur d'une bande de webcam
 
 
@@ -241,9 +242,9 @@ def fnt(size, w="ExtraBold"):
 def chip(d, x, y, txt, f, bg=(10, 20, 36, 210), pad=(16, 8), anchor="lt"):
     l, t, r, b = d.textbbox((0, 0), txt, font=f)
     w, h = r - l + 2 * pad[0], b - t + 2 * pad[1]
-    if anchor == "rt":
+    if anchor[0] == "r":
         x -= w
-    if anchor == "lb":
+    if anchor[1] == "b":
         y -= h
     d.rounded_rectangle((x, y, x + w, y + h), radius=h // 2, fill=bg)
     d.text((x + pad[0] - l, y + pad[1] - t), txt, font=f, fill=(255, 255, 255))
@@ -267,6 +268,7 @@ def overlay(c, bw, bh):
     chip(d, x + 8, y, c["t"], fnt(28), anchor="lb")
     if c.get("shot"):
         chip(d, bw - 14, 14, c["shot"][11:16].replace(":", "h"), fnt(24), anchor="rt")
+    chip(d, bw - 14, y, CREDIT, fnt(18, "Bold"), bg=(10, 20, 36, 170), pad=(12, 7), anchor="rb")   # source des images
     return ov
 
 

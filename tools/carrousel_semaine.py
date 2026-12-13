@@ -103,7 +103,7 @@ def images(folder, at, tmp):
 
 CSS = """*{box-sizing:border-box;margin:0}
 body{width:1080px;height:1350px;overflow:hidden;font-family:Inter,"DejaVu Sans",sans-serif;color:#fff;background:#0a1424;position:relative}
-.ph{position:absolute;inset:0;overflow:hidden}.ph img{position:absolute;top:0;height:100%}
+.ph{position:absolute;inset:0;overflow:hidden}.cr{position:absolute;right:24px;top:96px;z-index:5;background:rgba(10,20,36,.6);border-radius:999px;padding:5px 14px;font-size:19px;font-weight:700;color:#fff}.ph img{position:absolute;top:0;height:100%}
 .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,16,32,.55) 0%,rgba(8,16,32,0) 32%,rgba(8,16,32,0) 70%,rgba(8,16,32,.65) 100%)}
 .brand{position:absolute;top:46px;left:50px;right:50px;display:flex;align-items:center;gap:16px;font-family:"DejaVu Serif",Georgia,serif;font-size:32px;white-space:nowrap}
 .brand img{width:76px;height:76px}.brand .r{margin-left:auto;font-family:Inter,"DejaVu Sans",sans-serif;font-weight:800;font-size:26px;color:#bcd3f2}
@@ -128,7 +128,8 @@ def photo(c, cid, H=1350, W=1080):
     iw = c["w"] * sc
     left = min(max(CADRE.get(cid, .5) * iw - W / 2, 0), iw - W)
     pos = lambda x, y: (x * sc - left, y * sc)
-    return f'<div class="ph"><img src="{c["src"]}" style="left:{-left:.0f}px;width:{iw:.0f}px"></div>', pos
+    return (f'<div class="ph"><img src="{c["src"]}" style="left:{-left:.0f}px;width:{iw:.0f}px"></div>'
+            f'<div class="cr">© webcam Skaping</div>'), pos
 
 
 def periode(lun, dim):
