@@ -11,14 +11,14 @@ const T={
       season:"Toute la saison", until:"Jusqu'au", to:"au", more:"Plus d'infos ↗", none:"Aucun événement pour ce choix. Essayez un autre filtre.",
       add:"📅 Ajouter à mon agenda", gcal:"Google Agenda", ics:"iPhone, Outlook (.ics)", wa:"💬 WhatsApp", share:"↗ Partager", copied:"Lien copié ✓",
       q:{all:"Tout",fav:"Mes sorties",today:"Aujourd'hui",we:"Ce week-end",free:"Gratuit",kids:"Avec des enfants",rain:"S'il pleut"},nofav:"Touche ☆ sur un événement pour le garder dans « Mes sorties ».",favon:"Retirer de mes sorties",favoff:"Garder dans mes sorties",
-      waText:(e,dt)=>`${e} · ${dt}\nTout l'agenda de Megève & alentours :`, upcoming:n=>`<span><b>${n}</b> événements à venir</span>`, villages:n=>`<span><b>${n}</b> villages</span>`, weekly:"<span>🔄 Mis à jour chaque jeudi</span>"},
+      waText:(e,dt)=>`${e} · ${dt}\nTout l'agenda de Megève & alentours :`, upcoming:n=>`<span><b>${n}</b> événements à venir</span>`, villages:n=>`<span><b>${n}</b> villages</span>`, weekly:"<span>🔄 Mis à jour chaque jeudi</span>", soon:"Les prochains jours", allBtn:n=>`Voir tout l'agenda (${n} événements) ↓`},
   en:{months:["January","February","March","April","May","June","July","August","September","October","November","December"],
       mc:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
       days:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],
       season:"All season", until:"Until", to:"to", more:"More info ↗", none:"No events for this choice. Try another filter.",
       add:"📅 Add to calendar", gcal:"Google Calendar", ics:"iPhone, Outlook (.ics)", wa:"💬 WhatsApp", share:"↗ Share", copied:"Link copied ✓",
       q:{all:"All",fav:"My picks",today:"Today",we:"This weekend",free:"Free",kids:"With kids",rain:"Rainy day"},nofav:"Tap ☆ on an event to save it to “My picks”.",favon:"Remove from my picks",favoff:"Save to my picks",
-      waText:(e,dt)=>`${e} · ${dt}\nWhat's on in Megève & around:`, upcoming:n=>`<span><b>${n}</b> upcoming events</span>`, villages:n=>`<span><b>${n}</b> villages</span>`, weekly:"<span>🔄 Updated every Thursday</span>"}
+      waText:(e,dt)=>`${e} · ${dt}\nWhat's on in Megève & around:`, upcoming:n=>`<span><b>${n}</b> upcoming events</span>`, villages:n=>`<span><b>${n}</b> villages</span>`, weekly:"<span>🔄 Updated every Thursday</span>", soon:"Coming up", allBtn:n=>`See all events (${n}) ↓`}
 }[LANG];
 const CP={"Megève":"74120","Demi-Quartier":"74120","Praz-sur-Arly":"74120","Combloux":"74920","Saint-Gervais":"74170","Saint-Nicolas-de-Véroce":"74170"};
 const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
@@ -56,6 +56,15 @@ function weekend(){const t=localToday(),wd=new Date(t+"T12:00:00").getDay();
 
 const PRESET=(document.getElementById("agenda-list")||{dataset:{}}).dataset.q||"";
 let A=[], lieu="all", quick=PRESET||"all";
+/* Accueil : aperçu des prochains jours (data-apercu = nb de jours), bouton pour tout afficher */
+const APERCU=+((document.getElementById("agenda-list")||{dataset:{}}).dataset.apercu||0);
+let showAll=!APERCU;
+function preview(list){if(showAll||quick!=="all"||lieu!=="all")return null;
+  const t=localToday(); let n=APERCU, p;
+  do{const b=addDays(t,n-1); p=list.filter(e=>!e.always&&e.d>=t&&e.d<=b); n+=7;}while(p.length<6&&n<=APERCU+21);
+  p=p.slice(0,12);
+  if(p.length<6) p=p.concat(list.filter(e=>!e.always&&e.d<t&&!p.includes(e)).slice(0,6-p.length)).sort((x,y)=>sd(x).localeCompare(sd(y)));
+  return p.length&&p.length<list.length?p:null;}
 /* « Mes sorties » : favoris gardés sur l'appareil */
 let FAV=[];try{FAV=JSON.parse(localStorage.getItem("mpc-favs")||"[]");}catch(_){}
 const isFav=id=>FAV.includes(id);
@@ -69,9 +78,9 @@ function filtered(){const t=localToday();
    .sort((x,y)=>(x.always?1:0)-(y.always?1:0)||sd(x).localeCompare(sd(y)));}
 
 function render(){
-  const list=filtered(); let html="",cur="";
+  const full=filtered(), pv=preview(full), list=pv||full; let html="",cur="";
   for(const e of list){
-    const a=dParts(sd(e)), key=e.always?T.season:`${T.months[a.m-1]} ${a.y}`;
+    const a=dParts(sd(e)), key=pv?T.soon:e.always?T.season:`${T.months[a.m-1]} ${a.y}`;
     if(key!==cur){cur=key;html+=`<h3 class="month">${key.charAt(0).toUpperCase()+key.slice(1)}</h3>`;}
     const L=dLabel(e), id=slug(e), tags=[isFree(e)?(LANG==="en"?"Free":"Gratuit"):"",isKids(e)?(LANG==="en"?"Kids":"Enfants"):""].filter(Boolean);
     html+=`<article class="ev" id="${id}"><div class="date"><b>${L.big}</b><span>${L.small}</span></div>
@@ -84,6 +93,7 @@ function render(){
           <button type="button" class="act fav" data-a="fav" data-id="${id}" aria-pressed="${isFav(id)}" title="${isFav(id)?T.favon:T.favoff}">${isFav(id)?"⭐":"☆"}</button></div></div>
       <div class="meta"><span class="place ${esc(e.lieu)}">${esc(e.lieu)}</span>${e.u?`<a class="more" href="${esc(e.u)}" target="_blank" rel="noopener">${T.more}</a>`:""}</div></article>`;
   }
+  if(pv)html+=`<button type="button" class="ag-all" data-a="all">${T.allBtn(full.length)}</button>`;
   document.getElementById("agenda-list").innerHTML=html||`<p class="note">${quick==="fav"?T.nofav:T.none}</p>`;
 }
 const byId=id=>A.find(e=>slug(e)===id);
@@ -102,6 +112,7 @@ function icsFile(e){const hm=hhmm(e.h),d=e.d.replace(/-/g,""),one=!e.d2||e.d2===
 
 function onClick(ev){const b=ev.target.closest("button[data-a]");
   if(!b){document.querySelectorAll(".acts .menu").forEach(m=>{m.hidden=true;});return;}
+  if(b.dataset.a==="all"){showAll=true;render();return;}
   const e=byId(b.dataset.id); if(!e) return; const link=evUrl(e);
   if(b.dataset.a==="fav"){toggleFav(b.dataset.id);const on=isFav(b.dataset.id);b.textContent=on?"⭐":"☆";b.setAttribute("aria-pressed",on);b.title=on?T.favon:T.favoff;if(quick==="fav")render();return;}
   if(b.dataset.a==="add"){const m=b.nextElementSibling,open=m.hidden;document.querySelectorAll(".acts .menu").forEach(x=>{x.hidden=true;});m.hidden=!open;b.setAttribute("aria-expanded",open);return;}
@@ -141,6 +152,7 @@ function mount(){
   fetch("/data/agenda.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{A=d;DUP={};A.forEach(e=>{const k=pbase(e);DUP[k]=(DUP[k]||0)+1;});render();jsonLd();
     const t=localToday(),st=document.getElementById("ag-stats");
     if(st)st.innerHTML=T.upcoming(PRESET?filtered().length:d.filter(e=>(e.d2||e.d)>=t).length)+T.villages(new Set(d.map(e=>e.lieu)).size)+T.weekly;
+    if(location.hash.startsWith("#e-")&&!showAll){showAll=true;render();}
     if(location.hash.startsWith("#e-")){const el=document.getElementById(location.hash.slice(1));if(el){el.classList.add("hl");el.scrollIntoView({block:"center"});}}
   }).catch(()=>{document.getElementById("agenda-list").innerHTML='<p class="note">⚠️</p>';});
 }
