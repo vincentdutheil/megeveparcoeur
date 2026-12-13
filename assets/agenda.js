@@ -62,7 +62,7 @@ let showAll=!APERCU;
 function preview(list){if(showAll||quick!=="all"||lieu!=="all")return null;
   const t=localToday(); let n=APERCU, p;
   do{const b=addDays(t,n-1); p=list.filter(e=>!e.always&&e.d>=t&&e.d<=b); n+=7;}while(p.length<6&&n<=APERCU+21);
-  p=p.slice(0,12);
+  p=p.slice(0,8);
   if(p.length<6) p=p.concat(list.filter(e=>!e.always&&e.d<t&&!p.includes(e)).slice(0,6-p.length)).sort((x,y)=>sd(x).localeCompare(sd(y)));
   return p.length&&p.length<list.length?p:null;}
 /* « Mes sorties » : favoris gardés sur l'appareil */
@@ -83,7 +83,7 @@ function render(){
     const a=dParts(sd(e)), key=pv?T.soon:e.always?T.season:`${T.months[a.m-1]} ${a.y}`;
     if(key!==cur){cur=key;html+=`<h3 class="month">${key.charAt(0).toUpperCase()+key.slice(1)}</h3>`;}
     const L=dLabel(e), id=slug(e), tags=[isFree(e)?(LANG==="en"?"Free":"Gratuit"):"",isKids(e)?(LANG==="en"?"Kids":"Enfants"):""].filter(Boolean);
-    html+=`<article class="ev" id="${id}"><div class="date"><b>${L.big}</b><span>${L.small}</span></div>
+    html+=`<article class="ev${pv?" ev-c":""}" id="${id}"><div class="date"><b>${L.big}</b><span>${L.small}</span></div>
       <div><h3><a href="${evUrl(e).slice(SITE.length)}">${esc(title(e))}</a></h3><p>${e.h?`<span class="hour">${esc(e.h)} · </span>`:""}${esc(desc(e))}</p>
         <div class="acts">${tags.map(x=>`<span class="tg">${x}</span>`).join("")}
           <span class="addw"><button type="button" class="act" data-a="add" data-id="${id}" aria-expanded="false">${T.add}</button>
@@ -111,7 +111,9 @@ function icsFile(e){const hm=hhmm(e.h),d=e.d.replace(/-/g,""),one=!e.d2||e.d2===
   a.href=URL.createObjectURL(blob);a.download=slug(e).slice(2)+".ics";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);}
 
 function onClick(ev){const b=ev.target.closest("button[data-a]");
-  if(!b){document.querySelectorAll(".acts .menu").forEach(m=>{m.hidden=true;});return;}
+  if(!b){document.querySelectorAll(".acts .menu").forEach(m=>{m.hidden=true;});
+    const c=ev.target.closest(".ev-c"), a=ev.target.closest("a");
+    if(c&&(!a||(a.closest("h3")&&!c.classList.contains("open")))){if(a)ev.preventDefault();c.classList.toggle("open");} return;}
   if(b.dataset.a==="all"){showAll=true;render();return;}
   const e=byId(b.dataset.id); if(!e) return; const link=evUrl(e);
   if(b.dataset.a==="fav"){toggleFav(b.dataset.id);const on=isFav(b.dataset.id);b.textContent=on?"⭐":"☆";b.setAttribute("aria-pressed",on);b.title=on?T.favon:T.favoff;if(quick==="fav")render();return;}

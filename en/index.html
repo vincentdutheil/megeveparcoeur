@@ -376,6 +376,16 @@ footer a{color:#fbf3e6}
 @media(max-width:900px){.btns{grid-template-columns:1fr 1fr}.btn.insta{grid-column:1/-1}}
 @media(max-width:520px){.btns{grid-template-columns:1fr}.btn{width:100%}}
 #proposer-bloc{padding:40px 0 28px}
+.ev-c{padding:12px 18px;cursor:pointer}
+.ev-c:not(.open)>div>p,.ev-c:not(.open) .acts,.ev-c:not(.open) .more{display:none}
+.ev-c h3::after{content:" ▾";color:var(--muted);font-size:.8em}
+.ev-c.open h3::after{content:" ▴"}
+@media (max-width:560px){
+  .ev-c{grid-template-columns:72px 1fr;gap:2px 12px;padding:10px 14px;align-items:start}
+  .ev-c .date b{font-size:1.05rem}.ev-c .date span{font-size:.72rem}
+  .ev-c>div:nth-child(2),.ev-c .meta{grid-column:2}
+  .ev-c .meta{justify-content:flex-start}
+}
 .rub{padding:18px 0 4px}
 .rub-grid{max-width:780px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .rub-grid a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:14px 6px;background:var(--card);border:1px solid var(--line);border-radius:16px;text-decoration:none;color:var(--ink);font-weight:700;font-size:.92rem;text-align:center;box-shadow:0 6px 18px rgba(18,40,74,.06);transition:transform .15s,border-color .15s}
@@ -410,6 +420,21 @@ footer a{color:#fbf3e6}
   .hint{margin-top:10px}
 }
 @media(max-width:860px){.hang{width:min(54vw,220px)}.hero-grid{padding-bottom:96px}.peaks{height:118px}.hero p{margin:12px 0 20px}}
+@media (max-width:560px){
+  .hero p:not(.hint){display:none}
+  .hint{display:none}
+  .hang{width:min(46vw,175px)}
+  .bauble{padding-top:52px}
+  .hero-grid{padding-bottom:78px}.peaks{height:96px}
+  .btns{grid-template-columns:1fr 1fr;gap:8px}.btns .btn{font-size:.84rem;padding-left:8px;padding-right:8px}.btns .btn.cta{grid-column:1/-1}.btns .btn.insta{grid-column:auto}
+  .une-card{grid-template-columns:42% 1fr;gap:14px;padding:10px;align-items:center}
+  .une-vid{max-width:none;margin:0}
+  .une-txt{text-align:left}.une-txt .kicker{justify-content:flex-start;font-size:.68rem}
+  .une-txt h2{font-size:1.2rem}
+  .une-txt p{font-size:.86rem;margin-bottom:10px}
+  .une-links{justify-content:flex-start;flex-direction:column;align-items:flex-start;gap:6px}
+  .une-links a{padding:6px 10px;font-size:.8rem}
+}
 </style>
 <link rel="stylesheet" href="/assets/ciel.css">
 <script src="/assets/ciel.js"></script>
@@ -490,7 +515,7 @@ footer a{color:#fbf3e6}
 <section id="a-la-une" class="une">
   <div class="wrap">
     <div class="une-card">
-      <div class="une-vid"><video src="videos/premier-jour-ski-2026.mp4" poster="videos/premier-jour-ski-2026-poster.jpg" controls muted autoplay loop playsinline preload="metadata" aria-label="Video: the first ski day of the season in Megève"></video></div>
+      <div class="une-vid"><video src="videos/premier-jour-ski-2026.mp4" poster="videos/premier-jour-ski-2026-poster.jpg" id="une-vid" controls muted loop playsinline preload="none" aria-label="Video: the first ski day of the season in Megève"></video></div>
       <div class="une-txt">
         <div class="kicker">Featured</div>
         <h2>First ski day of the season</h2>
@@ -664,6 +689,11 @@ footer a{color:#fbf3e6}
   step(); setInterval(idle,700);
   if(!rm) setTimeout(function(){energy=.6; P.forEach(function(p){if(Math.random()<.6){p.rest=false;p.vx=(Math.random()-.5)*5;p.vy=-Math.random()*6-1;}}); if(!running){running=true;requestAnimationFrame(step);}},1800);
 })();
+</script>
+<script>
+(function(){var v=document.getElementById("une-vid");if(!v)return;
+var c=navigator.connection||{},big=window.matchMedia("(min-width:641px)").matches,calm=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(big&&!c.saveData&&!calm){v.preload="auto";var p=v.play();if(p&&p.catch)p.catch(function(){});}})();
 </script>
 <script src="assets/agenda.js" defer></script>
 <script src="/assets/app.js" defer></script>
