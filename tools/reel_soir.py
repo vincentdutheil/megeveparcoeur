@@ -25,7 +25,8 @@ from story_webcams import cams, fnt, overlay, rmask, JOURS, MOIS, FPS  # noqa: E
 
 DUREE, END = 15.0, 2.8          # 15 s : les sorties restent ~9 s à l'écran (Vincent : 12 s était trop court pour lire)
 HOLD, OUT = 2.2, 1.2
-ZOOM0, ZOOMD, ZOOMF = 3.6, 1.5, 0.07   # Vincent (13/12/2026) : chaque ligne (sorties puis adresse) grossit à tour de rôle pendant 1,5 s
+ZOOM0, ZOOMD, ZOOMF = 3.6, 1.5, 0.08   # Vincent (13/12/2026) : chaque ligne (sorties puis adresse) grossit à tour de rôle pendant 1,5 s
+VOILE = 150                            # (+8 % = toute la largeur de l'écran) ; les autres lignes s'assombrissent pour mettre la case en avant
 CAM = (40, 1000, 1040, 1880)          # webcam dans la moitié basse
 PAN0, PAN1, REF = 600, 740, 1777       # plein écran : de l'église vers le sapin (image de référence 1777 px)
 ORDRE = ["Megève", "Demi-Quartier", "Combloux", "Praz-sur-Arly", "Saint-Gervais", "Saint-Nicolas-de-Véroce"]
@@ -205,9 +206,11 @@ def main():
             w2, h2 = round((x1 - x0) * z), round((y1 - y0) * z)
             cx_, cy_ = (x0 + x1) / 2, (y0 + y1) / 2
             ombre_ = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
-            ImageDraw.Draw(ombre_).rounded_rectangle((cx_ - w2 / 2, cy_ - h2 / 2 + 14, cx_ + w2 / 2, cy_ + h2 / 2 + 14), radius=30,
-                                                    fill=(0, 0, 0, round(140 * (z - 1) / ZOOMF)))
-            fr = fr.convert("RGBA"); fr.alpha_composite(ombre_.filter(ImageFilter.GaussianBlur(16))); fr = fr.convert("RGB")
+            ImageDraw.Draw(ombre_).rectangle((0, boites[0][1] - 10, 1080, boites[-1][3] + 10), fill=(6, 12, 26, round(VOILE * (z - 1) / ZOOMF)))
+            om2 = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
+            ImageDraw.Draw(om2).rounded_rectangle((cx_ - w2 / 2, cy_ - h2 / 2 + 14, cx_ + w2 / 2, cy_ + h2 / 2 + 14), radius=30,
+                                                  fill=(0, 0, 0, round(160 * (z - 1) / ZOOMF)))
+            fr = fr.convert("RGBA"); fr.alpha_composite(ombre_); fr.alpha_composite(om2.filter(ImageFilter.GaussianBlur(16))); fr = fr.convert("RGB")
             fr.paste(carte_.resize((w2, h2), Image.LANCZOS), (round(cx_ - w2 / 2), round(cy_ - h2 / 2)), rmask(w2, h2, round(26 * z)))
         if t > DUREE - END:
             al = min((t - (DUREE - END)) / 0.4, 1)
