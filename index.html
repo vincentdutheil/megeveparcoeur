@@ -375,6 +375,16 @@ footer a{color:#fbf3e6}
 @media(max-width:900px){.btns{grid-template-columns:1fr 1fr}.btn.insta{grid-column:1/-1}}
 @media(max-width:520px){.btns{grid-template-columns:1fr}.btn{width:100%}}
 #proposer-bloc{padding:40px 0 28px}
+.une{padding:22px 0 6px}
+.une-card{max-width:780px;margin:0 auto;display:grid;grid-template-columns:minmax(0,280px) 1fr;gap:22px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 10px 30px rgba(18,40,74,.08)}
+.une-vid video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;background:#0a1424}
+.une-txt .kicker{color:var(--heart)}
+.une-txt h2{margin:.2em 0 .4em}
+.une-txt p{margin:0 0 14px;color:var(--muted)}
+.une-links{display:flex;flex-wrap:wrap;gap:8px}
+.une-links a{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);font-weight:700;font-size:.92rem}
+.une-links a:hover{border-color:var(--heart)}
+@media (max-width:640px){.une-card{grid-template-columns:1fr;padding:12px}.une-vid{max-width:270px;margin:0 auto;width:100%}.une-txt{text-align:center}.une-txt .kicker{justify-content:center}.une-links{justify-content:center}}
 .propose{max-width:780px;margin:0 auto;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--heart);border-radius:18px;padding:14px 18px;text-decoration:none;color:var(--ink);box-shadow:0 10px 30px rgba(18,40,74,.08);transition:transform .15s,box-shadow .15s}
 .propose:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(18,40,74,.14)}
 .propose .pi{font-size:1.6rem}.propose .pt b{display:block;font-family:var(--display);font-size:1.08rem;font-weight:600;margin-bottom:2px}
@@ -468,6 +478,19 @@ footer a{color:#fbf3e6}
 </div>
 
 <main>
+<section id="a-la-une" class="une">
+  <div class="wrap">
+    <div class="une-card">
+      <div class="une-vid"><video src="videos/premier-jour-ski-2026.mp4" poster="videos/premier-jour-ski-2026-poster.jpg" controls muted autoplay loop playsinline preload="metadata" aria-label="Vidéo : la première journée de ski de la saison à Megève"></video></div>
+      <div class="une-txt">
+        <div class="kicker">À la une</div>
+        <h2>Première journée de ski de la saison</h2>
+        <p>Neige fraîche sur les sapins, Mont-Blanc dégagé, premières traces sur les pistes… et un vin chaud en terrasse pour finir. La saison est lancée à Megève !</p>
+        <div class="une-links"><a href="neige/">❄️ L'enneigement</a><a href="webcams/">📷 Les webcams</a></div>
+      </div>
+    </div>
+  </div>
+</section>
 <section id="proposer-bloc">
   <div class="wrap">
     <div id="snowbox" hidden></div>
