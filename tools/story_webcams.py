@@ -16,7 +16,8 @@ ouverture en plein écran sur la webcam du Mont d'Arbois (panoramique du Mont-Bl
  qui se dézoome, la météo apparaissant en haut,
  pour laisser apparaître les 3 webcams ensemble (village, Mont d'Arbois, Jaillet), chacune avec un lent panoramique
  (une partie du panorama) ; pour finir « Belle journée à tous ! » et l'invitation à s'abonner)
-et instagram/reel-webcams-AAAA-MM-JJ-cover.jpg. Avec --audio, la musique est la bande-son (fondu à la fin).
+et instagram/reel-webcams-AAAA-MM-JJ-cover.jpg. Dès la 1re image : température et neige tombée depuis la veille à 18h
+en haut du Mont d'Arbois (ligne NUIT ; RESUME : mont_arbois_temperature, mont_arbois_neige_nuit_cm). Avec --audio, la musique est la bande-son (fondu à la fin).
 Affiche « ATTENTION » si une webcam manque, est trop sombre (nuit) ou si l'image est trop ancienne."""
 import json, sys, pathlib, html, tempfile, datetime as dt, urllib.request, subprocess
 from zoneinfo import ZoneInfo
@@ -32,6 +33,11 @@ METEO_URL = ("https://api.open-meteo.com/v1/forecast?latitude=45.857,45.826&long
              "&current=temperature_2m,weather_code,snow_depth"
              "&daily=weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum,precipitation_probability_max"
              "&forecast_days=4&timezone=Europe%2FParis")
+# Neige tombée depuis la veille au soir (18h) et température EN HAUT DU MONT D'ARBOIS (1 830 m), pour l'ouverture du reel
+# (demande de Vincent, 14/12/2026). Cumul horaire « snowfall » d'Open-Meteo (plus fiable que l'écart de neige au sol, qui tasse).
+NUIT_URL = ("https://api.open-meteo.com/v1/forecast?latitude=45.8545&longitude=6.644&elevation=1830"
+            "&current=temperature_2m&hourly=snowfall&past_days=1&forecast_days=1&timezone=Europe%2FParis")
+VEILLE_SOIR = 18                                # heure de « la veille au soir »
 JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
 JC = ["lun.", "mar.", "mer.", "jeu.", "ven.", "sam.", "dim."]
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
@@ -62,6 +68,24 @@ def meteo_json():
                 erreurs.append(f"{url[:40]}… : {e}")
         time.sleep(15)
     sys.exit("ATTENTION : météo indisponible, pas de reel. " + " | ".join(erreurs[-2:]))
+
+
+def nuit(date):
+    """Température actuelle et neige tombée depuis la veille à 18h en haut du Mont d'Arbois. None si indisponible."""
+    q = NUIT_URL.split("?", 1)[1]
+    for url in ("https://www.megeveparcoeur.fr/api/meteo?" + q, NUIT_URL):
+        try:
+            m = json.loads(get(url)[0])
+            if isinstance(m, list):
+                m = m[0]
+            h, cur = m["hourly"], m["current"]
+            debut = f"{date - dt.timedelta(days=1)}T{VEILLE_SOIR:02d}:00"
+            fin = cur["time"][:13] + ":00"          # cumul horaire : la valeur de HH:00 couvre l'heure qui précède
+            cm = sum(v or 0 for t, v in zip(h["time"], h["snowfall"]) if debut < t <= fin)
+            return {"temperature": cur["temperature_2m"], "neige_cm": round(cm, 1), "depuis": debut, "jusqu_a": fin}
+        except Exception as e:
+            print(f"ATTENTION : neige de la nuit indisponible via {url[:40]}… ({e})")
+    return None
 
 
 def get(url):
@@ -320,13 +344,45 @@ def sommets(img, cid, src_w, src_h, to_xy, size):
         d.text((tx, ty), nom, font=f, fill=(255, 255, 255, 255))
 
 
+def carte_nuit(d, W, y0, nu, a=255):
+    """Ouverture : température et neige tombée depuis la veille au soir, en haut du Mont d'Arbois."""
+    neige = nu["neige_cm"]
+    tp = deg(nu["temperature"])
+    if neige >= 0.5:
+        l1, l2 = f"+{max(1, round(neige))} cm", "de neige cette nuit"
+    else:
+        l1, l2 = "Pas de neige", "cette nuit"
+    ft, f1, f2, fl = fnt(112), fnt(60), fnt(32, "Bold"), fnt(25, "Bold")
+    bb = lambda t, f: d.textbbox((0, 0), t, font=f)
+    wt = bb(tp, ft)[2] - bb(tp, ft)[0]
+    wr = max(bb(l1, f1)[2] - bb(l1, f1)[0], bb(l2, f2)[2] - bb(l2, f2)[0])
+    lab = "EN HAUT DU MONT D'ARBOIS · 1 830 M"
+    wl = bb(lab, fl)[2] - bb(lab, fl)[0]
+    w = max(wt + 60 + wr, wl) + 88
+    h = 236
+    x0 = (W - w) / 2
+    d.rounded_rectangle((x0, y0, x0 + w, y0 + h), radius=34, fill=(10, 20, 36, round(a * .80)))
+    blanc, bleu = (255, 255, 255, a), (188, 211, 242, a)
+    l, t, r, b = bb(lab, fl)
+    d.text(((W - (r - l)) / 2 - l, y0 + 26 - t), lab, font=fl, fill=bleu)
+    cx = (W - (wt + 60 + wr)) / 2                   # bloc température | neige, centré
+    l, t, r, b = bb(tp, ft)
+    d.text((cx - l, y0 + 80 - t), tp, font=ft, fill=blanc)
+    sx = cx + wt + 30
+    d.line((sx, y0 + 82, sx, y0 + 200), fill=(188, 211, 242, round(a * .5)), width=3)
+    l, t, r, b = bb(l1, f1)
+    d.text((sx + 30 - l, y0 + 84 - t), l1, font=f1, fill=blanc)
+    l, t, r, b = bb(l2, f2)
+    d.text((sx + 30 - l, y0 + 164 - t), l2, font=f2, fill=bleu)
+
+
 def rmask(w, h, r=24):
     m = Image.new("L", (w, h), 0)
     ImageDraw.Draw(m).rounded_rectangle((0, 0, w - 1, h - 1), radius=r, fill=255)
     return m
 
 
-def reel(date, ok, m, base_png, audio, tmp):
+def reel(date, ok, m, base_png, audio, tmp, nu=None):
     """Les webcams ensemble, l'une sous l'autre, chacune avec un lent panoramique ; puis « Belle journée à tous ! »."""
     base = Image.open(base_png).convert("RGB")
     bw, zh = ZONE[2] - ZONE[0], ZONE[3] - ZONE[1]
@@ -407,6 +463,8 @@ def reel(date, ok, m, base_png, audio, tmp):
                 d.rounded_rectangle((x0, y0, x0 + w_, y0 + h_), radius=h_ // 2, fill=(10, 20, 36, 200))
                 d.ellipse((x0 + 30, y0 + h_ / 2 - 12, x0 + 54, y0 + h_ / 2 + 12), fill=(235, 40, 50, 255))
                 d.text((x0 + 72 - l, y0 + 17 - t_), txt, font=f, fill=(255, 255, 255, 255))
+                if nu:                                         # température + neige de la nuit, dès la 1re image
+                    carte_nuit(d, dwi, 1420, nu)   # sur la neige du premier plan, sans cacher les sommets
                 if s_ > 0:
                     ti.putalpha(ti.getchannel("A").point(lambda v: round(v * (1 - s_ / 0.4))))
                 view.alpha_composite(ti)
@@ -481,7 +539,12 @@ def main():
         global ZOOM_CAM
         ZOOM_CAM, info = ouverture(ok)
         print("OUVERTURE", ZOOM_CAM, "—", info)
-        mp4, cover, total = reel(date, ok, m, rp, opt("--audio"), tmp)
+        nu = nuit(date)
+        print("NUIT", json.dumps(nu, ensure_ascii=False))
+        if nu:
+            resume["mont_arbois_temperature"] = round(nu["temperature"])
+            resume["mont_arbois_neige_nuit_cm"] = round(nu["neige_cm"])
+        mp4, cover, total = reel(date, ok, m, rp, opt("--audio"), tmp, nu)
         print(mp4, f"{total:.1f} s", "avec musique" if opt("--audio") else "muette")
         print(cover)
     print("RESUME", json.dumps(resume, ensure_ascii=False))
