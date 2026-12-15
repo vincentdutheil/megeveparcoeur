@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Story Instagram quotidienne « Ce matin à Megève » : 3 webcams + météo du jour.
-Usage : python3 tools/story_webcams.py AAAA-MM-JJ [--meteo FICHIER.json] [--cams DOSSIER] [--apres HH:MM] [--reel [--audio MP3]]
+Usage : python3 tools/story_webcams.py AAAA-MM-JJ [--meteo FICHIER.json] [--cams DOSSIER] [--apres HH:MM] [--reel [--audio MP3] [--ouverture CAM]]
+       python3 tools/story_webcams.py AAAA-MM-JJ --apercu FICHIER.jpg
+  --apercu FICHIER.jpg : ne fabrique pas de reel ; montre côte à côte les ouvertures plein écran possibles (début et fin du
+    panoramique de chaque webcam), pour choisir à l'œil la plus belle image du matin (demande de Vincent, 15/12/2026).
+  --ouverture CAM : webcam de l'ouverture (village, mont-d-arbois ou jaillet) ; sans elle, choix automatique.
   --apres HH:MM : n'utiliser que des images prises à HH:MM ou après (attend jusqu'à 12 min si besoin).
   - Météo en haut, puis les webcams (dans cet ordre) : village de Megève, Mont d'Arbois, sommet du Jaillet,
     lues via https://www.megeveparcoeur.fr/api/webcam?c=… (dernière image Skaping + heure de prise de vue).
@@ -17,7 +21,8 @@ ouverture en plein écran sur la webcam du Mont d'Arbois (panoramique du Mont-Bl
  pour laisser apparaître les 3 webcams ensemble (village, Mont d'Arbois, Jaillet), chacune avec un lent panoramique
  (une partie du panorama) ; pour finir « Belle journée à tous ! » et l'invitation à s'abonner)
 et instagram/reel-webcams-AAAA-MM-JJ-cover.jpg. Dès la 1re image : température et neige tombée depuis la veille à 18h
-en haut du Mont d'Arbois (ligne NUIT ; RESUME : mont_arbois_temperature, mont_arbois_neige_nuit_cm). Avec --audio, la musique est la bande-son (fondu à la fin).
+en haut du Mont d'Arbois, toujours chiffrée (« 0 cm » s'il n'a pas neigé), et neige au sol à ~2 000 m avec l'écart
+depuis la veille à la même heure (ligne NUIT ; RESUME : neige_sol_ecart_veille_cm ; RESUME : mont_arbois_temperature, mont_arbois_neige_nuit_cm). Avec --audio, la musique est la bande-son (fondu à la fin).
 Affiche « ATTENTION » si une webcam manque, est trop sombre (nuit) ou si l'image est trop ancienne."""
 import json, sys, pathlib, html, tempfile, datetime as dt, urllib.request, subprocess
 from zoneinfo import ZoneInfo
@@ -37,6 +42,9 @@ METEO_URL = ("https://api.open-meteo.com/v1/forecast?latitude=45.857,45.826&long
 # (demande de Vincent, 14/12/2026). Cumul horaire « snowfall » d'Open-Meteo (plus fiable que l'écart de neige au sol, qui tasse).
 NUIT_URL = ("https://api.open-meteo.com/v1/forecast?latitude=45.8545&longitude=6.644&elevation=1830"
             "&current=temperature_2m&hourly=snowfall&past_days=1&forecast_days=1&timezone=Europe%2FParis")
+# Neige au sol (même point que METEO_URL, ~2 000 m) maintenant et hier à la même heure : l'écart affiché dès la 1re image
+SOL_URL = ("https://api.open-meteo.com/v1/forecast?latitude=45.826&longitude=6.618&elevation=2000"
+           "&current=snow_depth&hourly=snow_depth&past_days=1&forecast_days=1&timezone=Europe%2FParis")
 VEILLE_SOIR = 18                                # heure de « la veille au soir »
 JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
 JC = ["lun.", "mar.", "mer.", "jeu.", "ven.", "sam.", "dim."]
@@ -85,6 +93,24 @@ def nuit(date):
             return {"temperature": cur["temperature_2m"], "neige_cm": round(cm, 1), "depuis": debut, "jusqu_a": fin}
         except Exception as e:
             print(f"ATTENTION : neige de la nuit indisponible via {url[:40]}… ({e})")
+    return None
+
+
+def sol_veille():
+    """Neige au sol (cm, ~2 000 m) maintenant et écart avec la veille à la même heure. None si indisponible."""
+    q = SOL_URL.split("?", 1)[1]
+    for url in ("https://www.megeveparcoeur.fr/api/meteo?" + q, SOL_URL):
+        try:
+            m = json.loads(get(url)[0])
+            if isinstance(m, list):
+                m = m[0]
+            cur = m["current"]
+            hier = dt.datetime.fromisoformat(cur["time"]) - dt.timedelta(days=1)
+            avant = dict(zip(m["hourly"]["time"], m["hourly"]["snow_depth"]))[hier.strftime("%Y-%m-%dT%H:00")]
+            sol, avant = round(cur["snow_depth"] * 100), round(avant * 100)
+            return {"sol_cm": sol, "hier_cm": avant, "ecart_cm": sol - avant}
+        except Exception as e:
+            print(f"ATTENTION : écart de neige au sol indisponible via {url[:40]}… ({e})")
     return None
 
 
@@ -204,7 +230,8 @@ ZOOM_HOLD, ZOOM_OUT = 2.4, 1.5                  # plein écran (s), puis durée 
 # Sommets nommés (comme sur Skaping), en pixels d'une image de référence 2734x720 de la webcam
 SOMMETS = {"mont-d-arbois": {"ref": (2734, 720), "pan": (270, 560),   # plein écran : du Mont-Blanc vers le Mont Joly
                              "pics": [("Mont Blanc", 270, 240), ("Mont Joux", 641, 293), ("Mont Joly", 689, 252)]},
-           "village": {"ref": (1777, 720), "pan": (520, 760), "pics": []}}   # plein écran : de l'église vers le sapin
+           "village": {"ref": (1777, 720), "pan": (520, 760), "pics": []},
+           "jaillet": {"ref": (3868, 720), "pan": (1040, 1400), "pics": []}}   # village : de l'église vers le sapin ; Jaillet : du Mont-Blanc vers le soleil levant
 # Règle de Vincent (11/12/2026) : gros brouillard au Mont d'Arbois ET neige sur la place du village
 # -> le reel s'ouvre sur la webcam de la place du village. Seuils calibrés sur les images de 8h30
 # du 20/11 au 10/12/2026 (brouillard : contraste < 25 et détails < 0,7 ; neige : sol >= 80 et >= 0,72 x l'image).
@@ -237,6 +264,21 @@ def neige_place(path):
     sol = _pct(im.crop((0, int(h * .72), int(w * .62), h)).histogram(), .5)
     tout = max(_pct(im.histogram(), .5), 1)
     return sol >= 80 and sol / tout >= 0.72, {"sol": sol, "rapport": round(sol / tout, 2)}
+
+
+def apercu(ok, dst):
+    """Planche des ouvertures possibles : pour chaque webcam, le cadrage plein écran au début et à la fin du panoramique."""
+    o = Image.new("RGB", (len(ok) * 820, 720), (10, 20, 36))
+    d = ImageDraw.Draw(o)
+    for i, c in enumerate(ok):
+        im = Image.open(c["src"].replace("file://", "")).convert("RGB")
+        cfg = SOMMETS[c["id"]]
+        sh = im.height * .97; sw = sh * 1080 / 1920
+        for j, p in enumerate(cfg["pan"]):
+            x = min(max(p * im.width / cfg["ref"][0] - sw / 2, 0), im.width - sw); y = (im.height - sh) / 2
+            o.paste(im.resize((396, 704), Image.LANCZOS, box=(x, y, x + sw, y + sh)), (i * 820 + j * 404 + 4, 8))
+        chip(d, i * 820 + 16, 20, f"{c['id']} {(c.get('shot') or '')[11:16]}", fnt(26))
+    o.save(dst, quality=90)
 
 
 def ouverture(ok):
@@ -345,35 +387,42 @@ def sommets(img, cid, src_w, src_h, to_xy, size):
 
 
 def carte_nuit(d, W, y0, nu, a=255):
-    """Ouverture : température et neige tombée depuis la veille au soir, en haut du Mont d'Arbois."""
-    neige = nu["neige_cm"]
+    """Ouverture : température et neige tombée depuis la veille au soir (toujours chiffrée) en haut du Mont d'Arbois,
+    puis neige au sol à ~2 000 m et écart depuis la veille."""
+    neige, sol = nu["neige_cm"], nu.get("sol")
     tp = deg(nu["temperature"])
-    if neige >= 0.5:
-        l1, l2 = f"+{max(1, round(neige))} cm", "de neige cette nuit"
-    else:
-        l1, l2 = "Pas de neige", "cette nuit"
-    ft, f1, f2, fl = fnt(112), fnt(60), fnt(32, "Bold"), fnt(25, "Bold")
+    l1, l2 = (f"+{max(1, round(neige))} cm" if neige >= 0.5 else "0 cm"), "de neige cette nuit"
+    ft, f1, f2, fl, fs = fnt(112), fnt(68), fnt(32, "Bold"), fnt(25, "Bold"), fnt(34)
     bb = lambda t, f: d.textbbox((0, 0), t, font=f)
-    wt = bb(tp, ft)[2] - bb(tp, ft)[0]
-    wr = max(bb(l1, f1)[2] - bb(l1, f1)[0], bb(l2, f2)[2] - bb(l2, f2)[0])
+    lg = lambda t, f: bb(t, f)[2] - bb(t, f)[0]
+    wt, wr = lg(tp, ft), max(lg(l1, f1), lg(l2, f2))
     lab = "EN HAUT DU MONT D'ARBOIS · 1 830 M"
-    wl = bb(lab, fl)[2] - bb(lab, fl)[0]
-    w = max(wt + 60 + wr, wl) + 88
-    h = 236
+    s1 = s2 = ""
+    if sol:
+        e = sol["ecart_cm"]
+        s1 = f"Neige au sol à 2 000 m : {sol['sol_cm']} cm"
+        s2 = f"{'+' if e > 0 else '−'}{abs(e)} cm depuis hier" if e else "stable depuis hier"
+    w = max(wt + 60 + wr, lg(lab, fl), lg(s1, f2) if sol else 0, lg(s2, fs) if sol else 0) + 88
+    h = 350 if sol else 236
     x0 = (W - w) / 2
     d.rounded_rectangle((x0, y0, x0 + w, y0 + h), radius=34, fill=(10, 20, 36, round(a * .80)))
     blanc, bleu = (255, 255, 255, a), (188, 211, 242, a)
-    l, t, r, b = bb(lab, fl)
-    d.text(((W - (r - l)) / 2 - l, y0 + 26 - t), lab, font=fl, fill=bleu)
+
+    def txt(x, y, t, f, fill):
+        l, t_, _, _ = bb(t, f)
+        d.text((x - l, y - t_), t, font=f, fill=fill)
+
+    txt((W - lg(lab, fl)) / 2, y0 + 26, lab, fl, bleu)
     cx = (W - (wt + 60 + wr)) / 2                   # bloc température | neige, centré
-    l, t, r, b = bb(tp, ft)
-    d.text((cx - l, y0 + 80 - t), tp, font=ft, fill=blanc)
+    txt(cx, y0 + 80, tp, ft, blanc)
     sx = cx + wt + 30
     d.line((sx, y0 + 82, sx, y0 + 200), fill=(188, 211, 242, round(a * .5)), width=3)
-    l, t, r, b = bb(l1, f1)
-    d.text((sx + 30 - l, y0 + 84 - t), l1, font=f1, fill=blanc)
-    l, t, r, b = bb(l2, f2)
-    d.text((sx + 30 - l, y0 + 164 - t), l2, font=f2, fill=bleu)
+    txt(sx + 30, y0 + 82, l1, f1, blanc)
+    txt(sx + 30, y0 + 164, l2, f2, bleu)
+    if sol:
+        d.line((x0 + 44, y0 + 224, x0 + w - 44, y0 + 224), fill=(188, 211, 242, round(a * .35)), width=2)
+        txt((W - lg(s1, f2)) / 2, y0 + 246, s1, f2, bleu)
+        txt((W - lg(s2, fs)) / 2, y0 + 294, s2, fs, blanc)
 
 
 def rmask(w, h, r=24):
@@ -464,7 +513,7 @@ def reel(date, ok, m, base_png, audio, tmp, nu=None):
                 d.ellipse((x0 + 30, y0 + h_ / 2 - 12, x0 + 54, y0 + h_ / 2 + 12), fill=(235, 40, 50, 255))
                 d.text((x0 + 72 - l, y0 + 17 - t_), txt, font=f, fill=(255, 255, 255, 255))
                 if nu:                                         # température + neige de la nuit, dès la 1re image
-                    carte_nuit(d, dwi, 1420, nu)   # sur la neige du premier plan, sans cacher les sommets
+                    carte_nuit(d, dwi, 1190, nu)   # sous les sommets, au-dessus de la légende d'Instagram (bas de l'écran)
                 if s_ > 0:
                     ti.putalpha(ti.getchannel("A").point(lambda v: round(v * (1 - s_ / 0.4))))
                 view.alpha_composite(ti)
@@ -492,7 +541,7 @@ def main():
     date = dt.date.fromisoformat(a[0])
     opt = lambda k: a[a.index(k) + 1] if k in a else None
     mf = opt("--meteo")
-    m = json.loads(pathlib.Path(mf).read_text()) if mf else meteo_json()
+    m = json.loads(pathlib.Path(mf).read_text()) if mf else [0, 0] if "--apercu" in a else meteo_json()
     if not isinstance(m, list) or len(m) < 2:
         sys.exit("ATTENTION : réponse Open-Meteo inattendue (il faut les 2 lieux : village puis sommet)")
     tmp = pathlib.Path(tempfile.mkdtemp())
@@ -500,6 +549,11 @@ def main():
     ok = [c for c in cs if c]
     if len(ok) < 2:
         sys.exit("ATTENTION : moins de 2 webcams disponibles, pas de story")
+    if "--apercu" in a:
+        apercu(ok, opt("--apercu"))
+        print("CONSEIL", *ouverture(ok))
+        print("APERCU", opt("--apercu"))
+        return
     now = dt.datetime.now(ZoneInfo("Europe/Paris")).replace(tzinfo=None)
     for c in ok:
         if c["lum"] < 45:
@@ -538,8 +592,18 @@ def main():
             rp = tmp / "r.png"; pg.screenshot(path=str(rp)); b.close()
         global ZOOM_CAM
         ZOOM_CAM, info = ouverture(ok)
+        choix = opt("--ouverture")
+        if choix and any(c["id"] == choix for c in ok):
+            ZOOM_CAM, info = choix, f"choisie à l'œil (automatique : {ZOOM_CAM} ; {info})"
+        elif choix:
+            print(f"ATTENTION : webcam d'ouverture « {choix} » indisponible, choix automatique")
         print("OUVERTURE", ZOOM_CAM, "—", info)
         nu = nuit(date)
+        sol = sol_veille()
+        if nu:
+            nu["sol"] = sol
+        if sol:
+            resume["neige_sol_ecart_veille_cm"] = sol["ecart_cm"]
         print("NUIT", json.dumps(nu, ensure_ascii=False))
         if nu:
             resume["mont_arbois_temperature"] = round(nu["temperature"])
