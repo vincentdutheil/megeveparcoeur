@@ -21,8 +21,9 @@ ouverture en plein écran sur la webcam du Mont d'Arbois (panoramique du Mont-Bl
  pour laisser apparaître les 3 webcams ensemble (village, Mont d'Arbois, Jaillet), chacune avec un lent panoramique
  (une partie du panorama) ; pour finir « Belle journée à tous ! » et l'invitation à s'abonner)
 et instagram/reel-webcams-AAAA-MM-JJ-cover.jpg. Dès la 1re image : température et neige tombée depuis la veille à 18h
-en haut du Mont d'Arbois, toujours chiffrée (« 0 cm » s'il n'a pas neigé), et neige au sol à ~2 000 m avec l'écart
-depuis la veille à la même heure (ligne NUIT ; RESUME : neige_sol_ecart_veille_cm ; RESUME : mont_arbois_temperature, mont_arbois_neige_nuit_cm). Avec --audio, la musique est la bande-son (fondu à la fin).
+en haut du Mont d'Arbois, toujours chiffrée (« 0 cm » s'il n'a pas neigé), et neige au sol au même endroit avec l'écart
+depuis la veille à la même heure (ligne NUIT ; RESUME : mont_arbois_neige_sol_cm, mont_arbois_neige_sol_ecart_veille_cm ;
+pour la légende, à ~2 000 m : neige_sol_sommet_cm, neige_sol_ecart_veille_cm ; RESUME : mont_arbois_temperature, mont_arbois_neige_nuit_cm). Avec --audio, la musique est la bande-son (fondu à la fin).
 Affiche « ATTENTION » si une webcam manque, est trop sombre (nuit) ou si l'image est trop ancienne."""
 import json, sys, pathlib, html, tempfile, datetime as dt, urllib.request, subprocess
 from zoneinfo import ZoneInfo
@@ -45,6 +46,8 @@ NUIT_URL = ("https://api.open-meteo.com/v1/forecast?latitude=45.8545&longitude=6
 # Neige au sol (même point que METEO_URL, ~2 000 m) maintenant et hier à la même heure : l'écart affiché dès la 1re image
 SOL_URL = ("https://api.open-meteo.com/v1/forecast?latitude=45.826&longitude=6.618&elevation=2000"
            "&current=snow_depth&hourly=snow_depth&past_days=1&forecast_days=1&timezone=Europe%2FParis")
+# Même chose AU SOMMET DU MONT D'ARBOIS (1 830 m) : encadré de l'ouverture, entièrement au sommet (Vincent, 15/12/2026)
+SOL_ARBOIS_URL = SOL_URL.replace("latitude=45.826&longitude=6.618&elevation=2000", "latitude=45.8545&longitude=6.644&elevation=1830")
 VEILLE_SOIR = 18                                # heure de « la veille au soir »
 JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
 JC = ["lun.", "mar.", "mer.", "jeu.", "ven.", "sam.", "dim."]
@@ -96,10 +99,10 @@ def nuit(date):
     return None
 
 
-def sol_veille():
-    """Neige au sol (cm, ~2 000 m) maintenant et écart avec la veille à la même heure. None si indisponible."""
-    q = SOL_URL.split("?", 1)[1]
-    for url in ("https://www.megeveparcoeur.fr/api/meteo?" + q, SOL_URL):
+def sol_veille(adresse=SOL_URL):
+    """Neige au sol (cm ; ~2 000 m par défaut) maintenant et écart avec la veille à la même heure. None si indisponible."""
+    q = adresse.split("?", 1)[1]
+    for url in ("https://www.megeveparcoeur.fr/api/meteo?" + q, adresse):
         try:
             m = json.loads(get(url)[0])
             if isinstance(m, list):
@@ -209,7 +212,7 @@ padding:8px 18px 8px 8px;border-radius:999px;font-weight:800;font-size:28px}}
 <div class="met"><div class="now"><span class="big">{emo}</span>
 <span class="lab">{e(lab)}<small>À ~2 000 m · aujourd'hui {deg(d["temperature_2m_min"][0])} / {deg(d["temperature_2m_max"][0])}{n0}</small></span>
 <span class="tp">{deg(top["current"]["temperature_2m"])}</span></div>
-<div class="sol"><span>❄️ Neige au sol au sommet<br><small>Domaine de Megève · ~2 000 m · estimation</small></span><b>{sol} cm</b></div>
+<div class="sol"><span>❄️ Neige au sol en altitude<br><small>Domaine de Megève · ~2 000 m · estimation</small></span><b>{sol} cm</b></div>
 <div class="prev">{prev}</div></div>
 <div class="ft"><div class="s">Webcams Skaping · prévisions Open-Meteo en altitude (~2 000 m)</div><div class="u">megeveparcoeur.fr</div></div>"""
     resume = {"altitude_m": 2000, "temps": lab, "temperature": round(top["current"]["temperature_2m"]),
@@ -387,42 +390,45 @@ def sommets(img, cid, src_w, src_h, to_xy, size):
 
 
 def carte_nuit(d, W, y0, nu, a=255):
-    """Ouverture : température et neige tombée depuis la veille au soir (toujours chiffrée) en haut du Mont d'Arbois,
-    puis neige au sol à ~2 000 m et écart depuis la veille."""
-    neige, sol = nu["neige_cm"], nu.get("sol")
+    """Ouverture, tout AU SOMMET DU MONT D'ARBOIS : température et neige au sol en grand, puis neige tombée depuis
+    la veille au soir (toujours chiffrée) et écart de neige au sol depuis la veille."""
+    sol, n = nu.get("sol"), nu["neige_cm"]
     tp = deg(nu["temperature"])
-    l1, l2 = (f"+{max(1, round(neige))} cm" if neige >= 0.5 else "0 cm"), "de neige cette nuit"
-    ft, f1, f2, fl, fs = fnt(112), fnt(68), fnt(32, "Bold"), fnt(25, "Bold"), fnt(34)
-    bb = lambda t, f: d.textbbox((0, 0), t, font=f)
-    lg = lambda t, f: bb(t, f)[2] - bb(t, f)[0]
-    wt, wr = lg(tp, ft), max(lg(l1, f1), lg(l2, f2))
-    lab = "EN HAUT DU MONT D'ARBOIS · 1 830 M"
-    s1 = s2 = ""
+    nuit_s = f"+{max(1, round(n))} cm" if n >= 0.5 else "0 cm"
     if sol:
         e = sol["ecart_cm"]
-        s1 = f"Neige au sol à 2 000 m : {sol['sol_cm']} cm"
-        s2 = f"{'+' if e > 0 else '−'}{abs(e)} cm depuis hier" if e else "stable depuis hier"
-    w = max(wt + 60 + wr, lg(lab, fl), lg(s1, f2) if sol else 0, lg(s2, fs) if sol else 0) + 88
-    h = 350 if sol else 236
+        l1, l2 = f"{sol['sol_cm']} cm", "de neige au sol"
+        bas = [("Cette nuit", nuit_s), ("Depuis hier", f"{'+' if e > 0 else '−'}{abs(e)} cm" if e else "stable")]
+    else:
+        l1, l2, bas = nuit_s, "de neige cette nuit", []
+    ft, f1, f2, fl, fs = fnt(124), fnt(84), fnt(34, "Bold"), fnt(29), fnt(46)
+    bb = lambda t, f: d.textbbox((0, 0), t, font=f)
+    lg = lambda t, f: bb(t, f)[2] - bb(t, f)[0]
+    lab = "AU SOMMET DU MONT D'ARBOIS · 1 830 M"
+    wt, wr = lg(tp, ft), max(lg(l1, f1), lg(l2, f2))
+    w = max(wt + 72 + wr, lg(lab, fl)) + 96
+    h = 384 if bas else 250
     x0 = (W - w) / 2
-    d.rounded_rectangle((x0, y0, x0 + w, y0 + h), radius=34, fill=(10, 20, 36, round(a * .80)))
+    d.rounded_rectangle((x0, y0, x0 + w, y0 + h), radius=34, fill=(10, 20, 36, round(a * .82)))
     blanc, bleu = (255, 255, 255, a), (188, 211, 242, a)
 
     def txt(x, y, t, f, fill):
         l, t_, _, _ = bb(t, f)
         d.text((x - l, y - t_), t, font=f, fill=fill)
 
-    txt((W - lg(lab, fl)) / 2, y0 + 26, lab, fl, bleu)
-    cx = (W - (wt + 60 + wr)) / 2                   # bloc température | neige, centré
-    txt(cx, y0 + 80, tp, ft, blanc)
-    sx = cx + wt + 30
-    d.line((sx, y0 + 82, sx, y0 + 200), fill=(188, 211, 242, round(a * .5)), width=3)
-    txt(sx + 30, y0 + 82, l1, f1, blanc)
-    txt(sx + 30, y0 + 164, l2, f2, bleu)
-    if sol:
-        d.line((x0 + 44, y0 + 224, x0 + w - 44, y0 + 224), fill=(188, 211, 242, round(a * .35)), width=2)
-        txt((W - lg(s1, f2)) / 2, y0 + 246, s1, f2, bleu)
-        txt((W - lg(s2, fs)) / 2, y0 + 294, s2, fs, blanc)
+    txt((W - lg(lab, fl)) / 2, y0 + 28, lab, fl, bleu)
+    cx = (W - (wt + 72 + wr)) / 2                   # bloc température | neige, centré
+    txt(cx, y0 + 92, tp, ft, blanc)
+    sx = cx + wt + 36
+    d.line((sx, y0 + 90, sx, y0 + 216), fill=(188, 211, 242, round(a * .5)), width=3)
+    txt(sx + 36, y0 + 90, l1, f1, blanc)
+    txt(sx + 36, y0 + 180, l2, f2, bleu)
+    if bas:
+        d.line((x0 + 44, y0 + 244, x0 + w - 44, y0 + 244), fill=(188, 211, 242, round(a * .35)), width=2)
+        for i, (t, v) in enumerate(bas):
+            xm = x0 + w * (.27 + .46 * i)
+            txt(xm - lg(t, f2) / 2, y0 + 268, t, f2, bleu)
+            txt(xm - lg(v, fs) / 2, y0 + 318, v, fs, blanc)
 
 
 def rmask(w, h, r=24):
@@ -601,7 +607,11 @@ def main():
         nu = nuit(date)
         sol = sol_veille()
         if nu:
-            nu["sol"] = sol
+            nu["lieu"] = "encadré entièrement au sommet du Mont d'Arbois, 1 830 m (demande de Vincent, 15/12/2026)"
+            nu["sol"] = sol_veille(SOL_ARBOIS_URL)
+            if nu["sol"]:
+                resume["mont_arbois_neige_sol_cm"] = nu["sol"]["sol_cm"]
+                resume["mont_arbois_neige_sol_ecart_veille_cm"] = nu["sol"]["ecart_cm"]
         if sol:
             resume["neige_sol_ecart_veille_cm"] = sol["ecart_cm"]
         print("NUIT", json.dumps(nu, ensure_ascii=False))
