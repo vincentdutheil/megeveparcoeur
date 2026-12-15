@@ -21,7 +21,7 @@ ouverture en plein écran sur la webcam du Mont d'Arbois (panoramique du Mont-Bl
  pour laisser apparaître les 3 webcams ensemble (village, Mont d'Arbois, Jaillet), chacune avec un lent panoramique
  (une partie du panorama) ; pour finir « Belle journée à tous ! » et l'invitation à s'abonner)
 et instagram/reel-webcams-AAAA-MM-JJ-cover.jpg. Dès la 1re image : température et neige tombée depuis la veille à 18h
-en haut du Mont d'Arbois, toujours chiffrée (« 0 cm » s'il n'a pas neigé), et neige au sol au même endroit avec l'écart
+en haut du Mont d'Arbois, « Cette nuit : +3 cm » ou « Cette nuit : pas de neige », et neige au sol au même endroit avec l'écart
 depuis la veille à la même heure (ligne NUIT ; RESUME : mont_arbois_neige_sol_cm, mont_arbois_neige_sol_ecart_veille_cm ;
 pour la légende, à ~2 000 m : neige_sol_sommet_cm, neige_sol_ecart_veille_cm ; RESUME : mont_arbois_temperature, mont_arbois_neige_nuit_cm). Avec --audio, la musique est la bande-son (fondu à la fin).
 Affiche « ATTENTION » si une webcam manque, est trop sombre (nuit) ou si l'image est trop ancienne."""
@@ -391,16 +391,16 @@ def sommets(img, cid, src_w, src_h, to_xy, size):
 
 def carte_nuit(d, W, y0, nu, a=255):
     """Ouverture, tout AU SOMMET DU MONT D'ARBOIS : température et neige au sol en grand, puis neige tombée depuis
-    la veille au soir (toujours chiffrée) et écart de neige au sol depuis la veille."""
+    la veille au soir (« pas de neige » sinon) et écart de neige au sol depuis la veille."""
     sol, n = nu.get("sol"), nu["neige_cm"]
     tp = deg(nu["temperature"])
-    nuit_s = f"+{max(1, round(n))} cm" if n >= 0.5 else "0 cm"
+    nuit_s = f"+{max(1, round(n))} cm" if n >= 0.5 else "pas de neige"   # « Cette nuit : pas de neige » (Vincent, 15/12/2026)
     if sol:
         e = sol["ecart_cm"]
         l1, l2 = f"{sol['sol_cm']} cm", "de neige au sol"
         bas = [("Cette nuit", nuit_s), ("Depuis hier", f"{'+' if e > 0 else '−'}{abs(e)} cm" if e else "stable")]
     else:
-        l1, l2, bas = nuit_s, "de neige cette nuit", []
+        l1, l2, bas = "Cette nuit", nuit_s + (" de neige" if n >= 0.5 else ""), []
     ft, f1, f2, fl, fs = fnt(124), fnt(84), fnt(34, "Bold"), fnt(29), fnt(46)
     bb = lambda t, f: d.textbbox((0, 0), t, font=f)
     lg = lambda t, f: bb(t, f)[2] - bb(t, f)[0]
@@ -608,6 +608,9 @@ def main():
         sol = sol_veille()
         if nu:
             nu["lieu"] = "encadré entièrement au sommet du Mont d'Arbois, 1 830 m (demande de Vincent, 15/12/2026)"
+            n = nu["neige_cm"]
+            nu["texte"] = "Cette nuit : " + (f"+{max(1, round(n))} cm de neige" if n >= 0.5 else "pas de neige")
+            nu["consigne"] = "formulation choisie par Vincent, aussi pour la légende (jamais « 0 cm » ni « pas de neige cette nuit »)"
             nu["sol"] = sol_veille(SOL_ARBOIS_URL)
             if nu["sol"]:
                 resume["mont_arbois_neige_sol_cm"] = nu["sol"]["sol_cm"]
