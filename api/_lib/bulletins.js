@@ -3,10 +3,11 @@
 // (neige.js affiche alors l'estimation du modèle, précédée de « ≈ »). On n'emprunte jamais la mesure d'une voisine.
 const URL_B = s => `https://bulletinv3.lumiplan.pro/bulletin.php?station=${s}&lang=fr&isSoir=false`;
 // station : [bulletin, point du bas, point du haut] — noms tels qu'écrits dans le bulletin
+// Le Plan et le Torraz sont à La Giettaz ; combloux.com affiche lui aussi la mesure du Torraz (domaine relié), sans mesure du bas.
 const PTS = {
   "Megève": ["evasion-montblanc", "Megève station", "Cote 2000"],
-  "Combloux": ["portes-du-mont-blanc", "Front de neige le Plan", "Sommet du Torraz"],
-  "La Giettaz": ["portes-du-mont-blanc", null, "Sommet du Torraz"],
+  "Combloux": ["portes-du-mont-blanc", null, "Sommet du Torraz"],
+  "La Giettaz": ["portes-du-mont-blanc", "Front de neige le Plan", "Sommet du Torraz"],
   "Saint-Gervais": ["evasion-montblanc", "Le Bettex", "Mont Arbois"],
   "Les Contamines": ["evasion-montblanc", "SIGNAL", "AIGUILLE"],
   "Praz-sur-Arly": ["espace-diamant", "Praz sur Arly", "Val d Arly sommet"],

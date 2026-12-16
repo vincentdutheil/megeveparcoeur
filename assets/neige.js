@@ -8,10 +8,10 @@
   const T = EN
     ? { t: "Snow this week", more: "Full forecast →", sol: "on the ground", prev: "next 7 days", hs: "On the ground", hp: "Next 7 days",
         h2: "Snow this week, resort by resort", lead: (a, b) => `Snow on the ground as measured by the resorts (bottom–top of the ski area) and total snowfall expected at the top of the slopes from ${a} to ${b}. Our villages are in red.`,
-        src: "On the ground: official resort snow reports (via Lumiplan), at the altitudes shown. “≈”: no measurement published, Open-Meteo model estimate. Next 7 days: Open-Meteo forecast at the top of the slopes.", meteo: "/en/neige/", loc: "en-GB" }
+        src: "On the ground: official resort snow reports (via Lumiplan), at the altitudes shown. Combloux: reading for the linked Portes du Mont-Blanc ski area, at the top of Le Torraz. “≈”: no measurement published, Open-Meteo model estimate. Next 7 days: Open-Meteo forecast at the top of the slopes.", meteo: "/en/neige/", loc: "en-GB" }
     : { t: "La neige cette semaine", more: "Tout le détail →", sol: "au sol", prev: "prévus sur 7 j", hs: "Au sol", hp: "Prévu 7 j",
         h2: "La neige cette semaine, station par station", lead: (a, b) => `Neige au sol mesurée par les stations (bas–haut du domaine) et cumul des chutes prévues en haut des pistes du ${a} au ${b}. Nos villages sont en rouge.`,
-        src: "Au sol : bulletins officiels des stations (via Lumiplan), aux altitudes indiquées. « ≈ » : pas de mesure publiée, estimation du modèle Open-Meteo. Prévu 7 j : prévisions Open-Meteo en haut des pistes.", meteo: "/neige/", loc: "fr-FR" };
+        src: "Au sol : bulletins officiels des stations (via Lumiplan), aux altitudes indiquées. Combloux : mesure du domaine relié des Portes du Mont-Blanc, au sommet du Torraz. « ≈ » : pas de mesure publiée, estimation du modèle Open-Meteo. Prévu 7 j : prévisions Open-Meteo en haut des pistes.", meteo: "/neige/", loc: "fr-FR" };
   const HOME = ["Megève", "Combloux", "Praz-sur-Arly", "Saint-Gervais"];
   const css = `
 #snowbox{max-width:780px;margin:0 auto 14px}
