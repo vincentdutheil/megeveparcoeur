@@ -23,7 +23,7 @@ ouverture en plein écran sur la webcam du Mont d'Arbois (panoramique du Mont-Bl
 et instagram/reel-webcams-AAAA-MM-JJ-cover.jpg. Dès la 1re image : température et neige tombée depuis la veille à 18h
 en haut du Mont d'Arbois, « Cette nuit : +3 cm » ou « Cette nuit : pas de neige », et neige au sol au même endroit avec l'écart
 depuis la veille à la même heure (ligne NUIT ; RESUME : mont_arbois_neige_sol_cm, mont_arbois_neige_sol_ecart_veille_cm ;
-pour la légende, à ~2 000 m : neige_sol_sommet_cm, neige_sol_ecart_veille_cm ; RESUME : mont_arbois_temperature, mont_arbois_neige_nuit_cm). Avec --audio, la musique est la bande-son (fondu à la fin).
+pour la légende, le même chiffre : neige_sol_sommet_cm, neige_sol_ecart_veille_cm ; RESUME : mont_arbois_temperature, mont_arbois_neige_nuit_cm). Avec --audio, la musique est la bande-son (fondu à la fin).
 Affiche « ATTENTION » si une webcam manque, est trop sombre (nuit) ou si l'image est trop ancienne."""
 import json, sys, pathlib, html, tempfile, datetime as dt, urllib.request, subprocess
 from zoneinfo import ZoneInfo
@@ -154,13 +154,17 @@ def cams(folder, tmp, apres=None):
     return out
 
 
-def page(date, cs, m):
+def page(date, cs, m, arbois=None):
+    """arbois = sol_veille(SOL_ARBOIS_URL) : neige au sol en haut du Mont d'Arbois, le même chiffre que l'encadré d'ouverture."""
     e = lambda s: html.escape(str(s))
     vil, top = m[0], m[1]
     # Règle de Vincent (11/12/2026) : on donne la météo EN ALTITUDE (domaine de Megève, ~2 000 m), pas celle du village
     d = top["daily"]
     code = top["current"]["weather_code"]; emo, lab = WMO.get(code, ("🌡️", "—"))
-    sol = round((top["current"].get("snow_depth") or 0) * 100)
+    # Un seul chiffre de neige au sol dans tout le reel (Vincent, 16/12/2026) : celui du Mont d'Arbois, comme l'ouverture
+    # (avant : 59 cm à 1 830 m sur le 1er écran, 66 cm à ~2 000 m sur le 2e). Repli à ~2 000 m si la donnée manque.
+    sol = arbois["sol_cm"] if arbois else round((top["current"].get("snow_depth") or 0) * 100)
+    sol_lieu = "En haut du Mont d'Arbois · 1 830 m" if arbois else "Domaine de Megève · ~2 000 m"
     neige0 = d["snowfall_sum"][0] or 0
     blocks = ""
     for c in cs:
@@ -212,13 +216,13 @@ padding:8px 18px 8px 8px;border-radius:999px;font-weight:800;font-size:28px}}
 <div class="met"><div class="now"><span class="big">{emo}</span>
 <span class="lab">{e(lab)}<small>À ~2 000 m · aujourd'hui {deg(d["temperature_2m_min"][0])} / {deg(d["temperature_2m_max"][0])}{n0}</small></span>
 <span class="tp">{deg(top["current"]["temperature_2m"])}</span></div>
-<div class="sol"><span>❄️ Neige au sol en altitude<br><small>Domaine de Megève · ~2 000 m · estimation</small></span><b>{sol} cm</b></div>
+<div class="sol"><span>❄️ Neige au sol en altitude<br><small>{sol_lieu} · estimation</small></span><b>{sol} cm</b></div>
 <div class="prev">{prev}</div></div>
 <div class="ft"><div class="s">Webcams Skaping · prévisions Open-Meteo en altitude (~2 000 m)</div><div class="u">megeveparcoeur.fr</div></div>"""
     resume = {"altitude_m": 2000, "temps": lab, "temperature": round(top["current"]["temperature_2m"]),
               "temperature_village": round(vil["current"]["temperature_2m"]),
               "min": round(d["temperature_2m_min"][0]), "max": round(d["temperature_2m_max"][0]),
-              "neige_aujourdhui_cm": round(neige0), "neige_sol_sommet_cm": sol,
+              "neige_aujourdhui_cm": round(neige0), "neige_sol_sommet_cm": sol, "neige_sol_lieu": sol_lieu,
               "previsions": [{"date": d["time"][k], "temps": WMO.get(d["weather_code"][k], ("", "—"))[1],
                               "min": round(d["temperature_2m_min"][k]), "max": round(d["temperature_2m_max"][k]),
                               "neige_cm": round(d["snowfall_sum"][k] or 0)} for k in range(1, 4)]}
@@ -568,7 +572,8 @@ def main():
             age = now - dt.datetime.fromisoformat(c["shot"])
             if age > dt.timedelta(hours=3):
                 print(f"ATTENTION : image {c['t']} ancienne ({c['shot']})")
-    page_s, resume = page(date, cs, m)
+    arbois = sol_veille(SOL_ARBOIS_URL)
+    page_s, resume = page(date, cs, m, arbois)
     dst = R / "instagram" / f"webcams-{date}-story.jpg"
     f = tmp / "p.html"; f.write_text(page_s, encoding="utf-8")
     with sync_playwright() as p:
@@ -588,7 +593,7 @@ def main():
         tags[c["id"]] = round((y + 140) / 1920, 3); y += 296
     print(dst)
     if "--reel" in a:
-        page_r, _ = page(date, [], m)
+        page_r, _ = page(date, [], m, arbois)
         fr = tmp / "r.html"; fr.write_text(page_r, encoding="utf-8")
         with sync_playwright() as p:
             b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
@@ -605,18 +610,20 @@ def main():
             print(f"ATTENTION : webcam d'ouverture « {choix} » indisponible, choix automatique")
         print("OUVERTURE", ZOOM_CAM, "—", info)
         nu = nuit(date)
-        sol = sol_veille()
+        sol = arbois or sol_veille()   # toujours au même endroit que neige_sol_sommet_cm
         if nu:
             nu["lieu"] = "encadré entièrement au sommet du Mont d'Arbois, 1 830 m (demande de Vincent, 15/12/2026)"
             n = nu["neige_cm"]
             nu["texte"] = "Cette nuit : " + (f"+{max(1, round(n))} cm de neige" if n >= 0.5 else "pas de neige")
             nu["consigne"] = "formulation choisie par Vincent, aussi pour la légende (jamais « 0 cm » ni « pas de neige cette nuit »)"
-            nu["sol"] = sol_veille(SOL_ARBOIS_URL)
+            nu["sol"] = arbois
             if nu["sol"]:
                 resume["mont_arbois_neige_sol_cm"] = nu["sol"]["sol_cm"]
                 resume["mont_arbois_neige_sol_ecart_veille_cm"] = nu["sol"]["ecart_cm"]
         if sol:
             resume["neige_sol_ecart_veille_cm"] = sol["ecart_cm"]
+        resume["consigne_neige"] = (f"neige_sol_sommet_cm et neige_sol_ecart_veille_cm sont mesurés ici : {resume['neige_sol_lieu']} ; "
+                                    "dans la légende, dis ce lieu pour la neige au sol (la météo reste à ~2 000 m)")
         print("NUIT", json.dumps(nu, ensure_ascii=False))
         if nu:
             resume["mont_arbois_temperature"] = round(nu["temperature"])
