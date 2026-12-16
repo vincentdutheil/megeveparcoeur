@@ -9,7 +9,7 @@ Usage : python3 tools/story_webcams.py AAAA-MM-JJ [--meteo FICHIER.json] [--cams
   - Météo en haut, puis les webcams (dans cet ordre) : village de Megève, Mont d'Arbois, sommet du Jaillet,
     lues via https://www.megeveparcoeur.fr/api/webcam?c=… (dernière image Skaping + heure de prise de vue).
     --cams DOSSIER : utiliser DOSSIER/village.jpg, mont-d-arbois.jpg, jaillet.jpg (tests, ou images déjà téléchargées).
-  - Météo : Open-Meteo, EN ALTITUDE (domaine de Megève, ~2 000 m ; règle de Vincent) : temps et température du moment,
+  - Météo : Open-Meteo, EN ALTITUDE, en haut du Mont d'Arbois (1 840 m ; Vincent, 16/12/2026 : tout le reel au même endroit) : temps et température du moment,
     min/max du jour, prévisions des 3 jours suivants, neige au sol (estimation du modèle). Le village (1 113 m) ne sert
     plus qu'au résumé (temperature_village).
     --meteo FICHIER.json : réponse brute d'Open-Meteo (tableau de 2 lieux) déjà téléchargée (ex. via WebFetch).
@@ -37,19 +37,17 @@ CAMS = [("village", "Village de Megève", "Megève", "#1f3d7a"),
         ("mont-d-arbois", "Mont d'Arbois", "Megève", "#1f3d7a"),
         ("jaillet", "Sommet du Jaillet", "Le Jaillet", "#5b4a86")]
 UA = {"User-Agent": "Mozilla/5.0 (compatible; megeveparcoeur.fr story)"}
-METEO_URL = ("https://api.open-meteo.com/v1/forecast?latitude=45.857,45.826&longitude=6.617,6.618&elevation=1113,2000"
+METEO_URL = ("https://api.open-meteo.com/v1/forecast?latitude=45.857,45.8545&longitude=6.617,6.644&elevation=1113,1840"
              "&current=temperature_2m,weather_code,snow_depth"
              "&daily=weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum,precipitation_probability_max"
              "&forecast_days=4&timezone=Europe%2FParis")
-# Neige tombée depuis la veille au soir (18h) et température EN HAUT DU MONT D'ARBOIS (1 830 m), pour l'ouverture du reel
+# Neige tombée depuis la veille au soir (18h) et température EN HAUT DU MONT D'ARBOIS (1 840 m), pour l'ouverture du reel
 # (demande de Vincent, 14/12/2026). Cumul horaire « snowfall » d'Open-Meteo (plus fiable que l'écart de neige au sol, qui tasse).
-NUIT_URL = ("https://api.open-meteo.com/v1/forecast?latitude=45.8545&longitude=6.644&elevation=1830"
+NUIT_URL = ("https://api.open-meteo.com/v1/forecast?latitude=45.8545&longitude=6.644&elevation=1840"
             "&current=temperature_2m&hourly=snowfall&past_days=1&forecast_days=1&timezone=Europe%2FParis")
-# Neige au sol (même point que METEO_URL, ~2 000 m) maintenant et hier à la même heure : l'écart affiché dès la 1re image
-SOL_URL = ("https://api.open-meteo.com/v1/forecast?latitude=45.826&longitude=6.618&elevation=2000"
+# Neige au sol AU SOMMET DU MONT D'ARBOIS (1 840 m, même point que METEO_URL) maintenant et hier à la même heure : l'écart affiché dès la 1re image
+SOL_ARBOIS_URL = ("https://api.open-meteo.com/v1/forecast?latitude=45.8545&longitude=6.644&elevation=1840"
            "&current=snow_depth&hourly=snow_depth&past_days=1&forecast_days=1&timezone=Europe%2FParis")
-# Même chose AU SOMMET DU MONT D'ARBOIS (1 830 m) : encadré de l'ouverture, entièrement au sommet (Vincent, 15/12/2026)
-SOL_ARBOIS_URL = SOL_URL.replace("latitude=45.826&longitude=6.618&elevation=2000", "latitude=45.8545&longitude=6.644&elevation=1830")
 VEILLE_SOIR = 18                                # heure de « la veille au soir »
 JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
 JC = ["lun.", "mar.", "mer.", "jeu.", "ven.", "sam.", "dim."]
@@ -101,8 +99,8 @@ def nuit(date):
     return None
 
 
-def sol_veille(adresse=SOL_URL):
-    """Neige au sol (cm ; ~2 000 m par défaut) maintenant et écart avec la veille à la même heure. None si indisponible."""
+def sol_veille(adresse=SOL_ARBOIS_URL):
+    """Neige au sol (cm ; en haut du Mont d'Arbois) maintenant et écart avec la veille à la même heure. None si indisponible."""
     q = adresse.split("?", 1)[1]
     for url in ("https://www.megeveparcoeur.fr/api/meteo?" + q, adresse):
         try:
@@ -190,13 +188,14 @@ def page(date, cs, m, arbois=None):
     """arbois = releve_station() ou, à défaut, sol_veille(SOL_ARBOIS_URL) : neige au sol en haut du Mont d'Arbois, le même chiffre que l'encadré d'ouverture."""
     e = lambda s: html.escape(str(s))
     vil, top = m[0], m[1]
-    # Règle de Vincent (11/12/2026) : on donne la météo EN ALTITUDE (domaine de Megève, ~2 000 m), pas celle du village
+    # Règle de Vincent (11/12/2026) : on donne la météo EN ALTITUDE, pas celle du village ;
+    # depuis le 16/12/2026 : en haut du Mont d'Arbois (1 840 m), comme l'encadré d'ouverture
     d = top["daily"]
     code = top["current"]["weather_code"]; emo, lab = WMO.get(code, ("🌡️", "—"))
     # Un seul chiffre de neige au sol dans tout le reel (Vincent, 16/12/2026) : celui du Mont d'Arbois, comme l'ouverture
-    # (avant : 59 cm à 1 830 m sur le 1er écran, 66 cm à ~2 000 m sur le 2e). Repli à ~2 000 m si la donnée manque.
+    # (avant : 59 cm à 1 830 m sur le 1er écran, 66 cm à ~2 000 m sur le 2e). Repli sur le modèle, au même endroit, si la donnée manque.
     sol = arbois["sol_cm"] if arbois else round((top["current"].get("snow_depth") or 0) * 100)
-    sol_lieu = f"En haut du Mont d'Arbois · {espace(arbois.get("alt", 1830))} m" if arbois else "Domaine de Megève · ~2 000 m"
+    sol_lieu = f"En haut du Mont d'Arbois · {espace(arbois.get("alt", 1840))} m" if arbois else "En haut du Mont d'Arbois · 1 840 m"
     neige0 = d["snowfall_sum"][0] or 0
     blocks = ""
     for c in cs:
@@ -246,12 +245,12 @@ padding:8px 18px 8px 8px;border-radius:999px;font-weight:800;font-size:28px}}
 <h1>Ce matin à Megève<small>📍 en direct</small></h1>
 <div class="cams">{blocks}</div>
 <div class="met"><div class="now"><span class="big">{emo}</span>
-<span class="lab">{e(lab)}<small>À ~2 000 m · aujourd'hui {deg(d["temperature_2m_min"][0])} / {deg(d["temperature_2m_max"][0])}{n0}</small></span>
+<span class="lab">{e(lab)}<small>Mont d'Arbois, 1 840 m · aujourd'hui {deg(d["temperature_2m_min"][0])} / {deg(d["temperature_2m_max"][0])}{n0}</small></span>
 <span class="tp">{deg(top["current"]["temperature_2m"])}</span></div>
 <div class="sol"><span>❄️ Neige au sol en altitude<br><small>{sol_lieu} · {'bulletin de la station' if arbois and arbois.get('mesure') else 'estimation'}</small></span><b>{sol} cm</b></div>
 <div class="prev">{prev}</div></div>
-<div class="ft"><div class="s">Webcams Skaping · prévisions Open-Meteo en altitude (~2 000 m)</div><div class="u">megeveparcoeur.fr</div></div>"""
-    resume = {"altitude_m": 2000, "temps": lab, "temperature": round(top["current"]["temperature_2m"]),
+<div class="ft"><div class="s">Webcams Skaping · prévisions Open-Meteo en haut du Mont d'Arbois (1 840 m)</div><div class="u">megeveparcoeur.fr</div></div>"""
+    resume = {"altitude_m": 1840, "meteo_lieu": "en haut du Mont d'Arbois, 1 840 m", "temps": lab, "temperature": round(top["current"]["temperature_2m"]),
               "temperature_village": round(vil["current"]["temperature_2m"]),
               "min": round(d["temperature_2m_min"][0]), "max": round(d["temperature_2m_max"][0]),
               "neige_aujourdhui_cm": round(neige0), "neige_sol_sommet_cm": sol, "neige_sol_lieu": sol_lieu,
@@ -442,7 +441,7 @@ def carte_nuit(d, W, y0, nu, a=255):
     ft, f1, f2, fl, fs = fnt(124), fnt(84), fnt(34, "Bold"), fnt(29), fnt(46)
     bb = lambda t, f: d.textbbox((0, 0), t, font=f)
     lg = lambda t, f: bb(t, f)[2] - bb(t, f)[0]
-    lab = f"AU SOMMET DU MONT D'ARBOIS · {espace((sol or {}).get('alt', 1830))} M"
+    lab = f"AU SOMMET DU MONT D'ARBOIS · {espace((sol or {}).get('alt', 1840))} M"
     wt, wr = lg(tp, ft), max(lg(l1, f1), lg(l2, f2))
     w = max(wt + 72 + wr, lg(lab, fl)) + 96
     h = 384 if bas else 250
@@ -646,6 +645,7 @@ def main():
         nu = nuit(date)
         sol = arbois or sol_veille()   # toujours au même endroit que neige_sol_sommet_cm
         if nu:
+            nu["temperature"] = m[1]["current"]["temperature_2m"]   # même relevé que le 2e écran : jamais deux températures
             nu["lieu"] = "encadré entièrement au sommet du Mont d'Arbois (demande de Vincent, 15/12/2026)"
             nu["consigne"] = "formulation choisie par Vincent, aussi pour la légende (jamais « 0 cm » ni « pas de neige cette nuit »)"
             nu["sol"] = arbois
@@ -657,7 +657,7 @@ def main():
         if sol:
             resume["neige_sol_ecart_veille_cm"] = sol["ecart_cm"]
         resume["consigne_neige"] = (f"neige_sol_sommet_cm et neige_sol_ecart_veille_cm sont mesurés ici : {resume['neige_sol_lieu']} ; "
-                                    "dans la légende, dis ce lieu pour la neige au sol (la météo reste à ~2 000 m)")
+                                    "dans la légende, dis ce lieu pour la neige au sol ; température, min/max et prévisions : en haut du Mont d'Arbois aussi (1 840 m)")
         print("NUIT", json.dumps(nu, ensure_ascii=False))
         if nu:
             resume["mont_arbois_temperature"] = round(nu["temperature"])
