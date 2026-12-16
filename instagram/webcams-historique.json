@@ -189,7 +189,7 @@
     "neige_nuit_mont_arbois_cm": 0,
     "citation": "Le pessimisme est d'humeur ; l'optimisme est de volonté.",
     "ouverture": "jaillet",
-    "publie_par": "en cours",
-    "avertissements": []
+    "publie_par": "site /api/reel (reel publié, statut Instagram PUBLISHED, lien non renvoyé) + Buffer story 6b224842af8021d39d43d8e4",
+    "avertissements": ["1er appel /api/reel : délai dépassé (504) alors que le reel était publié ; appels suivants bloqués sur pending / PUBLISHED, lien non récupéré"]
   }
 ]
