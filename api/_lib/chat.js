@@ -54,7 +54,7 @@ function events(all, lang, q) {
 async function snow() {
   try {
     const j = await getJSON("/api/neige");
-    return (j.stations || []).map(s => `- ${s.nom} (${s.altitude} m) : ${s.sol} cm au sol, ${s.prevu} cm prévus sur 7 jours`).join("\n");
+    return (j.stations || []).map(s => `- ${s.nom} ${s.mesure ? "(mesure de la station, bas–haut)" : `(${s.altitude} m, estimation)`} : ${s.solTxt} au sol, ${s.prevu} cm prévus sur 7 jours`).join("\n");
   } catch (e) { return ""; }
 }
 

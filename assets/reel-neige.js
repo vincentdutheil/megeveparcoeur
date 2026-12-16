@@ -22,7 +22,7 @@
   if (!TOK && !get("mpc_reel_btn")) return;
 
   const OWNER = "vincentdutheil", REPO = "megeveparcoeur", BRANCH = "main", SITE = "https://www.megeveparcoeur.fr";
-  const HOME = ["Megève", "Combloux", "Demi-Quartier", "Praz-sur-Arly", "Saint-Gervais", "Saint-Nicolas-de-Véroce"];
+  const HOME = ["Megève", "Combloux", "Praz-sur-Arly", "Saint-Gervais"];
   const TAGS = ["megeveparcoeur", "megeve_officiel", "skimegeve", "megeve_afterski", "lepalaismegeve", "comblouxtourisme", "esfcombloux", "comblouxparcoeur"];
   const LOCATION = "24274852196"; // Megève (instagram/lieu-megeve.json)
   const W = 1080, H = 1920, FPS = 30, DUR = 15, NF = FPS * DUR;
@@ -260,7 +260,7 @@
       x.fillText(k, X + 22, Y + RH / 2 + 1); const kw = x.measureText(k + " ").width;
       x.fillStyle = home ? "#fff" : "#0c1a34"; fitText(x, s.nom, bS - (X + 22 + kw) - 14, z => NU(800, z), 33); x.fillText(s.nom, X + 22 + kw, Y + RH / 2 + 1);
       x.textAlign = "center"; x.font = NU(800, 32);
-      x.fillStyle = home ? "#fff" : "#55657e"; x.fillText(`${s.sol} cm`, bS + bW / 2, Y + RH / 2 + 1);
+      x.fillStyle = home ? "#fff" : "#55657e"; x.fillText(`${s.solTxt}`, bS + bW / 2, Y + RH / 2 + 1);
       const cnt = Math.round(s.prevu * ease((t - t0) / 0.9));
       x.fillStyle = home ? "#c8323d" : "#fff"; x.fillText(`+${cnt} cm`, bP + bW / 2, Y + RH / 2 + 1);
       x.textAlign = "left"; x.textBaseline = "alphabetic"; x.globalAlpha = 1;
@@ -269,7 +269,7 @@
     const yb = Y0 + n * (RH + GAP) + 26, a1 = ease((t - (start + n * step + 0.3)) / 0.6);
     x.globalAlpha = a1; x.textAlign = "center";
     x.fillStyle = "rgba(8,19,38,.78)"; rr(x, 90, yb - 22, 900, 108, 24); x.fill();
-    x.fillStyle = "#e6eefb"; x.font = NU(700, 25); x.fillText("Nos 4 villages en rouge · prévisions Open-Meteo, susceptibles d'évoluer", 540, yb + 10);
+    x.fillStyle = "#e6eefb"; x.font = NU(700, 25); x.fillText("En rouge, nos villages · au sol : bas–haut · prévisions Open-Meteo", 540, yb + 10);
     x.fillStyle = "#fff"; x.font = NU(800, 40); x.fillText("megeveparcoeur.fr/neige", 540, yb + 62);
     x.textAlign = "left"; x.globalAlpha = 1;
     if (!vid) snow(x, fl, t, true);
@@ -372,12 +372,12 @@
     const V = HOME.map(n => d.stations.find(s => s.nom === n)).filter(Boolean).sort((a, b) => b.prevu - a.prevu);
     const any = V.some(s => s.prevu > 0), L = ["❄️ La neige cette semaine, station par station", ""];
     if (any) {
-      V.forEach(s => L.push(`• ${s.nom} : +${s.prevu} cm attendus d'ici le ${dLong(d.au)} (${s.sol} cm au sol)`));
+      V.forEach(s => L.push(`• ${s.nom} : +${s.prevu} cm attendus d'ici le ${dLong(d.au)} (${s.solTxt} au sol)`));
       const m = d.stations.find(s => s.nom === "Megève"), best = m && m.jours && m.jours.slice().sort((a, b) => b.neige - a.neige)[0];
       if (best && best.neige >= 2) L.push("", `Le plus gros des chutes à Megève : ${jour(best.date)} (environ ${Math.round(best.neige)} cm).`);
       L.push("Ce sont des prévisions : elles peuvent encore évoluer.", "", "Vous montez quand ? ⛷️");
     } else {
-      V.forEach(s => L.push(`• ${s.nom} : ${s.sol} cm au sol`));
+      V.forEach(s => L.push(`• ${s.nom} : ${s.solTxt} au sol`));
       L.push("", `Pas de nouvelle neige annoncée d'ici le ${dLong(d.au)}… on croise les doigts pour la suite ! 🤞`, "", "Et vous, vous montez quand ? ⛷️");
     }
     L.push("", "🎵 Megève c'est le rêve – Akhilleus", "👉 Le classement mis à jour en continu sur megeveparcoeur.fr/neige (lien en bio)",
