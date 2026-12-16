@@ -41,7 +41,19 @@ async function searchAudio(auth, q) {
   return (j.audio || j.data || []).map(a => ({ audio_id: a.audio_id || a.id, title: a.title, artist: a.display_artist, duration_ms: a.duration_in_ms, link: a.on_platform_audio_preview_link }));
 }
 
+// Retrouve sur Instagram un Reel déjà en ligne (même légende, publié après la création du conteneur) : { id, permalink } ou null.
+// Sert quand l'appel qui publiait a dépassé le temps maximal (504) avant d'avoir pu noter le résultat (cas du 16/12/2026).
+async function findPublished(auth, caption, created) {
+  const want = norm(caption), since = created ? Date.parse(created) - 60000 : 0;
+  if (!want) return null;
+  try {
+    const j = await graph(`/${auth.igId}/media`, { fields: "id,caption,permalink,timestamp", limit: 25, access_token: auth.pageToken });
+    return (j.data || []).find(m => norm(m.caption) === want && Date.parse(String(m.timestamp).replace(/\+0000$/, "Z")) >= since) || null;
+  } catch (e) { return null; }
+}
+
 module.exports = async (req, res) => {
+  const t0 = Date.now();
   const send = (c, o) => { res.statusCode = c; res.setHeader("Content-Type", "application/json; charset=utf-8"); res.setHeader("Cache-Control", "no-store"); res.end(JSON.stringify(o)); };
   try {
     const url = new URL(req.url, "https://www.megeveparcoeur.fr");
@@ -87,7 +99,19 @@ module.exports = async (req, res) => {
     if (c.after && Date.now() < Date.parse(c.after)) return send(425, { ok: false, error: "trop tôt : publication prévue après " + c.after });
 
     const st = JSON.parse((await redis("GET", "reel:" + key)) || "{}");
-    if (st.published) return send(200, { ok: true, already: true, ...st });
+    if (st.published) {
+      if (!st.link) {   // lien pas encore connu lors de la publication : nouvel essai
+        const m = await findPublished(auth, c.caption, st.created);
+        if (m) { Object.assign(st, { media: m.id, link: m.permalink }); await redis("SET", "reel:" + key, JSON.stringify(st)); }
+      }
+      return send(200, { ok: true, already: true, ...st });
+    }
+    // Déjà en ligne alors que le résultat n'avait pas été noté : on le note et on répond « ok », sans jamais republier.
+    const recover = async m => {
+      Object.assign(st, { published: new Date().toISOString(), media: m ? m.id : null, link: m ? m.permalink : null, recovered: true });
+      await redis("SET", "reel:" + key, JSON.stringify(st));
+      return send(200, { ok: true, already: true, ...st });
+    };
 
     // secours : si Instagram n'a pas pu lire la vidéo jsDelivr, on repart avec l'adresse du site (une fois en ligne)
     if (st.useSite) {
@@ -117,21 +141,39 @@ module.exports = async (req, res) => {
       await redis("SET", "reel:" + key, JSON.stringify(st));
     }
 
-    // attendre la fin du traitement de la vidéo (≈ 50 s max par appel ; sinon rappeler la même adresse)
+    // attendre la fin du traitement de la vidéo (30 s max par appel, pour laisser le temps de publier avant la limite
+    // de 60 s de Vercel ; sinon rappeler la même adresse)
     let status = "";
-    for (let i = 0; i < 12; i++) {
+    while (true) {
       const s2 = await graph("/" + st.container, { fields: "status_code,status", access_token: auth.pageToken });
       status = s2.status_code;
       if (status === "FINISHED") break;
+      if (status === "PUBLISHED") return recover(await findPublished(auth, c.caption, st.created));
       if (status === "ERROR" || status === "EXPIRED") {
+        const m = await findPublished(auth, c.caption, st.created);
+        if (m) return recover(m);
         if (c.video_site && !st.useSite) { await redis("SET", "reel:" + key, JSON.stringify({ useSite: true })); return send(202, { ok: false, pending: true, status: "RETRY", message: "nouvel essai avec la vidéo du site" }); }
         await redis("DEL", "reel:" + key); return send(502, { ok: false, error: "traitement Instagram : " + (s2.status || status) });
       }
+      if (Date.now() - t0 > 30000) break;
       await sleep(4000);
     }
     if (status !== "FINISHED") return send(202, { ok: false, pending: true, status, message: "vidéo encore en traitement : rappeler la même adresse dans une minute" });
 
-    const pub = await graph(`/${auth.igId}/media_publish`, { creation_id: st.container, access_token: auth.pageToken }, "POST");
+    let pub;
+    try {
+      const p = graph(`/${auth.igId}/media_publish`, { creation_id: st.container, access_token: auth.pageToken }, "POST");
+      p.catch(() => {});
+      // Instagram met parfois plus de 20 s à publier : répondre « en cours » avant la limite de Vercel plutôt qu'un 504
+      // (l'appel suivant verra le conteneur « PUBLISHED » et retrouvera le lien)
+      pub = await Promise.race([p, sleep(Math.max(5000, 50000 - (Date.now() - t0))).then(() => null)]);
+      if (!pub) return send(202, { ok: false, pending: true, status: "PUBLISHING", message: "publication en cours : rappeler la même adresse dans une minute" });
+    }
+    catch (e) {   // refus parce qu'un appel précédent vient de publier ce même Reel ?
+      const s3 = await graph("/" + st.container, { fields: "status_code", access_token: auth.pageToken }).catch(() => ({}));
+      if (s3.status_code === "PUBLISHED") return recover(await findPublished(auth, c.caption, st.created));
+      throw e;
+    }
     let link = null; try { link = (await graph("/" + pub.id, { fields: "permalink", access_token: auth.pageToken })).permalink; } catch (e) {}
     let comment = null;
     if (c.comment) {   // premier commentaire (facultatif ; nécessite instagram_manage_comments, sinon simple avertissement)
