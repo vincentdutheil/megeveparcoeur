@@ -179,5 +179,17 @@
     "ouverture": "mont-d-arbois",
     "publie_par": "site /api/reel (reel https://www.instagram.com/reel/Dg9jkHjhpLl/) + Buffer story 6b20f48cc9b6d3500d9349c4",
     "avertissements": ["1er appel /api/reel : délai dépassé (504), reel publié au 2e appel"]
+  },
+  {
+    "date": "2026-12-16",
+    "heure_webcams": "village 08h30, Mont d'Arbois 08h30, Jaillet 08h50",
+    "temperature": 3,
+    "neige_sol_sommet_cm": 66,
+    "neige_sol_ecart_veille_cm": -4,
+    "neige_nuit_mont_arbois_cm": 0,
+    "citation": "Le pessimisme est d'humeur ; l'optimisme est de volonté.",
+    "ouverture": "jaillet",
+    "publie_par": "en cours",
+    "avertissements": []
   }
 ]
