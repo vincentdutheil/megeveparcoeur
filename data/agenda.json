@@ -917,6 +917,19 @@
   "indoor": true
  },
  {
+  "d": "2026-12-12",
+  "d2": "2027-05-29",
+  "lieu": "Saint-Gervais",
+  "cat": "Expo",
+  "t": "Expo « Ostoya, au-delà du visible »",
+  "x": "L'exposition d'hiver de La Cure : paysages et recherches sur la forme du peintre Ostoya.",
+  "u": "https://haute-savoie.planetekiosque.com/167-2302912-5-exposition-ostoya-dela-visible.html",
+  "always": true,
+  "indoor": true,
+  "t_en": "“Ostoya” exhibition",
+  "x_en": "The winter exhibition at La Cure: landscapes and studies of form by the painter Ostoya."
+ },
+ {
   "d": "2026-12-13",
   "h": "10h–12h",
   "lieu": "Combloux",
@@ -1004,6 +1017,30 @@
   "free": true,
   "t_en": "Saint-Gervais market",
   "x_en": "The Thursday morning market on the Promenade du Mont-Blanc: honey, cheese and jams from small mountain producers, plus fruit and veg, fish and crafts."
+ },
+ {
+  "d": "2026-12-17",
+  "h": "20h30",
+  "lieu": "Saint-Gervais",
+  "cat": "Culture",
+  "t": "Mon Jeudi Cinéma : « Minotaure »",
+  "x": "Séance de cinéma du jeudi soir à Saint-Gervais.",
+  "u": "https://haute-savoie.planetekiosque.com/167-2311227-5-mon-jeudi-cinema-minotaure.html",
+  "indoor": true,
+  "t_en": "Thursday cinema: “Minotaure”",
+  "x_en": "Thursday evening film screening in Saint-Gervais."
+ },
+ {
+  "d": "2026-12-17",
+  "h": "18h30",
+  "lieu": "Saint-Gervais",
+  "cat": "Expo",
+  "t": "Vernissage « Rouge comme neige »",
+  "x": "Ouverture de la nouvelle exposition d'hiver sur la neige et ses couleurs, à la Maison forte de Hautetour.",
+  "u": "https://haute-savoie.planetekiosque.com/167-2360879-5-vernissage-exposition-quot-rouge-comme-neige-quot.html",
+  "indoor": true,
+  "t_en": "Opening night: “Red like snow” exhibition",
+  "x_en": "Launch of the new winter exhibition on snow and its colours, at the Maison forte de Hautetour."
  },
  {
   "d": "2026-12-18",
@@ -1282,12 +1319,12 @@
   "lieu": "Saint-Gervais",
   "cat": "Noël",
   "t": "Rencontre avec le Père Noël et déambulation des lutins",
-  "x": "Photos avec le Père Noël sur la promenade du Mont-Blanc, puis des lutins farceurs jongleurs déambulent dans les rues. Gratuit.",
+  "x": "Photos avec le Père Noël, maquillage, atelier de décorations en bois et parade des Lutins à Vapeurs en début de soirée, sur la promenade du Mont-Blanc. Gratuit.",
   "u": "https://www.saintgervais.com/jai-envie/evenement-et-animation/agenda/noel-a-st-gervais-deambulation-de-noel-saint-gervais-les-bains-fr-6938295/",
   "free": true,
   "kids": true,
   "t_en": "Meet Father Christmas and the elves' parade",
-  "x_en": "Photos with Father Christmas on the Promenade du Mont-Blanc, followed by mischievous juggling elves roaming the streets. Free."
+  "x_en": "Photos with Father Christmas, face painting, a wooden decoration workshop and the Lutins à Vapeurs parade in the early evening, on the Promenade du Mont-Blanc. Free."
  },
  {
   "d": "2026-12-19",
@@ -1328,6 +1365,83 @@
   "kids": true,
   "t_en": "Treasure hunt “The Mountain Messenger's Code”",
   "x_en": "With an old newspaper and a magnifying glass, solve 7 riddles from the village up to the Beauregard gondola, then swap the secret word for a gift at the tourist office. €5 booklet."
+ },
+ {
+  "d": "2026-12-19",
+  "h": "9h–16h",
+  "lieu": "Saint-Gervais",
+  "cat": "Fête",
+  "t": "Palm Angels x La Folie Douce",
+  "x": "Lancement de la collaboration entre Palm Angels et La Folie Douce, avec DJ sets sur les pistes.",
+  "u": "https://haute-savoie.planetekiosque.com/167-2367875-5-lancement-palm-angels-folie-douce.html",
+  "t_en": "Palm Angels x La Folie Douce",
+  "x_en": "Launch of the Palm Angels and La Folie Douce collaboration, with DJ sets on the slopes."
+ },
+ {
+  "d": "2026-12-19",
+  "h": "dès 10h30",
+  "lieu": "Saint-Gervais",
+  "cat": "Ski",
+  "t": "Inauguration des cabines du Prarion",
+  "x": "Les nouvelles cabines du Prarion et le stade modernisé du col de Voza sont inaugurés sur le domaine Les Houches – Saint-Gervais. Accès libre, remontée payante.",
+  "u": "https://haute-savoie.planetekiosque.com/167-2367969-5-inauguration-des-nouvelles-cabines-prarion-stade-col-voza-modernise.html",
+  "t_en": "New Prarion gondola cabins inaugurated",
+  "x_en": "Inauguration of the new Prarion cabins and the upgraded Col de Voza stadium in the Les Houches – Saint-Gervais ski area. Free event, lift pass required."
+ },
+ {
+  "d": "2026-12-19",
+  "d2": "2027-06-06",
+  "h": "15h–18h",
+  "lieu": "Saint-Gervais",
+  "cat": "Expo",
+  "t": "Expo « Madayin », récits sacrés d'Australie",
+  "x": "Deuxième volet de l'exposition consacrée à la cartographie et aux récits sacrés d'Australie. Jours d'ouverture sur la fiche.",
+  "u": "https://haute-savoie.planetekiosque.com/167-2258141-5-exposition-madayin-cartogrpahie-recits-sacres-australie-volet.html",
+  "always": true,
+  "indoor": true,
+  "t_en": "“Madayin” exhibition: sacred stories of Australia",
+  "x_en": "Second part of the exhibition on the maps and sacred stories of Australia. See the event page for opening days."
+ },
+ {
+  "d": "2026-12-19",
+  "d2": "2027-11-07",
+  "h": "14h–18h",
+  "lieu": "Saint-Gervais",
+  "cat": "Expo",
+  "t": "Expo « Le mont Blanc, côté Val Montjoie »",
+  "x": "L'exposition permanente de la Maison forte de Hautetour sur le mont Blanc vu du Val Montjoie et ses guides. Jours d'ouverture sur la fiche.",
+  "u": "https://haute-savoie.planetekiosque.com/167-1670350-5-exposition-permanente-quot-mont-blanc-cote-val-montjoie-quot.html",
+  "always": true,
+  "indoor": true,
+  "t_en": "Exhibition: Mont Blanc from the Val Montjoie side",
+  "x_en": "The permanent exhibition at the Maison forte de Hautetour on Mont Blanc seen from the Val Montjoie, and its guides. See the event page for opening days."
+ },
+ {
+  "d": "2026-12-19",
+  "d2": "2027-03-21",
+  "lieu": "Combloux",
+  "cat": "Famille",
+  "t": "Randojeu « 360° Mont-Blanc »",
+  "x": "Une chasse au trésor à faire à son rythme avec son smartphone, tout l'hiver. Gratuit.",
+  "u": "https://haute-savoie.planetekiosque.com/167-1904197-5-randojeu-360-mont-blanc.html",
+  "always": true,
+  "free": true,
+  "kids": true,
+  "t_en": "“360° Mont-Blanc” trail game",
+  "x_en": "A smartphone treasure hunt to do at your own pace all winter. Free."
+ },
+ {
+  "d": "2026-12-19",
+  "d2": "2027-03-21",
+  "lieu": "Combloux",
+  "cat": "Famille",
+  "t": "Randojeu « Combloux 1935 »",
+  "x": "Un jeu de piste sur les traces du premier téléski de Combloux, à faire tout l'hiver.",
+  "u": "https://haute-savoie.planetekiosque.com/167-2068718-5-randojeu-combloux-1935-sur-les-traces-premier-teleski.html",
+  "always": true,
+  "kids": true,
+  "t_en": "“Combloux 1935” trail game",
+  "x_en": "A trail game in the footsteps of Combloux's first ski lift, available all winter."
  },
  {
   "d": "2026-12-20",
@@ -1373,12 +1487,12 @@
   "lieu": "Saint-Gervais",
   "cat": "Noël",
   "t": "Mini-ferme et déambulation d'alpagas",
-  "x": "Une mini-ferme et des alpagas en balade sur la promenade du Mont-Blanc, pour un joli moment de Noël en famille.",
+  "x": "Une mini-ferme, des alpagas en balade et le Père Noël sur la promenade du Mont-Blanc, pour un joli moment en famille. Gratuit.",
   "u": "https://hautesavoiemontblanc-tourisme.com/offres/noel-a-st-gervais-mini-ferme-et-deambulations-dalpagas-saint-gervais-les-bains-fr-6938733/",
   "free": true,
   "kids": true,
   "t_en": "Mini farm and alpaca parade",
-  "x_en": "A mini farm and alpacas strolling along the Promenade du Mont-Blanc: a lovely Christmas moment for families."
+  "x_en": "A mini farm, strolling alpacas and Father Christmas on the Promenade du Mont-Blanc: a lovely moment for families. Free."
  },
  {
   "d": "2026-12-20",
@@ -1427,6 +1541,34 @@
   "u": "https://www.haute-savoie-tourisme.org/evenements/manifestations-commerciales/marches/198712-marche-des-producteurs-locaux",
   "t_en": "Local producers' market",
   "x_en": "Local producers on Sunday mornings on Place du Village: 20 and 27 December and 3 January."
+ },
+ {
+  "d": "2026-12-20",
+  "d2": "2026-12-27",
+  "h": "11h30–12h30",
+  "lieu": "Saint-Gervais",
+  "cat": "Fête",
+  "t": "Pot d'accueil au Bettex (dimanches)",
+  "x": "Les dimanches 20 et 27 décembre au Carillon, au Bettex : jus de pomme chaud offert et présentation des animations de la semaine. Gratuit.",
+  "u": "https://haute-savoie.planetekiosque.com/167-1154467-5-pot-accueil-bettex.html",
+  "free": true,
+  "kids": true,
+  "t_en": "Welcome drink at Le Bettex (Sundays)",
+  "x_en": "On Sundays 20 and 27 December at Le Carillon, Le Bettex: free hot apple juice and a preview of the week's events."
+ },
+ {
+  "d": "2026-12-20",
+  "d2": "2026-12-21",
+  "h": "9h30–18h",
+  "lieu": "Praz-sur-Arly",
+  "cat": "Noël",
+  "t": "Marché de Noël de Praz-sur-Arly",
+  "x": "Deux jours de marché place de la mairie, organisé par l'association Les Mal Barrés. Photo avec le Père Noël dimanche de 16h à 18h, tirage au sort lundi. Accès libre.",
+  "u": "https://haute-savoie.planetekiosque.com/167-2371774-5-marche-noel.html",
+  "free": true,
+  "kids": true,
+  "t_en": "Praz-sur-Arly Christmas market",
+  "x_en": "Two-day market on the town hall square, run by the Les Mal Barrés association. Photos with Father Christmas on Sunday, 4–6pm, and a prize draw on Monday. Free entry."
  },
  {
   "d": "2026-12-21",
@@ -1568,6 +1710,32 @@
   "x_en": "Free hot drinks and pastries at the bottom of the slopes, at the Varins car park."
  },
  {
+  "d": "2026-12-21",
+  "d2": "2026-12-28",
+  "h": "11h30–12h30",
+  "lieu": "Saint-Nicolas-de-Véroce",
+  "cat": "Fête",
+  "t": "Pot d'accueil à Saint-Nicolas (lundis)",
+  "x": "Les lundis 21 et 28 décembre, au plateau de la Croix : jus de pomme chaud offert et idées d'animations pour la semaine. Gratuit.",
+  "u": "https://haute-savoie.planetekiosque.com/167-1154462-5-pot-accueil-saint-nicolas.html",
+  "free": true,
+  "kids": true,
+  "t_en": "Welcome drink in Saint-Nicolas (Mondays)",
+  "x_en": "On Mondays 21 and 28 December at the Plateau de la Croix: free hot apple juice and ideas for the week ahead."
+ },
+ {
+  "d": "2026-12-21",
+  "h": "20h30",
+  "lieu": "Saint-Gervais",
+  "cat": "Culture",
+  "t": "Cinéma : « Il faut brûler Maman »",
+  "x": "Séance de cinéma en soirée à Saint-Gervais.",
+  "u": "https://haute-savoie.planetekiosque.com/167-2311232-5-cinema-faut-bruler-maman.html",
+  "indoor": true,
+  "t_en": "Cinema: “Il faut brûler Maman”",
+  "x_en": "Evening film screening in Saint-Gervais."
+ },
+ {
   "d": "2026-12-22",
   "d2": "2027-03-23",
   "h": "10h et 11h",
@@ -1686,6 +1854,102 @@
   "t_en": "Ice hockey: Mont-Blanc vs Lyon",
   "x_en": "Division 1 match at the Palais ice rink.",
   "indoor": true
+ },
+ {
+  "d": "2026-12-22",
+  "d2": "2026-12-29",
+  "h": "10h–12h",
+  "lieu": "Saint-Gervais",
+  "cat": "Famille",
+  "t": "Jardin des Glaces avec Charlotte la Marmotte",
+  "x": "Les mardis 22 et 29 décembre, la mascotte vient patiner avec les enfants : parcours ludique et espace débutants à la patinoire. 5 €, 4 € de 5 à 14 ans, gratuit avant 5 ans, patins 3,20 €.",
+  "u": "https://haute-savoie.planetekiosque.com/167-1245012-5-jardin-des-glaces-avec-charlotte-marmotte.html",
+  "free": false,
+  "kids": true,
+  "t_en": "Ice garden with Charlotte the Marmot",
+  "x_en": "On Tuesdays 22 and 29 December, the mascot joins children at the ice rink, with a fun course and a beginners' area. €5, €4 for ages 5–14, free under 5, skate hire €3.20."
+ },
+ {
+  "d": "2026-12-22",
+  "h": "16h30–17h30",
+  "lieu": "Saint-Gervais",
+  "cat": "Culture",
+  "t": "Visite « Être guide, hier et aujourd'hui »",
+  "x": "Visite commentée de l'exposition sur les guides du mont Blanc à la Maison forte de Hautetour. 7 €, gratuit avant 5 ans, réservation la veille avant 18h au 04 50 47 78 95.",
+  "u": "https://haute-savoie.planetekiosque.com/167-1944954-5-visite-commentee-quot-etre-guide-hier-aujourd-hui-quot.html",
+  "free": false,
+  "indoor": true,
+  "t_en": "Guided visit: mountain guides past and present",
+  "x_en": "Guided tour of the exhibition on Mont Blanc's mountain guides at the Maison forte de Hautetour. €7, free under 5; book by 6pm the day before on +33 4 50 47 78 95."
+ },
+ {
+  "d": "2026-12-22",
+  "h": "16h30–18h",
+  "lieu": "Saint-Gervais",
+  "cat": "Culture",
+  "t": "Atelier de baumes naturels",
+  "x": "Apprenez à fabriquer des baumes naturels le temps d'un atelier.",
+  "u": "https://haute-savoie.planetekiosque.com/167-2371910-5-atelier-fabrication-baumes-naturels.html",
+  "t_en": "Natural balm workshop",
+  "x_en": "Learn how to make your own natural balms."
+ },
+ {
+  "d": "2026-12-22",
+  "h": "18h",
+  "lieu": "Saint-Gervais",
+  "cat": "Culture",
+  "t": "« Les sanglots indiens du Mont-Blanc »",
+  "x": "Soirée avec Daniel Roche autour des catastrophes aériennes indiennes du mont Blanc.",
+  "u": "https://haute-savoie.planetekiosque.com/167-2367983-5-les-sanglots-indiens-mont-blanc-daniel-roche.html",
+  "indoor": true,
+  "t_en": "“Les sanglots indiens du Mont-Blanc”",
+  "x_en": "An evening with Daniel Roche about the Indian air disasters on Mont Blanc."
+ },
+ {
+  "d": "2026-12-22",
+  "d2": "2027-03-04",
+  "h": "9h",
+  "lieu": "Saint-Gervais",
+  "cat": "Sport",
+  "t": "Raquettes et initiation au DVA",
+  "x": "Sortie en raquettes avec initiation au détecteur de victimes d'avalanche, matériel fourni. Plusieurs matinées jusqu'au 4 mars : dates sur la fiche.",
+  "u": "https://haute-savoie.planetekiosque.com/167-2068815-5-sortie-raquettes-initiation-dva.html",
+  "t_en": "Snowshoe outing and avalanche beacon training",
+  "x_en": "Snowshoe outing with an introduction to avalanche beacons, equipment provided. Several mornings until 4 March: see the event page for dates."
+ },
+ {
+  "d": "2026-12-22",
+  "h": "10h–12h",
+  "lieu": "Combloux",
+  "cat": "Famille",
+  "t": "Atelier « Petits glands »",
+  "x": "Un atelier animé par le Château des Rubins à Combloux.",
+  "u": "https://haute-savoie.planetekiosque.com/167-2361669-5-quot-petits-glands-quot-avec-chateau-des-rubins.html",
+  "t_en": "Château des Rubins workshop: acorns",
+  "x_en": "A morning workshop in Combloux led by the Château des Rubins team."
+ },
+ {
+  "d": "2026-12-22",
+  "h": "10h–12h",
+  "lieu": "Combloux",
+  "cat": "Culture",
+  "t": "Initiation à la peinture",
+  "x": "Deux heures pour s'essayer à la peinture.",
+  "u": "https://haute-savoie.planetekiosque.com/167-2362194-5-initiation-peinture.html",
+  "t_en": "Introduction to painting",
+  "x_en": "Two hours to try your hand at painting."
+ },
+ {
+  "d": "2026-12-22",
+  "h": "14h–15h",
+  "lieu": "Combloux",
+  "cat": "Noël",
+  "t": "Blind test et quiz de Noël",
+  "x": "Une heure de jeu pour tester ses connaissances sur Noël, en famille ou entre amis.",
+  "u": "https://haute-savoie.planetekiosque.com/167-2361925-5-blind-test-quiz-noel.html",
+  "kids": true,
+  "t_en": "Christmas music quiz",
+  "x_en": "An hour of festive quizzing with family or friends."
  },
  {
   "d": "2026-12-23",
@@ -1831,6 +2095,32 @@
   "x_en": "A guided run of about 6 km; sign up at the tourist office the day before."
  },
  {
+  "d": "2026-12-23",
+  "d2": "2026-12-30",
+  "h": "15h15 et 16h30",
+  "lieu": "Saint-Gervais",
+  "cat": "Famille",
+  "t": "Mercredi des enfants : loisirs créatifs",
+  "x": "Les mercredis 23 et 30 décembre à La Cure, une heure d'atelier pour les 4–12 ans accompagnés : pâte à sel, cartes pop-up, origami… Réservation obligatoire à l'office de tourisme.",
+  "u": "https://haute-savoie.planetekiosque.com/167-1151701-5-mercredi-des-enfants-atelier-loisirs-creatifs.html",
+  "kids": true,
+  "indoor": true,
+  "t_en": "Children's Wednesday craft workshop",
+  "x_en": "On Wednesdays 23 and 30 December at La Cure: a one-hour craft session for ages 4–12 with an adult (salt dough, pop-up cards, origami). Booking required at the tourist office."
+ },
+ {
+  "d": "2026-12-23",
+  "h": "17h15–20h",
+  "lieu": "Saint-Gervais",
+  "cat": "Noël",
+  "t": "Soirée inaugurale de la Fête des Lumières",
+  "x": "Coup d'envoi des Lumières de Saint-Gervais, qui illuminent la promenade du Mont-Blanc jusqu'au 31 décembre.",
+  "u": "https://haute-savoie.planetekiosque.com/167-2367255-5-soiree-inaugurale-fete-des-lumieres.html",
+  "kids": true,
+  "t_en": "Festival of Lights opening night",
+  "x_en": "Launch of the Saint-Gervais Festival of Lights, which illuminates the Promenade du Mont-Blanc until 31 December."
+ },
+ {
   "d": "2026-12-24",
   "lieu": "Praz-sur-Arly",
   "cat": "Spectacle",
@@ -1969,6 +2259,69 @@
   "x_en": "The Thursday morning market on the Promenade du Mont-Blanc: honey, cheese and jams from small mountain producers, plus fruit and veg, fish and crafts."
  },
  {
+  "d": "2026-12-24",
+  "h": "10h30–11h30",
+  "lieu": "Saint-Gervais",
+  "cat": "Famille",
+  "t": "Les p'tits curieux : gravure sur mousse",
+  "x": "Un atelier pour initier les enfants à la gravure.",
+  "u": "https://haute-savoie.planetekiosque.com/167-1151664-5-atelier-les-tits-curieux-gravure-sur-mousse.html",
+  "kids": true,
+  "indoor": true,
+  "t_en": "Little explorers: foam printmaking",
+  "x_en": "A workshop introducing children to printmaking."
+ },
+ {
+  "d": "2026-12-24",
+  "lieu": "Saint-Gervais",
+  "cat": "Noël",
+  "t": "Arrivée du Père Noël aux Communailles",
+  "x": "Le Père Noël fait halte au Relais des Communailles. Horaire sur la fiche de l'office de tourisme.",
+  "u": "https://www.saintgervais.com/jai-envie/evenement-et-animation/agenda/arrivee-du-pere-noel-au-relais-des-communailles-saint-gervais-les-bains-fr-6948253/",
+  "kids": true,
+  "t_en": "Father Christmas at Les Communailles",
+  "x_en": "Father Christmas stops by the Relais des Communailles. See the tourist office page for the time."
+ },
+ {
+  "d": "2026-12-24",
+  "h": "14h–16h",
+  "lieu": "Megève",
+  "cat": "Noël",
+  "t": "Le Village des Lutins fête Noël",
+  "x": "Au sommet du téléphérique de Rochebrune : rencontre avec le Père Noël, boules à décorer, maquillage et goûter de Noël.",
+  "u": "https://forfait.megeve.com/hiver/event/le-village-des-lutins-fete-noel/",
+  "kids": true,
+  "t_en": "Christmas at the Elves' Village",
+  "x_en": "At the top of the Rochebrune cable car: meet Father Christmas, decorate baubles, and enjoy face painting and a Christmas snack."
+ },
+ {
+  "d": "2026-12-24",
+  "h": "10h30–12h",
+  "lieu": "Combloux",
+  "cat": "Sport",
+  "t": "Initiation au hockey",
+  "x": "Premiers tirs et premières passes pour découvrir le hockey. Gratuit.",
+  "u": "https://haute-savoie.planetekiosque.com/167-1432955-5-initiation-hockey.html",
+  "free": true,
+  "kids": true,
+  "t_en": "Introduction to hockey",
+  "x_en": "First shots and passes for would-be hockey players. Free."
+ },
+ {
+  "d": "2026-12-24",
+  "d2": "2027-03-18",
+  "h": "10h–11h30",
+  "lieu": "Combloux",
+  "cat": "Culture",
+  "t": "Visite de l'église baroque de Combloux (jeudis)",
+  "x": "Henri Mollier, guide du patrimoine, raconte le décor baroque de l'église Saint-Nicolas. 9 €, 4 € de 6 à 14 ans, inscription à l'office de tourisme la veille avant 17h (dès 4 adultes).",
+  "u": "https://haute-savoie.planetekiosque.com/167-1183408-5-visite-guidee-eglise-baroque-saint-nicolas.html",
+  "free": false,
+  "indoor": true,
+  "t_en": "Tour of Combloux's Baroque church (Thursdays)",
+  "x_en": "Heritage guide Henri Mollier explains the Baroque decoration of Saint-Nicolas church. €9, €4 for ages 6–14; book at the tourist office by 5pm the day before (minimum 4 adults)."
+ },
+ {
   "d": "2026-12-25",
   "d2": "2026-12-26",
   "lieu": "Praz-sur-Arly",
@@ -2034,6 +2387,19 @@
   "x_en": "Juggling, dance and music: a 30-minute fire show in front of the tourist office. Free."
  },
  {
+  "d": "2026-12-25",
+  "h": "11h",
+  "lieu": "Combloux",
+  "cat": "Noël",
+  "t": "Skiez avec le Père Noël",
+  "x": "Le Père Noël chausse ses skis sur le domaine des Portes du Mont-Blanc. Gratuit.",
+  "u": "https://www.haute-savoie-tourisme.org/villes/combloux",
+  "free": true,
+  "kids": true,
+  "t_en": "Ski with Father Christmas",
+  "x_en": "Father Christmas puts on his skis in the Portes du Mont-Blanc ski area. Free."
+ },
+ {
   "d": "2026-12-26",
   "h": "9h–12h",
   "lieu": "Combloux",
@@ -2095,6 +2461,17 @@
   "t_en": "Guignol puppet show",
   "x_en": "Guignol puppets for families at the tourist office.",
   "kids": true
+ },
+ {
+  "d": "2026-12-27",
+  "h": "17h",
+  "lieu": "Saint-Gervais",
+  "cat": "Fête",
+  "t": "Le téléphérique du Bettex fête ses 90 ans",
+  "x": "Images d'archives, animations et surprises à la gare de départ de l'Alpin pour les 90 ans du téléphérique.",
+  "u": "https://www.saintgervais.com/jai-envie/evenement-et-animation/agenda/le-telepherique-du-bettex-fete-ses-90-ans-saint-gervais-les-bains-fr-6927363/",
+  "t_en": "Bettex cable car turns 90",
+  "x_en": "Archive images, entertainment and surprises at the Alpin lower station for the cable car's 90th birthday."
  },
  {
   "d": "2026-12-28",
@@ -2232,6 +2609,17 @@
   "x_en": "The Mont-Blanc Yetis take on the Saint-Gervais Eagles. Free for under-18s."
  },
  {
+  "d": "2026-12-29",
+  "h": "10h–12h",
+  "lieu": "Combloux",
+  "cat": "Famille",
+  "t": "Atelier bois et métal : empreintes et reliefs",
+  "x": "Un atelier créatif pour jouer avec les empreintes et les reliefs du bois et du métal.",
+  "u": "https://haute-savoie.planetekiosque.com/167-2362053-5-atelier-bois-metal-empreintes-reliefs.html",
+  "t_en": "Wood and metal workshop",
+  "x_en": "A creative workshop exploring prints and textures in wood and metal."
+ },
+ {
   "d": "2026-12-30",
   "h": "11h",
   "lieu": "Megève",
@@ -2335,6 +2723,18 @@
   "x_en": "Every Wednesday morning on the church square: cured meats, cheese, honey and local produce."
  },
  {
+  "d": "2026-12-30",
+  "h": "10h–12h",
+  "lieu": "Combloux",
+  "cat": "Famille",
+  "t": "Jeux en bois",
+  "x": "Une matinée autour des jeux en bois, à partager en famille.",
+  "u": "https://haute-savoie.planetekiosque.com/167-2294559-5-jeux-bois.html",
+  "kids": true,
+  "t_en": "Wooden games",
+  "x_en": "A morning of traditional wooden games for all the family."
+ },
+ {
   "d": "2026-12-31",
   "h": "18h",
   "lieu": "Praz-sur-Arly",
@@ -2384,15 +2784,15 @@
  },
  {
   "d": "2026-12-31",
-  "h": "19h",
+  "h": "19h30",
   "lieu": "Saint-Gervais",
   "cat": "Fête",
   "t": "Soirée du Nouvel An sur la promenade",
-  "x": "Réveillon en plein air sur la promenade du Mont-Blanc : vœux de l'office de tourisme, vin chaud, jus de pomme chaud, DJ et surprises.",
+  "x": "Réveillon en plein air sur la promenade du Mont-Blanc : vin chaud et jus de pomme chaud de 19h30 à 22h, DJ de 20h à minuit, puis feu d'artifice à minuit.",
   "u": "https://www.saintgervais.com/jai-envie/evenement-et-animation/agenda/soiree-du-nouvel-an-a-saint-gervais-mont-blanc-saint-gervais-les-bains-fr-5305106/",
   "kids": true,
   "t_en": "New Year's Eve on the Promenade",
-  "x_en": "An open-air New Year's Eve on the Promenade du Mont-Blanc: greetings from the tourist office, mulled wine, hot apple juice, a DJ and surprises."
+  "x_en": "Open-air New Year's Eve on the Promenade du Mont-Blanc: mulled wine and hot apple juice from 7.30pm to 10pm, a DJ from 8pm to midnight, then fireworks at midnight."
  },
  {
   "d": "2026-12-31",
@@ -2416,6 +2816,72 @@
   "free": true,
   "t_en": "Saint-Gervais market",
   "x_en": "The Thursday morning market on the Promenade du Mont-Blanc: honey, cheese and jams from small mountain producers, plus fruit and veg, fish and crafts."
+ },
+ {
+  "d": "2026-12-31",
+  "h": "11h–4h",
+  "lieu": "Saint-Gervais",
+  "cat": "Fête",
+  "t": "Nouvel An au Casino",
+  "x": "DJ Laurent Ikotorova, Mr Sax, Ivan Pavlakovic et Audrey Lynda, photobooth, champagne et cotillons à minuit. Gratuit, sans réservation.",
+  "u": "https://www.saintgervais.com/jai-envie/evenement-et-animation/agenda/soiree-nouvel-an-au-casino-de-saint-gervais-saint-gervais-les-bains-fr-6912964/",
+  "free": true,
+  "indoor": true,
+  "t_en": "New Year's Eve at the Casino",
+  "x_en": "DJ Laurent Ikotorova, Mr Sax, Ivan Pavlakovic and Audrey Lynda, a photo booth, plus champagne and party favours at midnight. Free, no booking."
+ },
+ {
+  "d": "2026-12-31",
+  "h": "10h–11h",
+  "lieu": "Combloux",
+  "cat": "Famille",
+  "t": "Goûter avec Tilou",
+  "x": "Photo avec Tilou, la mascotte de Combloux, puis goûter offert sur le parvis de l'office de tourisme. Gratuit.",
+  "u": "https://haute-savoie.planetekiosque.com/167-1432850-5-gouter-avec-tilou.html",
+  "free": true,
+  "kids": true,
+  "t_en": "Snack time with Tilou",
+  "x_en": "A photo with Tilou, Combloux's mascot, then a free snack outside the tourist office."
+ },
+ {
+  "d": "2026-12-31",
+  "h": "10h–12h",
+  "lieu": "Combloux",
+  "cat": "Famille",
+  "t": "Tournoi Mario Kart",
+  "x": "Tournoi sur Nintendo Switch à l'office de tourisme, en famille ou entre amis. Gratuit.",
+  "u": "https://haute-savoie.planetekiosque.com/167-1433381-5-tournoi-mario-kart.html",
+  "free": true,
+  "kids": true,
+  "indoor": true,
+  "t_en": "Mario Kart tournament",
+  "x_en": "Nintendo Switch tournament at the tourist office, for families and friends. Free."
+ },
+ {
+  "d": "2026-12-31",
+  "h": "15h–16h30",
+  "lieu": "Combloux",
+  "cat": "Sport",
+  "t": "Initiation au tir à la carabine laser",
+  "x": "Sur le parvis de l'office de tourisme, ou à l'intérieur s'il fait mauvais. Pour tous, gratuit.",
+  "u": "https://haute-savoie.planetekiosque.com/167-1442025-5-initiation-tir-carabine-laser.html",
+  "free": true,
+  "kids": true,
+  "t_en": "Laser rifle shooting taster",
+  "x_en": "Outside the tourist office, or indoors in bad weather. Open to all, free."
+ },
+ {
+  "d": "2027-01-01",
+  "h": "14h30–16h",
+  "lieu": "Combloux",
+  "cat": "Gastronomie",
+  "t": "Balade découverte et pause gourmande",
+  "x": "Une balade facile d'une heure et demie dans Combloux, avec une pause gourmande dans un lieu surprise. 5 €, 15 places, réservation à l'office de tourisme.",
+  "u": "https://haute-savoie.planetekiosque.com/167-1456135-5-balade-decouverte-combloux-pause-gourmande-surprise.html",
+  "free": false,
+  "kids": true,
+  "t_en": "Village walk with a surprise treat",
+  "x_en": "An easy 90-minute walk around Combloux with a snack at a surprise venue. €5, 15 places, book at the tourist office."
  },
  {
   "d": "2027-01-04",
@@ -2471,6 +2937,43 @@
   "x_en": "The Thursday morning market on the Promenade du Mont-Blanc: honey, cheese and jams from small mountain producers, plus fruit and veg, fish and crafts."
  },
  {
+  "d": "2027-01-07",
+  "h": "17h30–18h30",
+  "lieu": "Saint-Gervais",
+  "cat": "Famille",
+  "t": "Ciné Grenadine : « En attendant la neige »",
+  "x": "Une séance de cinéma d'une heure pour les enfants.",
+  "u": "https://haute-savoie.planetekiosque.com/167-2310821-5-cine-grenadine-attendant-neige.html",
+  "kids": true,
+  "indoor": true,
+  "t_en": "Children's cinema: “En attendant la neige”",
+  "x_en": "A one-hour film screening for children."
+ },
+ {
+  "d": "2027-01-07",
+  "h": "20h30",
+  "lieu": "Saint-Gervais",
+  "cat": "Culture",
+  "t": "Mon Jeudi Cinéma : « Camembert »",
+  "x": "Séance de cinéma du jeudi soir à Saint-Gervais.",
+  "u": "https://haute-savoie.planetekiosque.com/167-2324311-5-mon-jeudi-cinema-camembert.html",
+  "indoor": true,
+  "t_en": "Thursday cinema: “Camembert”",
+  "x_en": "Thursday evening film screening in Saint-Gervais."
+ },
+ {
+  "d": "2027-01-07",
+  "h": "19h",
+  "lieu": "Saint-Gervais",
+  "cat": "Fête",
+  "t": "Noël russe au Terrier",
+  "x": "Le Terrier fête le Noël russe le temps d'une soirée.",
+  "u": "https://haute-savoie.planetekiosque.com/167-2368100-5-noel-russe-terrier.html",
+  "indoor": true,
+  "t_en": "Russian Christmas at Le Terrier",
+  "x_en": "Le Terrier celebrates Russian Christmas for one evening."
+ },
+ {
   "d": "2027-01-08",
   "d2": "2027-01-10",
   "lieu": "Combloux",
@@ -2504,6 +3007,19 @@
   "u": "https://www.combloux.com/mon-agenda/temps-forts/la-creve-coeur/",
   "t_en": "La Crève-Cœur",
   "x_en": "Night ski-touring race: 5.8 km and 730 m of climbing to the top of the Jouty (short version 3.9 km)."
+ },
+ {
+  "d": "2027-01-08",
+  "h": "16h15–17h45",
+  "lieu": "Saint-Gervais",
+  "cat": "Famille",
+  "t": "Goûter et Partager ! à la MJC",
+  "x": "Un goûter convivial à la MJC. Autres dates jusqu'en juin sur la fiche.",
+  "u": "https://haute-savoie.planetekiosque.com/167-2324461-5-mjc-gouter-partager.html",
+  "kids": true,
+  "indoor": true,
+  "t_en": "Afternoon snack and sharing at the MJC",
+  "x_en": "A friendly afternoon snack at the community centre. Further dates until June on the event page."
  },
  {
   "d": "2027-01-09",
@@ -2552,6 +3068,20 @@
   "u": "https://csmegeve.com/evenements/bucheronne2027/",
   "t_en": "La Bûcheronne cross-country Grand Prix",
   "x_en": "Freestyle cross-country ski race from U13 to seniors, then fancy-dress relays for the youngest in the afternoon."
+ },
+ {
+  "d": "2027-01-09",
+  "h": "10h30–11h15",
+  "lieu": "Saint-Gervais",
+  "cat": "Famille",
+  "t": "Les Histoires de Charlotte",
+  "x": "Des histoires pour les enfants dès 4 ans à la bibliothèque Fernand Braudel. Gratuit.",
+  "u": "https://haute-savoie.planetekiosque.com/167-1903133-5-les-histoires-charlotte.html",
+  "free": true,
+  "kids": true,
+  "indoor": true,
+  "t_en": "Charlotte's story time",
+  "x_en": "Stories (in French) for children aged 4 and over at the Fernand Braudel library. Free."
  },
  {
   "d": "2027-01-12",
@@ -2641,6 +3171,41 @@
   "indoor": true
  },
  {
+  "d": "2027-01-21",
+  "h": "18h",
+  "lieu": "Saint-Gervais",
+  "cat": "Culture",
+  "t": "Jeunes programmateurs : « L'île des souvenirs »",
+  "x": "Une séance de cinéma choisie par les jeunes programmateurs de Saint-Gervais.",
+  "u": "https://haute-savoie.planetekiosque.com/167-2311230-5-cinema-jeunes-programmateurs-ile-des-souvenirs.html",
+  "indoor": true,
+  "t_en": "Young programmers' cinema: “L'île des souvenirs”",
+  "x_en": "A film chosen by Saint-Gervais's young programmers."
+ },
+ {
+  "d": "2027-01-22",
+  "h": "14h",
+  "lieu": "Saint-Gervais",
+  "cat": "Fête",
+  "t": "Le téléphérique de Bellevue fête ses 90 ans",
+  "x": "Un après-midi d'anniversaire pour le téléphérique de Bellevue.",
+  "u": "https://haute-savoie.planetekiosque.com/167-2367855-5-telepherique-bellevue-fete-ses-ans.html",
+  "t_en": "Bellevue cable car turns 90",
+  "x_en": "An afternoon of birthday celebrations for the Bellevue cable car."
+ },
+ {
+  "d": "2027-01-22",
+  "d2": "2027-01-24",
+  "h": "dès 10h",
+  "lieu": "Saint-Gervais",
+  "cat": "Sport",
+  "t": "Ice Games, compétition d'Ice Cross",
+  "x": "Trois jours de compétition d'ice cross, la descente en patins à glace sur piste glacée.",
+  "u": "https://haute-savoie.planetekiosque.com/167-2372356-5-ice-games-competition-ice-cross.html",
+  "t_en": "Ice Games: ice cross competition",
+  "x_en": "Three days of ice cross racing, where skaters hurtle down an icy track."
+ },
+ {
   "d": "2027-01-23",
   "d2": "2027-01-24",
   "lieu": "Megève",
@@ -2676,6 +3241,17 @@
   "t_en": "Jérôme Commandeur",
   "x_en": "“Jérôme Commandeur tente des trucs” (comedy, in French), at the Palais. Sold out.",
   "indoor": true
+ },
+ {
+  "d": "2027-01-23",
+  "h": "14h–16h",
+  "lieu": "Saint-Gervais",
+  "cat": "Culture",
+  "t": "Atelier kanzashi, fleurs en tissu",
+  "x": "Créez des fleurs en tissu selon l'art japonais du kanzashi, avec Valérie Taupenot.",
+  "u": "https://haute-savoie.planetekiosque.com/167-2368416-5-atelier-creatif-fleurs-tissu-kanzashi-par-valerie-taupenot.html",
+  "t_en": "Kanzashi fabric flower workshop",
+  "x_en": "Make fabric flowers in the Japanese kanzashi style with Valérie Taupenot."
  },
  {
   "d": "2027-01-24",
@@ -2718,6 +3294,18 @@
   "x_en": "A comedy one-woman show at the Théâtre Montjoie (in French)."
  },
  {
+  "d": "2027-01-24",
+  "h": "dès 7h",
+  "lieu": "Saint-Gervais",
+  "cat": "Marché",
+  "t": "Les brocantes de Joël au Fayet",
+  "x": "Brocante sur le parking du stade, au Fayet. Entrée libre pour les visiteurs.",
+  "u": "https://www.haute-savoie-tourisme.org/i21119-les-brocantes-de-joel-saint-gervais-les-bains-4",
+  "free": true,
+  "t_en": "Joël's flea market in Le Fayet",
+  "x_en": "Flea market on the stadium car park in Le Fayet. Free entry."
+ },
+ {
   "d": "2027-01-27",
   "h": "10h",
   "lieu": "Megève",
@@ -2743,6 +3331,29 @@
   "free": true,
   "kids": true,
   "indoor": true
+ },
+ {
+  "d": "2027-01-29",
+  "h": "14h30–16h",
+  "lieu": "Saint-Gervais",
+  "cat": "Culture",
+  "t": "Arnaques en ligne : comment s'en prémunir",
+  "x": "Un après-midi de la MJC pour apprendre à repérer et éviter les arnaques sur Internet.",
+  "u": "https://haute-savoie.planetekiosque.com/167-1944589-5-les-aprem-mjc-arnaques-ligne-comment-premunir.html",
+  "indoor": true,
+  "t_en": "Online scams: how to protect yourself",
+  "x_en": "An afternoon session at the MJC on spotting and avoiding internet scams (in French)."
+ },
+ {
+  "d": "2027-01-29",
+  "h": "18h–22h",
+  "lieu": "Saint-Gervais",
+  "cat": "Ski",
+  "t": "La Diagonale du Mont Joly",
+  "x": "Course nocturne de ski de randonnée sur les pentes du Mont Joly.",
+  "u": "https://haute-savoie.planetekiosque.com/167-1081728-5-diagonale-mont-joly-course-ski-randonnee-nocturne.html",
+  "t_en": "La Diagonale du Mont Joly",
+  "x_en": "Night-time ski touring race on the slopes of Mont Joly."
  },
  {
   "d": "2027-01-30",
@@ -2861,6 +3472,20 @@
   "x_en": "Home match for the Yétis at the Saint-Gervais ice rink. Adults €14, children €6, family pack €34."
  },
  {
+  "d": "2027-02-06",
+  "d2": "2027-04-30",
+  "h": "14h–18h",
+  "lieu": "Saint-Gervais",
+  "cat": "Expo",
+  "t": "Expo Marina Vandra",
+  "x": "L'artiste présente le travail réalisé pendant sa résidence de création. Jours d'ouverture sur la fiche.",
+  "u": "https://haute-savoie.planetekiosque.com/167-2059993-5-exposition-marina-vandra-restitution-residence-creation.html",
+  "always": true,
+  "indoor": true,
+  "t_en": "Marina Vandra exhibition",
+  "x_en": "The artist presents the work created during her residency. See the event page for opening days."
+ },
+ {
   "d": "2027-02-07",
   "h": "17h",
   "lieu": "Combloux",
@@ -2909,6 +3534,46 @@
   "t_en": "Guignol puppet show (Sundays)",
   "x_en": "Guignol is back every Sunday of the winter holidays at the tourist office, until 14 March.",
   "kids": true
+ },
+ {
+  "d": "2027-02-07",
+  "d2": "2027-02-28",
+  "h": "11h30–12h30",
+  "lieu": "Saint-Gervais",
+  "cat": "Fête",
+  "t": "Pot d'accueil au Bettex (dimanches)",
+  "x": "Chaque dimanche du 7 au 28 février au Carillon, au Bettex : jus de pomme chaud offert et présentation des animations de la semaine. Gratuit.",
+  "u": "https://haute-savoie.planetekiosque.com/167-1154467-5-pot-accueil-bettex.html",
+  "free": true,
+  "kids": true,
+  "t_en": "Welcome drink at Le Bettex (Sundays)",
+  "x_en": "Every Sunday from 7 to 28 February at Le Carillon, Le Bettex: free hot apple juice and a preview of the week's events."
+ },
+ {
+  "d": "2027-02-07",
+  "d2": "2027-03-28",
+  "h": "18h",
+  "lieu": "Saint-Gervais",
+  "cat": "Fête",
+  "t": "Pot d'accueil musical de Saint-Gervais",
+  "x": "L'office de tourisme accueille les vacanciers en musique le dimanche soir. Dates jusqu'au 28 mars sur la fiche.",
+  "u": "https://haute-savoie.planetekiosque.com/167-2367266-5-pot-accueil-musical-saint-gervais.html",
+  "t_en": "Musical welcome drink in Saint-Gervais",
+  "x_en": "The tourist office welcomes visitors with music on Sunday evenings. See the event page for dates until 28 March."
+ },
+ {
+  "d": "2027-02-08",
+  "d2": "2027-03-01",
+  "h": "11h30–12h30",
+  "lieu": "Saint-Nicolas-de-Véroce",
+  "cat": "Fête",
+  "t": "Pot d'accueil à Saint-Nicolas (lundis)",
+  "x": "Chaque lundi du 8 février au 1er mars, au plateau de la Croix : jus de pomme chaud offert et idées d'animations pour la semaine. Gratuit.",
+  "u": "https://haute-savoie.planetekiosque.com/167-1154462-5-pot-accueil-saint-nicolas.html",
+  "free": true,
+  "kids": true,
+  "t_en": "Welcome drink in Saint-Nicolas (Mondays)",
+  "x_en": "Every Monday from 8 February to 1 March at the Plateau de la Croix: free hot apple juice and ideas for the week ahead."
  },
  {
   "d": "2027-02-09",
@@ -2990,6 +3655,57 @@
   "indoor": true,
   "t_en": "Candlelight yoga (Tuesdays)",
   "x_en": "A candlelit yoga class at the Palais fitness area."
+ },
+ {
+  "d": "2027-02-09",
+  "d2": "2027-03-02",
+  "h": "10h–12h",
+  "lieu": "Saint-Gervais",
+  "cat": "Famille",
+  "t": "Jardin des Glaces avec Charlotte la Marmotte",
+  "x": "Chaque mardi du 9 février au 2 mars, la mascotte vient patiner avec les enfants : parcours ludique et espace débutants à la patinoire. 5 €, 4 € de 5 à 14 ans, gratuit avant 5 ans, patins 3,20 €.",
+  "u": "https://haute-savoie.planetekiosque.com/167-1245012-5-jardin-des-glaces-avec-charlotte-marmotte.html",
+  "free": false,
+  "kids": true,
+  "t_en": "Ice garden with Charlotte the Marmot",
+  "x_en": "Every Tuesday from 9 February to 2 March, the mascot joins children at the ice rink, with a fun course and a beginners' area. €5, €4 for ages 5–14, free under 5, skate hire €3.20."
+ },
+ {
+  "d": "2027-02-09",
+  "h": "16h30–17h30",
+  "lieu": "Saint-Gervais",
+  "cat": "Culture",
+  "t": "Visite « Être guide, hier et aujourd'hui »",
+  "x": "Visite commentée de l'exposition sur les guides du mont Blanc à la Maison forte de Hautetour. 7 €, gratuit avant 5 ans, réservation la veille avant 18h au 04 50 47 78 95.",
+  "u": "https://haute-savoie.planetekiosque.com/167-1944954-5-visite-commentee-quot-etre-guide-hier-aujourd-hui-quot.html",
+  "free": false,
+  "indoor": true,
+  "t_en": "Guided visit: mountain guides past and present",
+  "x_en": "Guided tour of the exhibition on Mont Blanc's mountain guides at the Maison forte de Hautetour. €7, free under 5; book by 6pm the day before on +33 4 50 47 78 95."
+ },
+ {
+  "d": "2027-02-09",
+  "d2": "2027-03-04",
+  "h": "14h–16h",
+  "lieu": "Saint-Gervais",
+  "cat": "Famille",
+  "t": "Initiation à la sculpture sur glace",
+  "x": "Atelier familial par créneaux de 30 minutes pendant les vacances d'hiver. Dates jusqu'au 4 mars sur la fiche.",
+  "u": "https://haute-savoie.planetekiosque.com/167-1151695-5-initiation-sculpture-sur-glace-atelier-familial.html",
+  "kids": true,
+  "t_en": "Family ice sculpture workshop",
+  "x_en": "Family sessions in 30-minute slots during the winter holidays. See the event page for dates until 4 March."
+ },
+ {
+  "d": "2027-02-09",
+  "h": "10h–12h",
+  "lieu": "Combloux",
+  "cat": "Famille",
+  "t": "Atelier « Un peu cintré ! »",
+  "x": "Un atelier animé par le Château des Rubins à Combloux.",
+  "u": "https://haute-savoie.planetekiosque.com/167-2361680-5-quot-peu-cintre-quot-avec-chateau-des-rubins.html",
+  "t_en": "Château des Rubins workshop: “Un peu cintré !”",
+  "x_en": "A morning workshop in Combloux led by the Château des Rubins team."
  },
  {
   "d": "2027-02-10",
@@ -3087,6 +3803,45 @@
   "free": true
  },
  {
+  "d": "2027-02-10",
+  "d2": "2027-03-03",
+  "h": "15h15 et 16h30",
+  "lieu": "Saint-Gervais",
+  "cat": "Famille",
+  "t": "Mercredi des enfants : loisirs créatifs",
+  "x": "Chaque mercredi du 10 février au 3 mars à La Cure, une heure d'atelier pour les 4–12 ans accompagnés : pâte à sel, cartes pop-up, origami… Réservation obligatoire à l'office de tourisme.",
+  "u": "https://haute-savoie.planetekiosque.com/167-1151701-5-mercredi-des-enfants-atelier-loisirs-creatifs.html",
+  "kids": true,
+  "indoor": true,
+  "t_en": "Children's Wednesday craft workshop",
+  "x_en": "Every Wednesday from 10 February to 3 March at La Cure: a one-hour craft session for ages 4–12 with an adult (salt dough, pop-up cards, origami). Booking required at the tourist office."
+ },
+ {
+  "d": "2027-02-10",
+  "d2": "2027-03-03",
+  "h": "18h15",
+  "lieu": "Saint-Gervais",
+  "cat": "Ski",
+  "t": "Descente aux flambeaux de l'ESF",
+  "x": "Descente aux flambeaux dès 8 ans, sur inscription. Dates jusqu'au 3 mars sur la fiche.",
+  "u": "https://haute-savoie.planetekiosque.com/167-2362013-5-descente-aux-flambeaux.html",
+  "kids": true,
+  "t_en": "ESF torchlight descent",
+  "x_en": "Torchlight ski descent from age 8, booking required. See the event page for dates until 3 March."
+ },
+ {
+  "d": "2027-02-10",
+  "h": "11h–12h15",
+  "lieu": "Saint-Gervais",
+  "cat": "Culture",
+  "t": "Visite commentée de l'église de Saint-Gervais",
+  "x": "Une visite guidée pour découvrir l'histoire et le décor de l'église du village. Autre date en avril sur la fiche.",
+  "u": "https://haute-savoie.planetekiosque.com/167-1319657-5-visite-commentee-eglise-saint-gervais.html",
+  "indoor": true,
+  "t_en": "Guided tour of Saint-Gervais church",
+  "x_en": "A guided tour of the history and decoration of the village church. Another date in April on the event page."
+ },
+ {
   "d": "2027-02-11",
   "h": "14h–18h",
   "lieu": "Combloux",
@@ -3179,6 +3934,19 @@
   "kids": true
  },
  {
+  "d": "2027-02-12",
+  "h": "10h30–11h30",
+  "lieu": "Saint-Gervais",
+  "cat": "Famille",
+  "t": "Les p'tits curieux : motifs aborigènes",
+  "x": "Une heure d'atelier pour les enfants curieux.",
+  "u": "https://haute-savoie.planetekiosque.com/167-1904626-5-atelier-les-tits-curieux-motifs-aborigenes.html",
+  "kids": true,
+  "indoor": true,
+  "t_en": "Little explorers: Aboriginal patterns",
+  "x_en": "A one-hour workshop for curious children."
+ },
+ {
   "d": "2027-02-14",
   "h": "10h–12h",
   "lieu": "Megève",
@@ -3259,6 +4027,17 @@
   "x_en": "Division 1 match in Megève."
  },
  {
+  "d": "2027-02-16",
+  "h": "10h–12h",
+  "lieu": "Combloux",
+  "cat": "Famille",
+  "t": "Atelier « Dentelle de feuille »",
+  "x": "Un atelier animé par le Château des Rubins à Combloux.",
+  "u": "https://haute-savoie.planetekiosque.com/167-2361670-5-quot-dentelle-feuille-quot-avec-chateau-des-rubins.html",
+  "t_en": "Château des Rubins workshop: leaf lace",
+  "x_en": "A morning workshop in Combloux led by the Château des Rubins team."
+ },
+ {
   "d": "2027-02-17",
   "h": "10h",
   "lieu": "Megève",
@@ -3298,6 +4077,18 @@
   "indoor": true
  },
  {
+  "d": "2027-02-17",
+  "h": "11h–12h30",
+  "lieu": "Saint-Gervais",
+  "cat": "Culture",
+  "t": "Visite du bourg de Saint-Gervais",
+  "x": "Balade commentée au départ de La Cure sur le thème de mardi gras. 2 €, réservation la veille avant 18h au 04 50 47 78 95. Annulée en cas de mauvais temps.",
+  "u": "https://haute-savoie.planetekiosque.com/167-1151686-5-visite-commentee-bourg-saint-gervais.html",
+  "free": false,
+  "t_en": "Guided walk through Saint-Gervais",
+  "x_en": "Guided village walk from La Cure, with a Shrove Tuesday theme. €2, book by 6pm the day before on +33 4 50 47 78 95. Cancelled in bad weather."
+ },
+ {
   "d": "2027-02-18",
   "h": "17h",
   "lieu": "Megève",
@@ -3310,6 +4101,28 @@
   "free": true,
   "kids": true,
   "indoor": true
+ },
+ {
+  "d": "2027-02-18",
+  "h": "17h45–19h",
+  "lieu": "Megève",
+  "cat": "Ski",
+  "t": "Descente aux flambeaux solidaire",
+  "x": "Descente aux flambeaux à la télécabine du Mont d'Arbois, à partir du niveau 2ᵉ étoile.",
+  "u": "https://forfait.megeve.com/hiver/event/descente-aux-flambeaux-solidaire-18-02-27/",
+  "t_en": "Charity torchlight descent",
+  "x_en": "Torchlight ski descent from the Mont d'Arbois gondola, for skiers of 2nd star level and above."
+ },
+ {
+  "d": "2027-02-18",
+  "h": "10h–16h",
+  "lieu": "Combloux",
+  "cat": "Ski",
+  "t": "Journée ski test Fischer",
+  "x": "Une journée pour essayer des skis de la marque Fischer.",
+  "u": "https://haute-savoie.planetekiosque.com/167-2355235-5-journee-ski-test-fischer.html",
+  "t_en": "Fischer ski test day",
+  "x_en": "A day to try out Fischer skis."
  },
  {
   "d": "2027-02-19",
@@ -3347,6 +4160,19 @@
   "t_en": "Garou in concert",
   "x_en": "Garou's “Solo tour” at the Palais.",
   "indoor": true
+ },
+ {
+  "d": "2027-02-19",
+  "h": "10h30–11h30",
+  "lieu": "Saint-Gervais",
+  "cat": "Famille",
+  "t": "Les p'tits curieux : le vitrailliste",
+  "x": "Une heure d'atelier pour les enfants curieux.",
+  "u": "https://haute-savoie.planetekiosque.com/167-1546672-5-atelier-les-tits-curieux-vitrailliste.html",
+  "kids": true,
+  "indoor": true,
+  "t_en": "Little explorers: stained glass",
+  "x_en": "A one-hour workshop for curious children."
  },
  {
   "d": "2027-02-21",
@@ -3402,6 +4228,30 @@
   "x_en": "Julien Pelloux traces the ties between the mountain guide companies of Saint-Gervais and Courmayeur. Free, limited places, at Hautetour."
  },
  {
+  "d": "2027-02-23",
+  "h": "16h30–17h30",
+  "lieu": "Saint-Gervais",
+  "cat": "Culture",
+  "t": "Visite « Être guide, hier et aujourd'hui »",
+  "x": "Visite commentée de l'exposition sur les guides du mont Blanc à la Maison forte de Hautetour. 7 €, gratuit avant 5 ans, réservation la veille avant 18h au 04 50 47 78 95.",
+  "u": "https://haute-savoie.planetekiosque.com/167-1944954-5-visite-commentee-quot-etre-guide-hier-aujourd-hui-quot.html",
+  "free": false,
+  "indoor": true,
+  "t_en": "Guided visit: mountain guides past and present",
+  "x_en": "Guided tour of the exhibition on Mont Blanc's mountain guides at the Maison forte de Hautetour. €7, free under 5; book by 6pm the day before on +33 4 50 47 78 95."
+ },
+ {
+  "d": "2027-02-23",
+  "h": "10h–12h",
+  "lieu": "Combloux",
+  "cat": "Famille",
+  "t": "Atelier « Faire bonne impression »",
+  "x": "Un atelier animé par le Château des Rubins à Combloux.",
+  "u": "https://haute-savoie.planetekiosque.com/167-2361687-5-quot-faire-bonne-impression-quot-avec-chateau-des-rubins.html",
+  "t_en": "Château des Rubins workshop: making prints",
+  "x_en": "A morning workshop in Combloux led by the Château des Rubins team."
+ },
+ {
   "d": "2027-02-24",
   "h": "19h30–22h30",
   "lieu": "Megève",
@@ -3425,6 +4275,29 @@
   "free": false,
   "t_en": "Cross-country team challenge",
   "x_en": "Teams of 5–8 race to cover as many 1 km laps as possible in an hour at La Livraz. €40 per team."
+ },
+ {
+  "d": "2027-02-25",
+  "h": "18h–19h",
+  "lieu": "Saint-Gervais",
+  "cat": "Culture",
+  "t": "Conférence : écrire au quotidien",
+  "x": "Richard Garnier partage cinq habitudes pour faire entrer l'écriture dans son quotidien.",
+  "u": "https://haute-savoie.planetekiosque.com/167-2368423-5-conference-quot-habitudes-pour-faire-entrer-ecriture-dans-son-quotidien-quot-par-richard-garnier.html",
+  "indoor": true,
+  "t_en": "Talk: making writing a daily habit",
+  "x_en": "Richard Garnier shares five habits for bringing writing into everyday life (in French)."
+ },
+ {
+  "d": "2027-02-25",
+  "h": "17h–19h30",
+  "lieu": "Megève",
+  "cat": "Ski",
+  "t": "Descente aux flambeaux solidaire",
+  "x": "Descente aux flambeaux à la télécabine du Mont d'Arbois, à partir du niveau 2ᵉ étoile.",
+  "u": "https://forfait.megeve.com/hiver/event/descente-aux-flambeaux-solidaire-25-02-27/",
+  "t_en": "Charity torchlight descent",
+  "x_en": "Torchlight ski descent from the Mont d'Arbois gondola, for skiers of 2nd star level and above."
  },
  {
   "d": "2027-02-26",
@@ -3505,6 +4378,29 @@
   "kids": true
  },
  {
+  "d": "2027-03-02",
+  "h": "20h–21h10",
+  "lieu": "Saint-Gervais",
+  "cat": "Spectacle",
+  "t": "Opéra de Lyon : « Zylan ne chantera plus »",
+  "x": "L'Opéra de Lyon présente ce spectacle d'un peu plus d'une heure à Saint-Gervais.",
+  "u": "https://haute-savoie.planetekiosque.com/167-2362205-5-opera-lyon-zylan-chantera-plus.html",
+  "indoor": true,
+  "t_en": "Lyon Opera: “Zylan ne chantera plus”",
+  "x_en": "The Lyon Opera brings this production of just over an hour to Saint-Gervais."
+ },
+ {
+  "d": "2027-03-02",
+  "h": "10h–12h",
+  "lieu": "Combloux",
+  "cat": "Famille",
+  "t": "Atelier « Au fil du poil »",
+  "x": "Un atelier animé par le Château des Rubins à Combloux.",
+  "u": "https://haute-savoie.planetekiosque.com/167-2361485-5-quot-fil-poil-quot-avec-chateau-des-rubins.html",
+  "t_en": "Château des Rubins workshop: animal fur",
+  "x_en": "A morning workshop in Combloux led by the Château des Rubins team."
+ },
+ {
   "d": "2027-03-03",
   "h": "15h–18h",
   "lieu": "Combloux",
@@ -3543,6 +4439,18 @@
   "indoor": true,
   "t_en": "Curling night: lesson + tournament",
   "x_en": "Megève curling club teaches the basics on the rink, then runs an open tournament with prizes and drinks. €40, booking required."
+ },
+ {
+  "d": "2027-03-03",
+  "h": "11h–12h30",
+  "lieu": "Saint-Gervais",
+  "cat": "Culture",
+  "t": "Visite du bourg de Saint-Gervais",
+  "x": "Balade commentée au départ de La Cure. 2 €, réservation la veille avant 18h au 04 50 47 78 95. Annulée en cas de mauvais temps.",
+  "u": "https://haute-savoie.planetekiosque.com/167-1151686-5-visite-commentee-bourg-saint-gervais.html",
+  "free": false,
+  "t_en": "Guided walk through Saint-Gervais",
+  "x_en": "Guided village walk from La Cure. €2, book by 6pm the day before on +33 4 50 47 78 95. Cancelled in bad weather."
  },
  {
   "d": "2027-03-05",
@@ -3594,6 +4502,19 @@
   "t_en": "Micro-Folie “Women artists”",
   "x_en": "A guided selection of works by women artists, at the Palais.",
   "indoor": true
+ },
+ {
+  "d": "2027-03-05",
+  "h": "10h30–11h30",
+  "lieu": "Saint-Gervais",
+  "cat": "Famille",
+  "t": "Les p'tits curieux : le vitrailliste",
+  "x": "Une heure d'atelier pour les enfants curieux.",
+  "u": "https://haute-savoie.planetekiosque.com/167-1546672-5-atelier-les-tits-curieux-vitrailliste.html",
+  "kids": true,
+  "indoor": true,
+  "t_en": "Little explorers: stained glass",
+  "x_en": "A one-hour workshop for curious children."
  },
  {
   "d": "2027-03-06",
@@ -3758,5 +4679,54 @@
   "t_en": "Idéal Festival",
   "x_en": "Three days of film, music and books: screenings at the Panoramic, church concerts, showcases, master classes and signings.",
   "indoor": true
+ },
+ {
+  "d": "2027-03-26",
+  "d2": "2027-04-09",
+  "lieu": "Saint-Gervais",
+  "cat": "Culture",
+  "t": "Saint-Gervais sous les Sakuras",
+  "x": "La quinzaine japonaise de Saint-Gervais. Programme 2027 à venir.",
+  "u": "https://haute-savoie.planetekiosque.com/167-2032541-5-saint-gervais-sous-les-sakuras-quinzaine-japonaise.html",
+  "t_en": "Saint-Gervais under the Sakuras",
+  "x_en": "Saint-Gervais's Japanese fortnight. 2027 programme to be announced."
+ },
+ {
+  "d": "2027-04-07",
+  "h": "11h–12h30",
+  "lieu": "Saint-Gervais",
+  "cat": "Culture",
+  "t": "Visite du bourg de Saint-Gervais",
+  "x": "Balade commentée au départ de La Cure sur le thème de Pâques. 2 €, réservation la veille avant 18h au 04 50 47 78 95. Annulée en cas de mauvais temps.",
+  "u": "https://haute-savoie.planetekiosque.com/167-1151686-5-visite-commentee-bourg-saint-gervais.html",
+  "free": false,
+  "t_en": "Guided walk through Saint-Gervais",
+  "x_en": "Guided village walk from La Cure, with an Easter theme. €2, book by 6pm the day before on +33 4 50 47 78 95. Cancelled in bad weather."
+ },
+ {
+  "d": "2027-04-09",
+  "h": "10h30–11h30",
+  "lieu": "Saint-Gervais",
+  "cat": "Famille",
+  "t": "Les p'tits curieux : cultiver sans terre",
+  "x": "Une heure d'atelier pour les enfants curieux.",
+  "u": "https://haute-savoie.planetekiosque.com/167-2303072-5-atelier-les-tits-curieux-cultiver-sans-terre.html",
+  "kids": true,
+  "indoor": true,
+  "t_en": "Little explorers: growing without soil",
+  "x_en": "A one-hour workshop for curious children."
+ },
+ {
+  "d": "2027-04-13",
+  "h": "16h30–17h30",
+  "lieu": "Saint-Gervais",
+  "cat": "Culture",
+  "t": "Visite « Être guide, hier et aujourd'hui »",
+  "x": "Visite commentée de l'exposition sur les guides du mont Blanc à la Maison forte de Hautetour. 7 €, gratuit avant 5 ans, réservation la veille avant 18h au 04 50 47 78 95.",
+  "u": "https://haute-savoie.planetekiosque.com/167-1944954-5-visite-commentee-quot-etre-guide-hier-aujourd-hui-quot.html",
+  "free": false,
+  "indoor": true,
+  "t_en": "Guided visit: mountain guides past and present",
+  "x_en": "Guided tour of the exhibition on Mont Blanc's mountain guides at the Maison forte de Hautetour. €7, free under 5; book by 6pm the day before on +33 4 50 47 78 95."
  }
 ]
