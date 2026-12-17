@@ -33,7 +33,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 FONTS = pathlib.Path("/usr/share/fonts/truetype/google-fonts")
 SON = ROOT / "sons/megeve-c-est-le-reve.mp3"
 LAT, LON, ALT = 45.857, 6.617, 1113          # village de Megève (neige qui tombe au moment du montage)
-ALT_METEO = 1500                              # prévisions du journal : « sur les hauteurs », comme /api/neige
+ALT_METEO = 2000                              # prévisions du journal : en altitude (domaine, ~2 000 m), règle du 11/12/2026
 W, H = 1080, 1920
 NAVY, RED, WHITE = (14, 28, 70), (220, 30, 40), (255, 255, 255)
 MAX_CHARS = 840
@@ -465,7 +465,7 @@ def fond_etoile():
         gd.ellipse([x - r, y - r, x + r, y + r], fill=(190, 205, 240))
     return fond_
 
-def generique(sam, tmp, duree=2.6):
+def generique(sam, tmp, duree=2.6, transparent=False):
     """Générique : le logo surgit, tourne sur lui-même et s'arrête sur son verso « MEGÈVE NEWS », puis le titre apparaît."""
     s = dt.date.fromisoformat(sam); dim = s + dt.timedelta(days=1)
     dates = f"{s.day}-{dim.day} {MOIS[dim.month - 1]}" if s.month == dim.month else f"{s.day} {MOIS[s.month - 1]} - {dim.day} {MOIS[dim.month - 1]}"
@@ -479,10 +479,17 @@ def generique(sam, tmp, duree=2.6):
     dd.polygon([(120, 330), (200, 230), (245, 280), (300, 205), (400, 330)], fill=(255, 255, 255, 70))
     for txt, fs, yy in (("MEGÈVE", 74, 132), ("NEWS", 124, 212)):
         f = font("Bold", fs); dd.text(((R - dd.textlength(txt, font=f)) / 2, yy), txt, font=f, fill=WHITE)
-    fond_ = fond_etoile()
-    out = tmp / "generique.mp4"
-    p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                          "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", str(out)], stdin=subprocess.PIPE)
+    if transparent:     # sans fond : à poser directement sur la vue de la place (voile léger derrière le titre pour la lisibilité)
+        fond_ = Image.new("RGBA", (W, H)); vd = ImageDraw.Draw(fond_)
+        for y in range(H): vd.line([(0, y), (W, y)], fill=NAVY + (int(110 * max(0, 1 - abs(y - 1000) / 700)),))
+        out = tmp / "generique.mov"
+        p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+                              "-c:v", "qtrle", str(out)], stdin=subprocess.PIPE)
+    else:
+        fond_ = fond_etoile()
+        out = tmp / "generique.mp4"
+        p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+                              "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", str(out)], stdin=subprocess.PIPE)
     cy = 820
     for f in range(round(duree * FPS)):
         t = f / FPS; im = fond_.copy().convert("RGBA")
@@ -498,7 +505,7 @@ def generique(sam, tmp, duree=2.6):
                 ff = font("Bold" if fs > 50 else "Medium", fs); td.text(((W - td.textlength(txt, font=ff)) / 2, yy), txt, font=ff, fill=col)
             tl.putalpha(tl.split()[3].point(lambda v: int(v * a)))
             im.alpha_composite(tl, (0, cy + R // 2 + 70 + round(40 * (1 - a))))
-        p.stdin.write(im.convert("RGB").tobytes())
+        p.stdin.write(im.tobytes() if transparent else im.convert("RGB").tobytes())
     p.stdin.close(); p.wait()
     return out
 
