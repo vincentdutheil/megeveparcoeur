@@ -60,7 +60,9 @@
   const btn = document.createElement("button");
   btn.type = "button"; btn.className = "rn-btn"; btn.innerHTML = '<span class="ic" aria-hidden="true">🎬</span><span class="tx"><b>Partager ce tableau en Reel</b><small>Vidéo de 15 s avec musique, prête pour Instagram</small></span><span class="go">Créer ▶</span>';
   const place = () => { const cl = document.getElementById("classement"); if (!cl || cl.hidden || btn.isConnected) return !!btn.isConnected; const tb = cl.querySelector(".cls-t"); if (!tb) return false; cl.insertBefore(btn, tb); return true; };
-  if (!place()) { const cl = document.getElementById("classement"); if (cl) new MutationObserver((m, o) => { if (place()) o.disconnect(); }).observe(cl, { attributes: true, childList: true }); }
+  // Le classement est réécrit à chaque mise à jour (toutes les 30 min, /assets/neige.js) : on garde l'observateur
+  // pour remettre le bouton à chaque fois (sinon il disparaît dans l'appli restée ouverte).
+  place(); { const cl = document.getElementById("classement"); if (cl) new MutationObserver(() => place()).observe(cl, { attributes: true, childList: true }); }
 
   const dlg = document.createElement("dialog"); dlg.className = "rn-dlg"; dlg.setAttribute("aria-label", "Reel La neige cette semaine");
   dlg.innerHTML = `<div class="rn-in">
