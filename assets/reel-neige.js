@@ -1,7 +1,7 @@
 // Bouton « Partager ce tableau en Reel » (page Neige /neige/, réservé à Vincent).
 // Visible seulement dans un navigateur connecté à l'admin (clé GitHub enregistrée par /admin/, « mpc_tok »).
 // 1. Le Reel (1080×1920, 15 s, 30 i/s) est fabriqué dans le navigateur : vidéo de fond filmée à Megève
-//    (/videos/reel-neige-fond.mp4, à partir de la 3e seconde de la vidéo d'origine, éclaircie ; à défaut, neige dessinée qui tombe sur les sapins),
+//    (/videos/reel-neige-fond.mp4 : montage 1080×1920 de 5 plans filmés par Vincent — sapins, panneau des pistes, chalet, forêt, ski dans la poudreuse ; à défaut, neige dessinée qui tombe sur les sapins),
 //    le classement « La neige cette semaine » (données /api/neige) qui apparaît station par station,
 //    La vidéo de fond est lue en temps réel (requestVideoFrameCallback) pendant l'encodage : ~15-30 s au lieu
 //    de plusieurs minutes avec une recherche image par image (gardée en secours si le navigateur ne sait pas faire).
@@ -310,7 +310,7 @@
       const [data, logo, mus, vcfg, , , vid] = await Promise.all([
         fetch("/api/neige").then(r => r.json()), loadImg("/img/logo-rond.png"), music("/sons/reel-neige.aac"), pickCodec(), loadScript("/assets/mp4-muxer.min.js"),
         document.fonts ? Promise.all([document.fonts.load(FR(600, 80)), document.fonts.load(FR(500, 34)), document.fonts.load(NU(800, 32)), document.fonts.load(NU(700, 32))]) : null,
-        loadVideo("/videos/reel-neige-fond.mp4"),
+        loadVideo("/videos/reel-neige-fond.mp4?v=2"),
       ]);
       if (!data || !data.stations) throw new Error("prévisions indisponibles");
       if (!vcfg || typeof Mp4Muxer === "undefined") throw Object.assign(new Error("codec"), { msg: "Ce navigateur ne sait pas fabriquer de vidéo MP4. Ouvrez la page dans Chrome (Android) ou Safari récent." });
