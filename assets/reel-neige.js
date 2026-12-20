@@ -48,7 +48,9 @@
 .rn-pv canvas,.rn-pv video{display:block;height:46vh;max-height:520px;width:auto;max-width:100%;aspect-ratio:9/16}
 .rn-st{margin:0;font-weight:800;font-size:.9rem;text-align:center}.rn-st.err{color:var(--heart)}
 .rn-bar{height:6px;border-radius:6px;background:var(--wool);overflow:hidden}.rn-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#dc2743,#bc1888)}
-.rn-cap{width:100%;min-height:150px;font:500 .85rem/1.4 var(--body);border:1.5px solid var(--line);border-radius:12px;padding:9px;background:transparent;color:var(--ink);resize:vertical}
+.rn-capw{display:flex;flex-direction:column;gap:6px}.rn-caph{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;font-size:.85rem}
+.rn-cp{border:1.5px solid var(--line);background:transparent;color:var(--ink);font:800 .8rem var(--body);border-radius:999px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+.rn-cap{width:100%;min-height:110px;font:500 .85rem/1.4 var(--body);border:1.5px solid var(--line);border-radius:12px;padding:9px;background:transparent;color:var(--ink);resize:vertical}
 .rn-meta{margin:0;color:var(--muted);font-size:.78rem;line-height:1.4}
 .rn-act{display:flex;gap:8px;flex-wrap:wrap}.rn-act button{flex:1 1 130px;font:800 .9rem var(--body);border-radius:999px;padding:11px 12px;cursor:pointer}
 .rn-act .pri{border:0;color:#fff;background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888)}
@@ -71,12 +73,13 @@
     <div class="rn-pv"></div>
     <div class="rn-bar"><i></i></div>
     <p class="rn-st" aria-live="polite"></p>
-    <textarea class="rn-cap" aria-label="Légende du Reel" hidden></textarea>
+    <div class="rn-capw" hidden><div class="rn-caph"><span>✍️ Légende (modifiable)</span><button type="button" class="rn-cp">📋 Copier la légende</button></div>
+    <textarea class="rn-cap" aria-label="Légende du Reel"></textarea></div>
     <p class="rn-meta">🎵 Megève c'est le rêve – Akhilleus · 📍 Megève${ADMIN ? "<br>Identifiés : " + TAGS.map(t => "@" + t).join(" ") : "<br>Pensez à identifier @megeveparcoeur 😉"}</p>
     <div class="rn-act"><button type="button" class="pri sh" hidden disabled>Partager…</button><button type="button" class="sec dl" disabled>Télécharger</button><button type="button" class="go" disabled>ou publier directement sur @megeveparcoeur</button></div>
   </div>`;
   document.body.appendChild(dlg);
-  const q = s => dlg.querySelector(s), pv = q(".rn-pv"), bar = q(".rn-bar i"), stx = q(".rn-st"), cap = q(".rn-cap");
+  const q = s => dlg.querySelector(s), pv = q(".rn-pv"), bar = q(".rn-bar i"), stx = q(".rn-st"), cap = q(".rn-cap"), capw = q(".rn-capw"), bCp = q(".rn-cp");
   const bGo = q(".go"), bSh = q(".sh"), bDl = q(".dl");
   if (!ADMIN) bGo.hidden = true; // publication directe : admin seulement
   const status = (t, err) => { stx.textContent = t; stx.className = "rn-st" + (err ? " err" : ""); };
@@ -306,7 +309,7 @@
     return null;
   }
   async function build() {
-    busy = true; made = null; bGo.disabled = bSh.disabled = bDl.disabled = true; cap.hidden = true; prog(0);
+    busy = true; made = null; bGo.disabled = bSh.disabled = bDl.disabled = true; capw.hidden = true; prog(0);
     try {
       status("Chargement des données…");
       const [data, logo, mus, vcfg, , , vid] = await Promise.all([
@@ -315,6 +318,7 @@
         loadVideo("/videos/reel-neige-fond.mp4?v=2"),
       ]);
       if (!data || !data.stations) throw new Error("prévisions indisponibles");
+      cap.value = caption(data); capw.hidden = false; // la légende est prête tout de suite, pendant que la vidéo se fabrique
       if (!vcfg || typeof Mp4Muxer === "undefined") throw Object.assign(new Error("codec"), { msg: "Ce navigateur ne sait pas fabriquer de vidéo MP4. Ouvrez la page dans Chrome (Android) ou Safari récent." });
       // sans la vidéo de fond (fichier introuvable), on revient au décor dessiné
       const A = { bg: vid ? null : scene(), fl: flakes(), logo, data, vid };
@@ -359,7 +363,7 @@
       made = { mp4, cover, key, data };
       pv.innerHTML = ""; const v = document.createElement("video");
       v.src = URL.createObjectURL(mp4); if (cover) v.poster = URL.createObjectURL(cover); v.controls = true; v.playsInline = true; v.loop = true; pv.appendChild(v);
-      cap.value = caption(data); cap.hidden = false; prog(1);
+      prog(1);
       status(`Reel prêt (${(mp4.size / 1e6).toFixed(1)} Mo) : partagez-le ou téléchargez-le.`);
       bGo.disabled = bDl.disabled = false;
       let canSh = false;
@@ -459,11 +463,14 @@
     } finally { busy = false; }
   }
   bGo.onclick = publish;
-  bDl.onclick = () => { if (!made) return; const a = document.createElement("a"); a.href = URL.createObjectURL(made.mp4); a.download = made.key + ".mp4"; document.body.appendChild(a); a.click(); a.remove(); };
+  const copy = async () => { try { await navigator.clipboard.writeText(cap.value); return true; } catch (_) { cap.select(); try { return document.execCommand("copy"); } catch (e) { return false; } } };
+  const qui = ADMIN ? "identifiez les 8 comptes" : "pensez à identifier @megeveparcoeur";
+  bCp.onclick = async () => { const ok = await copy(); bCp.textContent = ok ? "✅ Copiée" : "Sélectionnez le texte"; setTimeout(() => { bCp.textContent = "📋 Copier la légende"; }, 2500); };
+  bDl.onclick = () => { if (!made) return; copy(); status("Vidéo téléchargée et légende copiée : collez-la dans Instagram, puis " + qui + "."); const a = document.createElement("a"); a.href = URL.createObjectURL(made.mp4); a.download = made.key + ".mp4"; document.body.appendChild(a); a.click(); a.remove(); };
   bSh.onclick = async () => {
     if (!made) return;
-    try { await navigator.clipboard.writeText(cap.value); } catch (_) {}
+    await copy();
     navigator.share({ files: [new File([made.mp4], made.key + ".mp4", { type: "video/mp4" })], text: cap.value }).catch(() => {});
-    status("Légende copiée : collez-la dans Instagram, puis identifiez les 8 comptes.");
+    status("Légende copiée : collez-la dans Instagram, puis " + qui + ".");
   };
 })();
