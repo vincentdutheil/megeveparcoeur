@@ -40,7 +40,8 @@ async function releves() {
   const mois = new Date().getMonth() + 1;
   if (mois > 5 && mois < 11) return {}; // hors saison, les bulletins gardent d'anciens chiffres
   const noms = [...new Set(Object.values(PTS).map(p => p[0]))], B = {};
-  // Lumiplan répond parfois en 10–15 s : délai de 20 s, et chaque bulletin lu est gardé 6 h (Redis)
+  // Lumiplan répond parfois en 10–15 s : délai de 20 s, et chaque bulletin lu est gardé 36 h (Redis ; les stations publient une fois par jour,
+  // et la tâche quotidienne /api/push?job=snow le relit)
   // pour qu'un bulletin lent ou indisponible ne fasse pas retomber la page sur l'estimation.
   await Promise.all(noms.map(async s => {
     try {
@@ -50,7 +51,7 @@ async function releves() {
       DIAG[s] = r.ok ? `${Object.keys(x).length} points, ${Date.now() - t0} ms` : `http ${r.status}`;
       if (Object.keys(x).length) {
         B[s] = x;
-        redis("SET", "neige:bulletin:" + s, JSON.stringify(x), "EX", 21600).catch(() => {});
+        redis("SET", "neige:bulletin:" + s, JSON.stringify(x), "EX", 129600).catch(() => {});
       }
     } catch (e) { DIAG[s] = String(e.name || e.message || e); }
     if (!B[s]) try { // relevé gardé de la dernière lecture réussie

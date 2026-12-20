@@ -136,6 +136,7 @@ module.exports = async (req, res) => {
       if (job === "we") { const m = await weekendMsg(); if (!m.n) return send(200, { ok: true, skipped: "aucun événement" }); return send(200, { ok: true, ...(await broadcast("we", m)) }); }
       if (job === "snow") {
         try { await require("./bulletins.js").montArbois(); } catch (e) { /* relevé du soir au Mont d'Arbois, pour le reel du matin */ }
+        try { await require("./bulletins.js").releves(); } catch (e) { /* relit et garde les bulletins des stations (page neige) */ }
         const today = paris(), last = await redis("GET", "push:snowlast");
         if (last && last >= addDays(today, -2)) return send(200, { ok: true, skipped: "alerte récente" });
         const m = await snowMsg(); if (!m) return send(200, { ok: true, skipped: "pas de neige annoncée" });
