@@ -236,5 +236,20 @@
       "relevé de la station indisponible (HTTP 502) : neige au sol = estimation Open-Meteo",
       "Mont d'Arbois et Jaillet dans le brouillard (fortes averses de neige)"
     ]
+  },
+  {
+    "date": "2026-12-20",
+    "heure_webcams": "village 08h30, Mont d'Arbois 08h31, Jaillet 08h30",
+    "temperature": -1,
+    "neige_sol_sommet_cm": 68,
+    "neige_sol_ecart_veille_cm": 11,
+    "neige_nuit_mont_arbois_cm": 17,
+    "citation": "Rien de grand ne s'est jamais accompli sans enthousiasme.",
+    "ouverture": "mont-d-arbois",
+    "publie_par": "…",
+    "avertissements": [
+      "relevé de la station indisponible (HTTP 502) : neige au sol = estimation Open-Meteo",
+      "webcam Mont d'Arbois indisponible au 1er essai (502), OK au 2e"
+    ]
   }
 ]
