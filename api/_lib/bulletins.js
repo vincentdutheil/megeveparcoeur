@@ -40,14 +40,23 @@ async function releves() {
   const mois = new Date().getMonth() + 1;
   if (mois > 5 && mois < 11) return {}; // hors saison, les bulletins gardent d'anciens chiffres
   const noms = [...new Set(Object.values(PTS).map(p => p[0]))], B = {};
+  // Lumiplan répond parfois en 10–15 s : délai de 20 s, et chaque bulletin lu est gardé 6 h (Redis)
+  // pour qu'un bulletin lent ou indisponible ne fasse pas retomber la page sur l'estimation.
   await Promise.all(noms.map(async s => {
-    for (let k = 0; k < 2 && !B[s]; k++) try { // 2 essais, puis estimation
+    try {
       const t0 = Date.now();
-      const r = await fetch(URL_B(s), { signal: AbortSignal.timeout(6000) });
+      const r = await fetch(URL_B(s), { signal: AbortSignal.timeout(20000) });
       const x = r.ok ? lire(await r.text()) : {};
       DIAG[s] = r.ok ? `${Object.keys(x).length} points, ${Date.now() - t0} ms` : `http ${r.status}`;
-      if (Object.keys(x).length) B[s] = x;
-    } catch (e) { DIAG[s] = String(e.name || e.message || e); /* bulletin indisponible */ }
+      if (Object.keys(x).length) {
+        B[s] = x;
+        redis("SET", "neige:bulletin:" + s, JSON.stringify(x), "EX", 21600).catch(() => {});
+      }
+    } catch (e) { DIAG[s] = String(e.name || e.message || e); }
+    if (!B[s]) try { // relevé gardé de la dernière lecture réussie
+      const v = await redis("GET", "neige:bulletin:" + s);
+      if (v) { B[s] = JSON.parse(v); DIAG[s] += " → relevé gardé"; }
+    } catch (e) { /* pas de stockage */ }
   }));
   const out = {};
   for (const [nom, [s, b, h]] of Object.entries(PTS)) {
