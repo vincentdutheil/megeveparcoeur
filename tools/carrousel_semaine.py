@@ -25,12 +25,13 @@ from story_webcams import WMO, JOURS, MOIS, SOMMETS, deg  # noqa: E402
 
 UA = {"User-Agent": "Mozilla/5.0 (compatible; megeveparcoeur.fr carrousel)"}
 TZ = ZoneInfo("Europe/Paris")
-STATIONS = [("Megève", 45.857, 6.617, 1500), ("Combloux", 45.893, 6.640, 1400), ("Praz-sur-Arly", 45.837, 6.571, 1400),
-            ("Demi-Quartier", 45.875, 6.632, 1350), ("Cordon", 45.920, 6.600, 1300), ("Saint-Gervais", 45.885, 6.704, 1500),
-            ("Saint-Nicolas-de-Véroce", 45.851, 6.722, 1700), ("Les Houches", 45.892, 6.800, 1500),
-            ("Les Contamines", 45.812, 6.727, 1600), ("La Giettaz", 45.858, 6.495, 1400),
-            ("N.-D.-de-Bellecombe", 45.800, 6.520, 1500), ("Les Saisies", 45.762, 6.531, 1650),
-            ("La Clusaz", 45.903, 6.424, 1600), ("Chamonix", 45.923, 6.870, 1800)]
+# mêmes points que /api/neige (api/_lib/neige.js) : sommets des domaines ; Demi-Quartier, Cordon et Saint-Nicolas (absents de l API) restent au village
+STATIONS = [("Megève", 45.857, 6.617, 2014), ("Combloux", 45.862, 6.568, 1853), ("Praz-sur-Arly", 45.837, 6.571, 2069),
+            ("Demi-Quartier", 45.875, 6.632, 1350), ("Cordon", 45.920, 6.600, 1300), ("Saint-Gervais", 45.885, 6.704, 1840),
+            ("Saint-Nicolas-de-Véroce", 45.851, 6.722, 1700), ("Les Houches", 45.892, 6.8, 1900),
+            ("Les Contamines", 45.812, 6.727, 2450), ("La Giettaz", 45.862, 6.533, 1930),
+            ("N.-D.-de-Bellecombe", 45.8, 6.52, 2069), ("Les Saisies", 45.762, 6.531, 1900),
+            ("La Clusaz", 45.903, 6.424, 2500), ("Chamonix", 45.923, 6.87, 2765)]
 HOME = {"Megève", "Combloux", "Demi-Quartier", "Praz-sur-Arly", "Saint-Gervais", "Saint-Nicolas-de-Véroce"}
 # cadrage horizontal des webcams en plein cadre 4:5 (fraction de la largeur de l'image : centre du cadre)
 CADRE = {"mont-d-arbois": 458 / 2734, "village": 0.42, "jaillet": 0.3}
