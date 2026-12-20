@@ -35,16 +35,19 @@ function lire(html) { // -> { nom normalisé: {cm, alt} }
   return out;
 }
 
+const DIAG = {}; // état de la dernière lecture de chaque bulletin (affiché par /api/neige?diag=1)
 async function releves() {
   const mois = new Date().getMonth() + 1;
   if (mois > 5 && mois < 11) return {}; // hors saison, les bulletins gardent d'anciens chiffres
   const noms = [...new Set(Object.values(PTS).map(p => p[0]))], B = {};
   await Promise.all(noms.map(async s => {
     for (let k = 0; k < 2 && !B[s]; k++) try { // 2 essais, puis estimation
+      const t0 = Date.now();
       const r = await fetch(URL_B(s), { signal: AbortSignal.timeout(6000) });
       const x = r.ok ? lire(await r.text()) : {};
+      DIAG[s] = r.ok ? `${Object.keys(x).length} points, ${Date.now() - t0} ms` : `http ${r.status}`;
       if (Object.keys(x).length) B[s] = x;
-    } catch (e) { /* bulletin indisponible */ }
+    } catch (e) { DIAG[s] = String(e.name || e.message || e); /* bulletin indisponible */ }
   }));
   const out = {};
   for (const [nom, [s, b, h]] of Object.entries(PTS)) {
@@ -80,4 +83,4 @@ async function montArbois() {
   } catch (e) { /* sans stockage : pas d'écart avec la veille */ }
   return { date, ...p, veille };
 }
-module.exports = { releves, lire, montArbois };
+module.exports = { releves, lire, montArbois, DIAG };

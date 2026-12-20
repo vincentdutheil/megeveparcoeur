@@ -3,7 +3,7 @@
 // solTxt = texte à afficher (« 3–80 cm » bas–haut mesurés, « ≈ 25 cm » estimation) ; sol = estimation seule du modèle.
 // GET /api/neige -> { maj, du, au, stations:[{nom, sol, solTxt, mesure, prevu, jours:[…]}], megeve:{jours:[{date,tmin,tmax,code,neige}]} }
 // Données Open-Meteo (gratuites, sans clé), interrogées côté serveur ; réponse mise en cache 30 min.
-const { releves, montArbois } = require("./bulletins.js");
+const { releves, montArbois, DIAG } = require("./bulletins.js");
 // altitude = haut des pistes, là où la station mesure la neige (Vincent, 16/12/2026) : prévisions et estimations à cette altitude
 // coordonnées = le sommet lui-même (pas le village) : Combloux = Le Christomet 1853 m, La Giettaz = Tête du Torraz 1930 m (Vincent, 20/12/2026)
 const P = [
@@ -46,6 +46,7 @@ module.exports = async function handler(req, res) {
       maj: new Date().toISOString(), du: m.time[0], au: m.time[m.time.length - 1],
       source: "Neige au sol : bulletins officiels des stations (Lumiplan), à défaut estimation Open-Meteo (≈). Cumul prévu sur 7 jours : Open-Meteo",
       stations,
+      ...(new URL(req.url, "http://x").searchParams.get("diag") ? { diag: DIAG } : {}),
       megeve: { jours: m.time.map((d, k) => ({ date: d, tmin: m.temperature_2m_min[k], tmax: m.temperature_2m_max[k], code: m.weather_code[k], neige: m.snowfall_sum[k] })) },
     });
   } catch (e) {
