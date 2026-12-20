@@ -5,10 +5,11 @@
 // Données Open-Meteo (gratuites, sans clé), interrogées côté serveur ; réponse mise en cache 30 min.
 const { releves, montArbois } = require("./bulletins.js");
 // altitude = haut des pistes, là où la station mesure la neige (Vincent, 16/12/2026) : prévisions et estimations à cette altitude
+// coordonnées = le sommet lui-même (pas le village) : Combloux = Le Christomet 1853 m, La Giettaz = Tête du Torraz 1930 m (Vincent, 20/12/2026)
 const P = [
-  ["Megève", 45.857, 6.617, 2014], ["Combloux", 45.893, 6.640, 1930], ["Praz-sur-Arly", 45.837, 6.571, 2069],
+  ["Megève", 45.857, 6.617, 2014], ["Combloux", 45.862, 6.568, 1853], ["Praz-sur-Arly", 45.837, 6.571, 2069],
   ["Saint-Gervais", 45.885, 6.704, 1840],
-  ["Les Houches", 45.892, 6.800, 1900], ["Les Contamines", 45.812, 6.727, 2450], ["La Giettaz", 45.858, 6.495, 1930],
+  ["Les Houches", 45.892, 6.800, 1900], ["Les Contamines", 45.812, 6.727, 2450], ["La Giettaz", 45.862, 6.533, 1930],
   ["N.-D.-de-Bellecombe", 45.800, 6.520, 2069], ["Les Saisies", 45.762, 6.531, 1900], ["La Clusaz", 45.903, 6.424, 2500],
   ["Chamonix", 45.923, 6.870, 2765],
 ];
