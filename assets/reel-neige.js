@@ -1,5 +1,6 @@
-// Bouton « Partager ce tableau en Reel » (page Neige /neige/, réservé à Vincent).
-// Visible seulement dans un navigateur connecté à l'admin (clé GitHub enregistrée par /admin/, « mpc_tok »).
+// Bouton « Partager ce tableau en Reel » (page Neige /neige/), visible par tous les visiteurs (Vincent, 20/12/2026) :
+// ils peuvent « Partager… » ou « Télécharger » la vidéo. La publication directe sur @megeveparcoeur n'est proposée
+// qu'à l'admin (clé GitHub enregistrée par /admin/, « mpc_tok », ou page ouverte une fois avec ?reel).
 // 1. Le Reel (1080×1920, 15 s, 30 i/s) est fabriqué dans le navigateur : vidéo de fond filmée à Megève
 //    (/videos/reel-neige-fond.mp4 : montage 1080×1920 de 5 plans filmés par Vincent — sapins, panneau des pistes, chalet, forêt, ski dans la poudreuse ; à défaut, neige dessinée qui tombe sur les sapins),
 //    le classement « La neige cette semaine » (données /api/neige) qui apparaît station par station,
@@ -19,7 +20,7 @@
   // une fois avec ?reel (utile dans l'appli installée, qui n'a pas forcément la clé) : il reste ensuite affiché.
   let TOK = get("mpc_tok");
   if (/[?&]reel\b/.test(location.search) || TOK) put("mpc_reel_btn", "1");
-  if (!TOK && !get("mpc_reel_btn")) return;
+  const ADMIN = !!(TOK || get("mpc_reel_btn"));
 
   const OWNER = "vincentdutheil", REPO = "megeveparcoeur", BRANCH = "main", SITE = "https://www.megeveparcoeur.fr";
   const HOME = ["Megève", "Combloux", "Praz-sur-Arly", "Saint-Gervais"];
@@ -71,12 +72,13 @@
     <div class="rn-bar"><i></i></div>
     <p class="rn-st" aria-live="polite"></p>
     <textarea class="rn-cap" aria-label="Légende du Reel" hidden></textarea>
-    <p class="rn-meta">🎵 Megève c'est le rêve – Akhilleus · 📍 Megève<br>Identifiés : ${TAGS.map(t => "@" + t).join(" ")}</p>
+    <p class="rn-meta">🎵 Megève c'est le rêve – Akhilleus · 📍 Megève${ADMIN ? "<br>Identifiés : " + TAGS.map(t => "@" + t).join(" ") : "<br>Pensez à identifier @megeveparcoeur 😉"}</p>
     <div class="rn-act"><button type="button" class="pri sh" hidden disabled>Partager…</button><button type="button" class="sec dl" disabled>Télécharger</button><button type="button" class="go" disabled>ou publier directement sur @megeveparcoeur</button></div>
   </div>`;
   document.body.appendChild(dlg);
   const q = s => dlg.querySelector(s), pv = q(".rn-pv"), bar = q(".rn-bar i"), stx = q(".rn-st"), cap = q(".rn-cap");
   const bGo = q(".go"), bSh = q(".sh"), bDl = q(".dl");
+  if (!ADMIN) bGo.hidden = true; // publication directe : admin seulement
   const status = (t, err) => { stx.textContent = t; stx.className = "rn-st" + (err ? " err" : ""); };
   const prog = f => { bar.style.width = Math.round(f * 100) + "%"; };
   let made = null, busy = false; // made = { mp4: Blob, cover: Blob, key, data }
@@ -382,7 +384,7 @@
       V.forEach(s => L.push(`• ${s.nom} : ${s.solTxt} au sol`));
       L.push("", `Pas de nouvelle neige annoncée d'ici le ${dLong(d.au)}… on croise les doigts pour la suite ! 🤞`, "", "Et vous, vous montez quand ? ⛷️");
     }
-    L.push("", "🎵 Megève c'est le rêve – Akhilleus", "👉 Le classement mis à jour en continu sur megeveparcoeur.fr/neige (lien en bio)",
+    L.push("", "🎵 Megève c'est le rêve – Akhilleus", ADMIN ? "👉 Le classement mis à jour en continu sur megeveparcoeur.fr/neige (lien en bio)" : "👉 Le classement mis à jour en continu sur megeveparcoeur.fr/neige · via @megeveparcoeur",
       "📍 Megève · Combloux · Demi-Quartier · Praz-sur-Arly · Saint-Gervais · Saint-Nicolas-de-Véroce", "", "#megeve #combloux #prazsurarly #saintgervais #demiquartier #neige #ski #poudreuse #hautesavoie #montblanc #alpes");
     return L.join("\n");
   }
@@ -408,7 +410,7 @@
     throw new Error("le dépôt a changé pendant l'envoi, réessayez");
   }
   async function publish() {
-    if (!made || busy) return;
+    if (!made || busy || !ADMIN) return;
     if (!confirm("Publier ce Reel tout de suite sur le compte Instagram @megeveparcoeur, sans passer par l'appli ?\n\n(Musique, lieu Megève et 8 comptes identifiés ajoutés automatiquement. Pour le partager vous-même, choisissez plutôt « Partager… » ou « Télécharger ».)")) return;
     if (!TOK) {
       const k = (prompt("Clé GitHub de l'admin (github_pat_…), demandée une seule fois sur cet appareil :") || "").trim();
