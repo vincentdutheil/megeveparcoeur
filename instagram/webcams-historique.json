@@ -251,5 +251,19 @@
       "relevé de la station indisponible (HTTP 502) : neige au sol = estimation Open-Meteo",
       "webcam Mont d'Arbois indisponible au 1er essai (502), OK au 2e"
     ]
+  },
+  {
+    "date": "2026-12-21",
+    "heure_webcams": "village 08h30, Mont d'Arbois 08h31, Jaillet 08h40",
+    "temperature": -4,
+    "neige_sol_sommet_cm": 71,
+    "neige_sol_ecart_veille_cm": 3,
+    "neige_nuit_mont_arbois_cm": 3,
+    "citation": "Le vent se lève !… Il faut tenter de vivre !",
+    "ouverture": "mont-d-arbois",
+    "publie_par": "en cours",
+    "avertissements": [
+      "relevé de la station indisponible (HTTP 502) : neige au sol = estimation Open-Meteo"
+    ]
   }
 ]
