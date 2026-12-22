@@ -1,269 +1,281 @@
 [
-  {
-    "date": "2026-11-26",
-    "heure_webcams": "village 07h00, Rochebrune 07h00, Combloux 07h03",
-    "temperature": 2,
-    "neige_sol_sommet_cm": 62,
-    "citation": "Le matin, quand tu as de la peine à te lever, aie cette pensée présente : je me lève pour faire œuvre d'homme.",
-    "publie_par": "site /api/reel (reel https://www.instagram.com/reel/DgMcbNExL-g/) + Buffer story 6b07cf6517fc84b971aa3751",
-    "avertissements": [
-      "webcam Sommet de Combloux très sombre (luminosité 37/255, nuit ?)"
-    ]
-  },
-  {
-    "date": "2026-11-27",
-    "heure_webcams": "village 08h00, Rochebrune 08h10, Combloux 08h02",
-    "temperature": 0,
-    "neige_sol_sommet_cm": 61,
-    "citation": "Le soleil est nouveau chaque jour.",
-    "publie_par": "site /api/reel (reel https://www.instagram.com/reel/DgPJV2Jxo1s/) + Buffer story 6b093181049983dcfb9a713d",
-    "avertissements": [
-      "webcam Sommet de Combloux dans le brouillard"
-    ]
-  },
-  {
-    "date": "2026-11-29",
-    "heure_webcams": "village 08h30, Rochebrune 08h30, Combloux 08h32",
-    "temperature": 1,
-    "neige_sol_sommet_cm": 58,
-    "citation": "Au milieu de l'hiver, j'apprenais enfin qu'il y avait en moi un été invincible.",
-    "publie_par": "site /api/reel (reel https://www.instagram.com/reel/DgUUvtXyewK/) + Buffer story 6b0bd87526fc92a50f0995e9",
-    "avertissements": []
-  },
-  {
-    "date": "2026-11-30",
-    "heure_webcams": "village 08h30, Rochebrune 08h30, Combloux 08h32",
-    "temperature": 0,
-    "neige_sol_sommet_cm": 56,
-    "citation": "Le pessimisme est d'humeur ; l'optimisme est de volonté.",
-    "publie_par": "site /api/reel (reel https://www.instagram.com/reel/DgW5mJWOWBp/) + Buffer story 6b0d29daccd88670287148bc",
-    "avertissements": []
-  },
-  {
-    "date": "2026-12-01",
-    "heure_webcams": "village 08h30, Rochebrune 08h30, Combloux 08h32",
-    "temperature": -2,
-    "neige_sol_sommet_cm": 54,
-    "citation": "Ce qui sauve, c'est de faire un pas. Encore un pas.",
-    "publie_par": "site /api/reel (reel https://www.instagram.com/reel/DgZeUNMoK0q/) + Buffer story 6b0e7b36cf30ce2bf050d44b",
-    "avertissements": []
-  },
-  {
-    "date": "2026-12-02",
-    "heure_webcams": "village 08h30, Mont d'Arbois 08h30, Jaillet 08h40",
-    "temperature": 1,
-    "neige_sol_sommet_cm": 51,
-    "citation": "La plus perdue de toutes les journées est celle où l'on n'a pas ri.",
-    "publie_par": "site /api/reel (reel https://www.instagram.com/reel/DgcFc4wJsdo/) + Buffer story 6b0fd1ae137ce17cbbbf1875",
-    "avertissements": []
-  },
-  {
-    "date": "2026-12-03",
-    "heure_webcams": "village 09h00, Mont d'Arbois 08h31, Jaillet 08h50",
-    "temperature": 2,
-    "neige_sol_sommet_cm": 49,
-    "citation": "Selon le proverbe, le commencement est la moitié de l'ouvrage.",
-    "publie_par": "site /api/reel (reel https://www.instagram.com/reel/DgeqPWjSQn3/) + Buffer story 6b1123325e55b99b94a8162a",
-    "avertissements": []
-  },
-  {
-    "date": "2026-12-04",
-    "heure_webcams": "village 08h30, Mont d'Arbois 08h31, Jaillet 08h40",
-    "temperature": 3,
-    "neige_sol_sommet_cm": 48,
-    "citation": "Rien de grand ne s'est jamais accompli sans enthousiasme.",
-    "publie_par": "site /api/reel (reel https://www.instagram.com/reel/DghO4kdod6W/) + Buffer story 6b12742fbfab66921bd5bacc",
-    "avertissements": []
-  },
-  {
-    "date": "2026-12-05",
-    "heure_webcams": "village 08h30, Mont d'Arbois 08h31, Jaillet 08h40",
-    "temperature": 2,
-    "neige_sol_sommet_cm": 47,
-    "citation": "Le vent se lève !… Il faut tenter de vivre !",
-    "publie_par": "site /api/reel (reel https://www.instagram.com/reel/DgjzwQ8ofdv/) + Buffer story 6b13c60aeaa13026b650ceec",
-    "avertissements": []
-  },
-  {
-    "date": "2026-12-06",
-    "heure_webcams": "village 08h30, Mont d'Arbois 08h31, Jaillet 08h40",
-    "temperature": 0,
-    "neige_sol_sommet_cm": 46,
-    "citation": "Ce n'est pas parce que les choses sont difficiles que nous n'osons pas, c'est parce que nous n'osons pas qu'elles sont difficiles.",
-    "publie_par": "site /api/reel (reel https://www.instagram.com/reel/DgmYjJuBWtJ/) + Buffer story 6b151787b4760ec00e5b49bc",
-    "avertissements": []
-  },
-  {
-    "date": "2026-12-07",
-    "heure_webcams": "village 09h00, Mont d'Arbois 08h30, Jaillet 08h50",
-    "temperature": -3,
-    "neige_sol_sommet_cm": 45,
-    "citation": "Il en est de l'homme comme du vélo : ce n'est qu'en roulant qu'il garde son équilibre.",
-    "publie_par": "site /api/reel (reel https://www.instagram.com/reel/Dgo9YQXtPaW/) + Buffer story 6b166922d51de05ba6679a27",
-    "avertissements": []
-  },
-  {
-    "date": "2026-12-08",
-    "heure_webcams": "village 08h30, Mont d'Arbois 08h30, Jaillet 08h40",
-    "temperature": -2,
-    "neige_sol_sommet_cm": 47,
-    "citation": "Il n'est, pour personne, ni trop tôt ni trop tard pour assurer la santé de l'âme.",
-    "publie_par": "site /api/reel (reel https://www.instagram.com/reel/DgriD4th3sh/) + Buffer story 6b17ba296c663397ef2a9999",
-    "avertissements": []
-  },
-  {
-    "date": "2026-12-09",
-    "heure_webcams": "village 08h30, Mont d'Arbois 08h30, Jaillet 08h50",
-    "temperature": -3,
-    "neige_sol_sommet_cm": 44,
-    "citation": "Quand je danse, je danse ; quand je dors, je dors.",
-    "publie_par": "site /api/reel (reel https://www.instagram.com/reel/DguG0xWv1sl/) + Buffer story 6b190b9ba36ac38d49b45d44",
-    "avertissements": []
-  },
-  {
-    "date": "2026-12-10",
-    "heure_webcams": "village 08h30, Mont d'Arbois 08h30, Jaillet 08h50",
-    "temperature": 2,
-    "neige_sol_sommet_cm": 50,
-    "citation": "Un voyage de mille lieues commence par un premier pas.",
-    "publie_par": "site /api/reel (reel https://www.instagram.com/reel/DgwrtNaC2bv/) + Buffer story 6b1a5d4aeaf8fcd7acb1c31f",
-    "avertissements": []
-  },
-  {
-    "date": "2026-12-11",
-    "heure_webcams": "village 08h30, Mont d'Arbois 08h31, Jaillet 08h50",
-    "temperature": 1,
-    "neige_sol_sommet_cm": 68,
-    "citation": "Ceux qui vivent, ce sont ceux qui luttent.",
-    "ouverture": "village",
-    "publie_par": "site /api/reel (reel https://www.instagram.com/reel/DgzQUegIs6U/) + Buffer story 6b1bae6cd26164b7b9f493dd",
-    "avertissements": []
-  },
-  {
-    "date": "2026-12-12",
-    "heure_webcams": "village 09h00, Mont d'Arbois 08h31, Jaillet 08h40",
-    "temperature": -7,
-    "neige_sol_sommet_cm": 75,
-    "citation": "Sans musique, la vie serait une erreur.",
-    "ouverture": "mont-d-arbois",
-    "publie_par": "site /api/reel (reel https://www.instagram.com/reel/Dg11OwkhdNl/) + Buffer story 6b1d0027bc9ba00e3254051c",
-    "avertissements": []
-  },
-  {
-    "date": "2026-12-13",
-    "heure_webcams": "village 08h30, Mont d'Arbois 08h31, Jaillet 08h50",
-    "temperature": -4,
-    "neige_sol_sommet_cm": 73,
-    "citation": "Le matin, quand tu as de la peine à te lever, aie cette pensée présente : je me lève pour faire œuvre d'homme.",
-    "ouverture": "mont-d-arbois",
-    "publie_par": "site /api/reel (reel https://www.instagram.com/reel/Dg4aB2lgHqo/) + Buffer story 6b1e51a7bee0e9daaec9a702",
-    "avertissements": []
-  },
-  {
-    "date": "2026-12-14",
-    "heure_webcams": "village 08h30, Mont d'Arbois 08h30, Jaillet 08h50",
-    "temperature": -3,
-    "neige_sol_sommet_cm": 73,
-    "citation": "Le soleil est nouveau chaque jour.",
-    "ouverture": "mont-d-arbois",
-    "publie_par": "site /api/reel (reel https://www.instagram.com/reel/Dg6-3sHCinH/) + Buffer story 6b1fa37b409ff95798bdfe6e",
-    "avertissements": []
-  },
-  {
-    "date": "2026-12-15",
-    "heure_webcams": "village 08h30, Mont d'Arbois 08h30, Jaillet 08h50",
-    "temperature": 3,
-    "neige_sol_sommet_cm": 70,
-    "neige_nuit_mont_arbois_cm": 0,
-    "citation": "Au milieu de l'hiver, j'apprenais enfin qu'il y avait en moi un été invincible.",
-    "ouverture": "mont-d-arbois",
-    "publie_par": "site /api/reel (reel https://www.instagram.com/reel/Dg9jkHjhpLl/) + Buffer story 6b20f48cc9b6d3500d9349c4",
-    "avertissements": [
-      "1er appel /api/reel : délai dépassé (504), reel publié au 2e appel"
-    ]
-  },
-  {
-    "date": "2026-12-16",
-    "heure_webcams": "village 08h30, Mont d'Arbois 08h30, Jaillet 08h50",
-    "temperature": 3,
-    "neige_sol_sommet_cm": 66,
-    "neige_sol_ecart_veille_cm": -4,
-    "neige_nuit_mont_arbois_cm": 0,
-    "citation": "Le pessimisme est d'humeur ; l'optimisme est de volonté.",
-    "ouverture": "jaillet",
-    "publie_par": "site /api/reel (reel https://www.instagram.com/reel/DhAIVilRPeB/) + Buffer story 6b224842af8021d39d43d8e4",
-    "avertissements": [
-      "1er appel /api/reel : délai dépassé (504) alors que le reel était publié ; appels suivants bloqués sur pending / PUBLISHED, lien récupéré après correction de l'API"
-    ]
-  },
-  {
-    "date": "2026-12-17",
-    "heure_webcams": "village 08h30, Mont d'Arbois 08h30, Jaillet 08h40",
-    "temperature": 0,
-    "neige_sol_sommet_cm": 65,
-    "neige_sol_ecart_veille_cm": 0,
-    "neige_nuit_mont_arbois_cm": 0,
-    "citation": "Ce qui sauve, c'est de faire un pas. Encore un pas.",
-    "ouverture": "mont-d-arbois",
-    "publie_par": "site /api/reel (reel https://www.instagram.com/reel/DhCtG4UBOHW/) + Buffer story 6b2397b59e2b71323a255005",
-    "avertissements": []
-  },
-  {
-    "date": "2026-12-18",
-    "heure_webcams": "village 08h30, Mont d'Arbois 08h30, Jaillet 08h40",
-    "temperature": 3,
-    "neige_sol_sommet_cm": 57,
-    "neige_sol_ecart_veille_cm": 1,
-    "neige_nuit_mont_arbois_cm": 0,
-    "citation": "La plus perdue de toutes les journées est celle où l'on n'a pas ri.",
-    "ouverture": "mont-d-arbois",
-    "publie_par": "site /api/reel (reel https://www.instagram.com/reel/DhFSDCKzqRo/) + Buffer story 6b24e97c93eccca857c09222",
-    "avertissements": [
-      "relevé de la station indisponible (HTTP 502) : neige au sol = estimation Open-Meteo"
-    ]
-  },
-  {
-    "date": "2026-12-19",
-    "heure_webcams": "village 08h30, Mont d'Arbois 08h31, Jaillet 08h40",
-    "temperature": 0,
-    "neige_sol_sommet_cm": 57,
-    "neige_sol_ecart_veille_cm": 0,
-    "neige_nuit_mont_arbois_cm": 2,
-    "citation": "Selon le proverbe, le commencement est la moitié de l'ouvrage.",
-    "ouverture": "village",
-    "publie_par": "site /api/reel (reel https://www.instagram.com/reel/DhH20C-hoh8/) + Buffer story 6b263ab126775268ff37c889",
-    "avertissements": [
-      "relevé de la station indisponible (HTTP 502) : neige au sol = estimation Open-Meteo",
-      "Mont d'Arbois et Jaillet dans le brouillard (fortes averses de neige)"
-    ]
-  },
-  {
-    "date": "2026-12-20",
-    "heure_webcams": "village 08h30, Mont d'Arbois 08h31, Jaillet 08h30",
-    "temperature": -1,
-    "neige_sol_sommet_cm": 68,
-    "neige_sol_ecart_veille_cm": 11,
-    "neige_nuit_mont_arbois_cm": 17,
-    "citation": "Rien de grand ne s'est jamais accompli sans enthousiasme.",
-    "ouverture": "mont-d-arbois",
-    "publie_par": "site /api/reel (reel https://www.instagram.com/reel/DhKbsNPv1oK/) + Buffer story 6b278ca6544619e160f1ddb6",
-    "avertissements": [
-      "relevé de la station indisponible (HTTP 502) : neige au sol = estimation Open-Meteo",
-      "webcam Mont d'Arbois indisponible au 1er essai (502), OK au 2e"
-    ]
-  },
-  {
-    "date": "2026-12-21",
-    "heure_webcams": "village 08h30, Mont d'Arbois 08h31, Jaillet 08h40",
-    "temperature": -4,
-    "neige_sol_sommet_cm": 71,
-    "neige_sol_ecart_veille_cm": 3,
-    "neige_nuit_mont_arbois_cm": 3,
-    "citation": "Le vent se lève !… Il faut tenter de vivre !",
-    "ouverture": "mont-d-arbois",
-    "publie_par": "site /api/reel (reel https://www.instagram.com/reel/DhNAf6ww6z_/) + Buffer story 6b28de1a69ca630ae283536e",
-    "avertissements": [
-      "relevé de la station indisponible (HTTP 502) : neige au sol = estimation Open-Meteo"
-    ]
-  }
+ {
+  "date": "2026-11-26",
+  "heure_webcams": "village 07h00, Rochebrune 07h00, Combloux 07h03",
+  "temperature": 2,
+  "neige_sol_sommet_cm": 62,
+  "citation": "Le matin, quand tu as de la peine à te lever, aie cette pensée présente : je me lève pour faire œuvre d'homme.",
+  "publie_par": "site /api/reel (reel https://www.instagram.com/reel/DgMcbNExL-g/) + Buffer story 6b07cf6517fc84b971aa3751",
+  "avertissements": [
+   "webcam Sommet de Combloux très sombre (luminosité 37/255, nuit ?)"
+  ]
+ },
+ {
+  "date": "2026-11-27",
+  "heure_webcams": "village 08h00, Rochebrune 08h10, Combloux 08h02",
+  "temperature": 0,
+  "neige_sol_sommet_cm": 61,
+  "citation": "Le soleil est nouveau chaque jour.",
+  "publie_par": "site /api/reel (reel https://www.instagram.com/reel/DgPJV2Jxo1s/) + Buffer story 6b093181049983dcfb9a713d",
+  "avertissements": [
+   "webcam Sommet de Combloux dans le brouillard"
+  ]
+ },
+ {
+  "date": "2026-11-29",
+  "heure_webcams": "village 08h30, Rochebrune 08h30, Combloux 08h32",
+  "temperature": 1,
+  "neige_sol_sommet_cm": 58,
+  "citation": "Au milieu de l'hiver, j'apprenais enfin qu'il y avait en moi un été invincible.",
+  "publie_par": "site /api/reel (reel https://www.instagram.com/reel/DgUUvtXyewK/) + Buffer story 6b0bd87526fc92a50f0995e9",
+  "avertissements": []
+ },
+ {
+  "date": "2026-11-30",
+  "heure_webcams": "village 08h30, Rochebrune 08h30, Combloux 08h32",
+  "temperature": 0,
+  "neige_sol_sommet_cm": 56,
+  "citation": "Le pessimisme est d'humeur ; l'optimisme est de volonté.",
+  "publie_par": "site /api/reel (reel https://www.instagram.com/reel/DgW5mJWOWBp/) + Buffer story 6b0d29daccd88670287148bc",
+  "avertissements": []
+ },
+ {
+  "date": "2026-12-01",
+  "heure_webcams": "village 08h30, Rochebrune 08h30, Combloux 08h32",
+  "temperature": -2,
+  "neige_sol_sommet_cm": 54,
+  "citation": "Ce qui sauve, c'est de faire un pas. Encore un pas.",
+  "publie_par": "site /api/reel (reel https://www.instagram.com/reel/DgZeUNMoK0q/) + Buffer story 6b0e7b36cf30ce2bf050d44b",
+  "avertissements": []
+ },
+ {
+  "date": "2026-12-02",
+  "heure_webcams": "village 08h30, Mont d'Arbois 08h30, Jaillet 08h40",
+  "temperature": 1,
+  "neige_sol_sommet_cm": 51,
+  "citation": "La plus perdue de toutes les journées est celle où l'on n'a pas ri.",
+  "publie_par": "site /api/reel (reel https://www.instagram.com/reel/DgcFc4wJsdo/) + Buffer story 6b0fd1ae137ce17cbbbf1875",
+  "avertissements": []
+ },
+ {
+  "date": "2026-12-03",
+  "heure_webcams": "village 09h00, Mont d'Arbois 08h31, Jaillet 08h50",
+  "temperature": 2,
+  "neige_sol_sommet_cm": 49,
+  "citation": "Selon le proverbe, le commencement est la moitié de l'ouvrage.",
+  "publie_par": "site /api/reel (reel https://www.instagram.com/reel/DgeqPWjSQn3/) + Buffer story 6b1123325e55b99b94a8162a",
+  "avertissements": []
+ },
+ {
+  "date": "2026-12-04",
+  "heure_webcams": "village 08h30, Mont d'Arbois 08h31, Jaillet 08h40",
+  "temperature": 3,
+  "neige_sol_sommet_cm": 48,
+  "citation": "Rien de grand ne s'est jamais accompli sans enthousiasme.",
+  "publie_par": "site /api/reel (reel https://www.instagram.com/reel/DghO4kdod6W/) + Buffer story 6b12742fbfab66921bd5bacc",
+  "avertissements": []
+ },
+ {
+  "date": "2026-12-05",
+  "heure_webcams": "village 08h30, Mont d'Arbois 08h31, Jaillet 08h40",
+  "temperature": 2,
+  "neige_sol_sommet_cm": 47,
+  "citation": "Le vent se lève !… Il faut tenter de vivre !",
+  "publie_par": "site /api/reel (reel https://www.instagram.com/reel/DgjzwQ8ofdv/) + Buffer story 6b13c60aeaa13026b650ceec",
+  "avertissements": []
+ },
+ {
+  "date": "2026-12-06",
+  "heure_webcams": "village 08h30, Mont d'Arbois 08h31, Jaillet 08h40",
+  "temperature": 0,
+  "neige_sol_sommet_cm": 46,
+  "citation": "Ce n'est pas parce que les choses sont difficiles que nous n'osons pas, c'est parce que nous n'osons pas qu'elles sont difficiles.",
+  "publie_par": "site /api/reel (reel https://www.instagram.com/reel/DgmYjJuBWtJ/) + Buffer story 6b151787b4760ec00e5b49bc",
+  "avertissements": []
+ },
+ {
+  "date": "2026-12-07",
+  "heure_webcams": "village 09h00, Mont d'Arbois 08h30, Jaillet 08h50",
+  "temperature": -3,
+  "neige_sol_sommet_cm": 45,
+  "citation": "Il en est de l'homme comme du vélo : ce n'est qu'en roulant qu'il garde son équilibre.",
+  "publie_par": "site /api/reel (reel https://www.instagram.com/reel/Dgo9YQXtPaW/) + Buffer story 6b166922d51de05ba6679a27",
+  "avertissements": []
+ },
+ {
+  "date": "2026-12-08",
+  "heure_webcams": "village 08h30, Mont d'Arbois 08h30, Jaillet 08h40",
+  "temperature": -2,
+  "neige_sol_sommet_cm": 47,
+  "citation": "Il n'est, pour personne, ni trop tôt ni trop tard pour assurer la santé de l'âme.",
+  "publie_par": "site /api/reel (reel https://www.instagram.com/reel/DgriD4th3sh/) + Buffer story 6b17ba296c663397ef2a9999",
+  "avertissements": []
+ },
+ {
+  "date": "2026-12-09",
+  "heure_webcams": "village 08h30, Mont d'Arbois 08h30, Jaillet 08h50",
+  "temperature": -3,
+  "neige_sol_sommet_cm": 44,
+  "citation": "Quand je danse, je danse ; quand je dors, je dors.",
+  "publie_par": "site /api/reel (reel https://www.instagram.com/reel/DguG0xWv1sl/) + Buffer story 6b190b9ba36ac38d49b45d44",
+  "avertissements": []
+ },
+ {
+  "date": "2026-12-10",
+  "heure_webcams": "village 08h30, Mont d'Arbois 08h30, Jaillet 08h50",
+  "temperature": 2,
+  "neige_sol_sommet_cm": 50,
+  "citation": "Un voyage de mille lieues commence par un premier pas.",
+  "publie_par": "site /api/reel (reel https://www.instagram.com/reel/DgwrtNaC2bv/) + Buffer story 6b1a5d4aeaf8fcd7acb1c31f",
+  "avertissements": []
+ },
+ {
+  "date": "2026-12-11",
+  "heure_webcams": "village 08h30, Mont d'Arbois 08h31, Jaillet 08h50",
+  "temperature": 1,
+  "neige_sol_sommet_cm": 68,
+  "citation": "Ceux qui vivent, ce sont ceux qui luttent.",
+  "ouverture": "village",
+  "publie_par": "site /api/reel (reel https://www.instagram.com/reel/DgzQUegIs6U/) + Buffer story 6b1bae6cd26164b7b9f493dd",
+  "avertissements": []
+ },
+ {
+  "date": "2026-12-12",
+  "heure_webcams": "village 09h00, Mont d'Arbois 08h31, Jaillet 08h40",
+  "temperature": -7,
+  "neige_sol_sommet_cm": 75,
+  "citation": "Sans musique, la vie serait une erreur.",
+  "ouverture": "mont-d-arbois",
+  "publie_par": "site /api/reel (reel https://www.instagram.com/reel/Dg11OwkhdNl/) + Buffer story 6b1d0027bc9ba00e3254051c",
+  "avertissements": []
+ },
+ {
+  "date": "2026-12-13",
+  "heure_webcams": "village 08h30, Mont d'Arbois 08h31, Jaillet 08h50",
+  "temperature": -4,
+  "neige_sol_sommet_cm": 73,
+  "citation": "Le matin, quand tu as de la peine à te lever, aie cette pensée présente : je me lève pour faire œuvre d'homme.",
+  "ouverture": "mont-d-arbois",
+  "publie_par": "site /api/reel (reel https://www.instagram.com/reel/Dg4aB2lgHqo/) + Buffer story 6b1e51a7bee0e9daaec9a702",
+  "avertissements": []
+ },
+ {
+  "date": "2026-12-14",
+  "heure_webcams": "village 08h30, Mont d'Arbois 08h30, Jaillet 08h50",
+  "temperature": -3,
+  "neige_sol_sommet_cm": 73,
+  "citation": "Le soleil est nouveau chaque jour.",
+  "ouverture": "mont-d-arbois",
+  "publie_par": "site /api/reel (reel https://www.instagram.com/reel/Dg6-3sHCinH/) + Buffer story 6b1fa37b409ff95798bdfe6e",
+  "avertissements": []
+ },
+ {
+  "date": "2026-12-15",
+  "heure_webcams": "village 08h30, Mont d'Arbois 08h30, Jaillet 08h50",
+  "temperature": 3,
+  "neige_sol_sommet_cm": 70,
+  "neige_nuit_mont_arbois_cm": 0,
+  "citation": "Au milieu de l'hiver, j'apprenais enfin qu'il y avait en moi un été invincible.",
+  "ouverture": "mont-d-arbois",
+  "publie_par": "site /api/reel (reel https://www.instagram.com/reel/Dg9jkHjhpLl/) + Buffer story 6b20f48cc9b6d3500d9349c4",
+  "avertissements": [
+   "1er appel /api/reel : délai dépassé (504), reel publié au 2e appel"
+  ]
+ },
+ {
+  "date": "2026-12-16",
+  "heure_webcams": "village 08h30, Mont d'Arbois 08h30, Jaillet 08h50",
+  "temperature": 3,
+  "neige_sol_sommet_cm": 66,
+  "neige_sol_ecart_veille_cm": -4,
+  "neige_nuit_mont_arbois_cm": 0,
+  "citation": "Le pessimisme est d'humeur ; l'optimisme est de volonté.",
+  "ouverture": "jaillet",
+  "publie_par": "site /api/reel (reel https://www.instagram.com/reel/DhAIVilRPeB/) + Buffer story 6b224842af8021d39d43d8e4",
+  "avertissements": [
+   "1er appel /api/reel : délai dépassé (504) alors que le reel était publié ; appels suivants bloqués sur pending / PUBLISHED, lien récupéré après correction de l'API"
+  ]
+ },
+ {
+  "date": "2026-12-17",
+  "heure_webcams": "village 08h30, Mont d'Arbois 08h30, Jaillet 08h40",
+  "temperature": 0,
+  "neige_sol_sommet_cm": 65,
+  "neige_sol_ecart_veille_cm": 0,
+  "neige_nuit_mont_arbois_cm": 0,
+  "citation": "Ce qui sauve, c'est de faire un pas. Encore un pas.",
+  "ouverture": "mont-d-arbois",
+  "publie_par": "site /api/reel (reel https://www.instagram.com/reel/DhCtG4UBOHW/) + Buffer story 6b2397b59e2b71323a255005",
+  "avertissements": []
+ },
+ {
+  "date": "2026-12-18",
+  "heure_webcams": "village 08h30, Mont d'Arbois 08h30, Jaillet 08h40",
+  "temperature": 3,
+  "neige_sol_sommet_cm": 57,
+  "neige_sol_ecart_veille_cm": 1,
+  "neige_nuit_mont_arbois_cm": 0,
+  "citation": "La plus perdue de toutes les journées est celle où l'on n'a pas ri.",
+  "ouverture": "mont-d-arbois",
+  "publie_par": "site /api/reel (reel https://www.instagram.com/reel/DhFSDCKzqRo/) + Buffer story 6b24e97c93eccca857c09222",
+  "avertissements": [
+   "relevé de la station indisponible (HTTP 502) : neige au sol = estimation Open-Meteo"
+  ]
+ },
+ {
+  "date": "2026-12-19",
+  "heure_webcams": "village 08h30, Mont d'Arbois 08h31, Jaillet 08h40",
+  "temperature": 0,
+  "neige_sol_sommet_cm": 57,
+  "neige_sol_ecart_veille_cm": 0,
+  "neige_nuit_mont_arbois_cm": 2,
+  "citation": "Selon le proverbe, le commencement est la moitié de l'ouvrage.",
+  "ouverture": "village",
+  "publie_par": "site /api/reel (reel https://www.instagram.com/reel/DhH20C-hoh8/) + Buffer story 6b263ab126775268ff37c889",
+  "avertissements": [
+   "relevé de la station indisponible (HTTP 502) : neige au sol = estimation Open-Meteo",
+   "Mont d'Arbois et Jaillet dans le brouillard (fortes averses de neige)"
+  ]
+ },
+ {
+  "date": "2026-12-20",
+  "heure_webcams": "village 08h30, Mont d'Arbois 08h31, Jaillet 08h30",
+  "temperature": -1,
+  "neige_sol_sommet_cm": 68,
+  "neige_sol_ecart_veille_cm": 11,
+  "neige_nuit_mont_arbois_cm": 17,
+  "citation": "Rien de grand ne s'est jamais accompli sans enthousiasme.",
+  "ouverture": "mont-d-arbois",
+  "publie_par": "site /api/reel (reel https://www.instagram.com/reel/DhKbsNPv1oK/) + Buffer story 6b278ca6544619e160f1ddb6",
+  "avertissements": [
+   "relevé de la station indisponible (HTTP 502) : neige au sol = estimation Open-Meteo",
+   "webcam Mont d'Arbois indisponible au 1er essai (502), OK au 2e"
+  ]
+ },
+ {
+  "date": "2026-12-21",
+  "heure_webcams": "village 08h30, Mont d'Arbois 08h31, Jaillet 08h40",
+  "temperature": -4,
+  "neige_sol_sommet_cm": 71,
+  "neige_sol_ecart_veille_cm": 3,
+  "neige_nuit_mont_arbois_cm": 3,
+  "citation": "Le vent se lève !… Il faut tenter de vivre !",
+  "ouverture": "mont-d-arbois",
+  "publie_par": "site /api/reel (reel https://www.instagram.com/reel/DhNAf6ww6z_/) + Buffer story 6b28de1a69ca630ae283536e",
+  "avertissements": [
+   "relevé de la station indisponible (HTTP 502) : neige au sol = estimation Open-Meteo"
+  ]
+ },
+ {
+  "date": "2026-12-22",
+  "heure_webcams": "village 09h00, Mont d'Arbois 08h31, Jaillet 08h40",
+  "temperature": -3,
+  "neige_sol_sommet_cm": 93,
+  "neige_sol_ecart_veille_cm": 0,
+  "neige_nuit_mont_arbois_cm": 0,
+  "citation": "Ce n'est pas parce que les choses sont difficiles que nous n'osons pas, c'est parce que nous n'osons pas qu'elles sont difficiles.",
+  "ouverture": "village",
+  "publie_par": "en cours",
+  "avertissements": []
+ }
 ]
