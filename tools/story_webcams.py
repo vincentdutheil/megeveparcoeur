@@ -20,12 +20,13 @@ ouverture en plein écran sur la webcam du Mont d'Arbois (panoramique du Mont-Bl
  qui se dézoome, la météo apparaissant en haut,
  pour laisser apparaître les 3 webcams ensemble (village, Mont d'Arbois, Jaillet), chacune avec un lent panoramique
  (une partie du panorama) ; pour finir « Belle journée à tous ! » et l'invitation à s'abonner)
-et instagram/reel-webcams-AAAA-MM-JJ-cover.jpg. Dès la 1re image : température et neige tombée depuis la veille à 18h
-en haut du Mont d'Arbois, « Cette nuit : +3 cm » ou « Cette nuit : pas de neige », et neige au sol au même endroit avec l'écart
-depuis la veille à la même heure (ligne NUIT ; RESUME : mont_arbois_neige_sol_cm, mont_arbois_neige_sol_ecart_veille_cm ;
-pour la légende, le même chiffre : neige_sol_sommet_cm, neige_sol_ecart_veille_cm ; RESUME : mont_arbois_temperature, mont_arbois_neige_nuit_cm). Avec --audio, la musique est la bande-son (fondu à la fin).
-Neige au sol et neige de la nuit : bulletin officiel de la station (Vincent, 16/12/2026), comparé au dernier relevé de la veille ;
-à défaut, estimation Open-Meteo. RESUME : neige_source, neige_nuit_texte.
+et instagram/reel-webcams-AAAA-MM-JJ-cover.jpg. Dès la 1re image : température et neige au sol
+en haut du Mont d'Arbois, avec l'écart depuis la veille seulement s'il n'est pas nul (ligne NUIT ; RESUME : mont_arbois_neige_sol_cm,
+mont_arbois_neige_sol_ecart_veille_cm ; pour la légende, le même chiffre : neige_sol_sommet_cm, neige_sol_ecart_veille_cm ;
+RESUME : mont_arbois_temperature). Plus de neige « de la nuit » ni de « stable » (Vincent, 22/12/2026 : pas fiable, le bulletin
+n'est souvent pas mis à jour le matin). Avec --audio, la musique est la bande-son (fondu à la fin).
+Neige au sol : bulletin officiel de la station (Vincent, 16/12/2026), comparé au dernier relevé de la veille ;
+à défaut, estimation Open-Meteo. RESUME : neige_source, consigne_nuit.
 Affiche « ATTENTION » si une webcam manque, est trop sombre (nuit) ou si l'image est trop ancienne."""
 import json, sys, pathlib, html, tempfile, datetime as dt, urllib.request, subprocess
 from zoneinfo import ZoneInfo
@@ -425,19 +426,19 @@ def sommets(img, cid, src_w, src_h, to_xy, size):
 
 
 def carte_nuit(d, W, y0, nu, a=255):
-    """Ouverture, tout AU SOMMET DU MONT D'ARBOIS : température et neige au sol en grand, puis neige tombée depuis
-    la veille au soir (« pas de neige » sinon) et écart de neige au sol depuis la veille."""
-    sol, n = nu.get("sol"), nu["neige_cm"]
+    """Ouverture, tout AU SOMMET DU MONT D'ARBOIS : température et neige au sol en grand, puis l'écart de neige au sol
+    depuis la veille seulement s'il n'est pas nul. Plus de « Cette nuit » ni de « stable » (Vincent, 22/12/2026) : le
+    bulletin de la station n'est souvent pas encore mis à jour le matin, l'information n'était pas fiable."""
+    sol = nu.get("sol") or nu.get("sol_estime")
     tp = deg(nu["temperature"])
-    nuit_s = texte_nuit(nu)
+    bas = []
     if sol:
-        e = sol["ecart_cm"]
+        e = sol.get("ecart_cm") if nu.get("sol") else None
         l1, l2 = f"{sol['sol_cm']} cm", "de neige au sol"
-        bas = [("Cette nuit", nuit_s)]
-        if e is not None:                           # pas de relevé de la veille : on n'affiche pas d'écart
-            bas.append(("Depuis hier", f"{'+' if e > 0 else '−'}{abs(e)} cm" if e else "stable"))
+        if e:                                       # écart nul ou inconnu : rien (jamais « stable »)
+            bas.append(("Depuis hier", f"{'+' if e > 0 else '−'}{abs(e)} cm"))
     else:
-        l1, l2, bas = "Cette nuit", nuit_s + (" de neige" if n >= 0.5 else ""), []
+        l1, l2 = "Mont d'Arbois", "ce matin"
     ft, f1, f2, fl, fs = fnt(124), fnt(84), fnt(34, "Bold"), fnt(29), fnt(46)
     bb = lambda t, f: d.textbbox((0, 0), t, font=f)
     lg = lambda t, f: bb(t, f)[2] - bb(t, f)[0]
@@ -647,10 +648,10 @@ def main():
         if nu:
             nu["temperature"] = m[1]["current"]["temperature_2m"]   # même relevé que le 2e écran : jamais deux températures
             nu["lieu"] = "encadré entièrement au sommet du Mont d'Arbois (demande de Vincent, 15/12/2026)"
-            nu["consigne"] = "formulation choisie par Vincent, aussi pour la légende (jamais « 0 cm » ni « pas de neige cette nuit »)"
+            nu["consigne"] = ("Vincent, 22/12/2026 : ne parle plus de la neige tombée cette nuit (ni dans le visuel ni dans la "
+                              "légende) et ne dis jamais « stable » ; l'écart depuis hier seulement s'il n'est pas nul")
             nu["sol"] = arbois
-            tn = texte_nuit(nu)
-            nu["texte"] = "Cette nuit : " + tn + (" de neige" if "cm" in tn else "")
+            nu["sol_estime"] = None if arbois else sol
             if nu["sol"]:
                 resume["mont_arbois_neige_sol_cm"] = nu["sol"]["sol_cm"]
                 resume["mont_arbois_neige_sol_ecart_veille_cm"] = nu["sol"]["ecart_cm"]
@@ -661,11 +662,9 @@ def main():
         print("NUIT", json.dumps(nu, ensure_ascii=False))
         if nu:
             resume["mont_arbois_temperature"] = round(nu["temperature"])
-            mes = (arbois or {}).get("nuit_cm")
-            resume["mont_arbois_neige_nuit_cm"] = mes or round(nu["neige_cm"])
-            resume["neige_nuit_texte"] = nu["texte"]
-            resume["neige_source"] = ("bulletin officiel de la station (neige au sol mesurée)" if (arbois or {}).get("mesure") else "estimation Open-Meteo"
-                                      ) + ("" if mes or nu["neige_cm"] < 0.5 else " ; neige de la nuit : estimation Open-Meteo, dis « environ »")
+            resume["consigne_nuit"] = nu["consigne"]
+        resume["neige_source"] = ("bulletin officiel de la station (neige au sol mesurée)" if (arbois or {}).get("mesure")
+                                  else "estimation Open-Meteo")
         mp4, cover, total = reel(date, ok, m, rp, opt("--audio"), tmp, nu)
         print(mp4, f"{total:.1f} s", "avec musique" if opt("--audio") else "muette")
         print(cover)
