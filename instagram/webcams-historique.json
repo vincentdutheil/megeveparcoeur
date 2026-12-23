@@ -277,5 +277,18 @@
   "ouverture": "village",
   "publie_par": "site /api/reel (reel https://www.instagram.com/reel/DhPlQq0BhxE/) + Buffer story 6b2a2f948ce2727aa132085b",
   "avertissements": []
+ },
+ {
+  "date": "2026-12-23",
+  "heure_webcams": "village 08h30, Mont d'Arbois 08h30, Jaillet 08h40",
+  "temperature": -4,
+  "neige_sol_sommet_cm": 93,
+  "neige_sol_ecart_veille_cm": 0,
+  "citation": "Il en est de l'homme comme du vélo : ce n'est qu'en roulant qu'il garde son équilibre.",
+  "ouverture": "village",
+  "publie_par": "…",
+  "avertissements": [
+   "Mont d'Arbois et Jaillet dans le brouillard : ouverture sur le village (sapin illuminé) au lieu du choix automatique mont-d-arbois"
+  ]
  }
 ]
