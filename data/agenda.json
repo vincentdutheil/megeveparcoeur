@@ -94,17 +94,6 @@
  },
  {
   "d": "2026-11-19",
-  "d2": "2026-11-22",
-  "lieu": "Megève",
-  "cat": "Spectacle",
-  "t": "Théâtre : « Petites comédies »",
-  "x": "Les courtes pièces burlesques de Tchekhov jouées par la troupe Ancolie à l'auditorium du Palais : jeudi 19h30, vendredi et samedi 20h, dimanche 18h. 10 €, 5 € enfant, sur réservation.",
-  "u": "https://www.haute-savoie-tourisme.org/6453863-theatre-ancolie-petites-comedies",
-  "t_en": "Theatre: Chekhov's short comedies",
-  "x_en": "Chekhov's short farces performed by the Ancolie company at the Palais auditorium: Thursday 7.30pm, Friday and Saturday 8pm, Sunday 6pm. €10, children €5, booking required."
- },
- {
-  "d": "2026-11-19",
   "d2": "2026-12-06",
   "h": "14h–18h",
   "lieu": "Megève",
@@ -130,83 +119,6 @@
   "t_en": "Exhibition: “Alpine light: spring and summer”",
   "x_en": "Caroline Gallien-Lavorel's photos of mountain pastures and shepherds, at the Ferme à Isidore, Wednesday to Friday. Free entry.",
   "free": true
- },
- {
-  "d": "2026-11-19",
-  "h": "9h–11h",
-  "lieu": "Combloux",
-  "cat": "Culture",
-  "t": "Initiation à la réflexologie",
-  "x": "Atelier d'initiation à la réflexologie plantaire au Loucafé, le café associatif. Gratuit (adhésion 5 €).",
-  "u": "https://hautesavoiemontblanc-tourisme.com/en/offers/introductory-workshop-on-reflexology-combloux-en-6895223/",
-  "t_en": "Introduction to reflexology",
-  "x_en": "A foot reflexology workshop at the Loucafé community café. Free (membership €5)."
- },
- {
-  "d": "2026-11-20",
-  "h": "15h30–18h30",
-  "lieu": "Combloux",
-  "cat": "Expo",
-  "t": "Expo « Les animaux fantastiques »",
-  "x": "Les photos d'animaux du monde entier de Nils Latour, à la bibliothèque municipale.",
-  "u": "https://biblio-combloux.fr/animation/exposition-les-animaux-fantastiques",
-  "t_en": "Exhibition: “Fantastic animals”",
-  "x_en": "Nils Latour's photos of animals from all over the world, at the municipal library."
- },
- {
-  "d": "2026-11-20",
-  "h": "19h",
-  "lieu": "Praz-sur-Arly",
-  "cat": "Culture",
-  "t": "Projection « À la rencontre des asso' »",
-  "x": "Pour la Journée mondiale de l'enfance, projection d'un documentaire suivie d'un échange, salle polyvalente du Belambra L'Alisier. Gratuit.",
-  "u": "https://www.prazsurarly.com/fr/agenda/evenements-et-animations/projection-de-film-a-la-rencontre-des-assos",
-  "t_en": "Film screening for World Children's Day",
-  "x_en": "A documentary followed by a discussion, in the Belambra L'Alisier function room. Free."
- },
- {
-  "d": "2026-11-20",
-  "h": "8h–13h",
-  "lieu": "Megève",
-  "cat": "Marché",
-  "t": "Marché de Megève",
-  "x": "Le marché du vendredi matin dans les rues du village : produits du terroir, primeurs et artisans.",
-  "u": "https://www.haute-savoie-tourisme.org/198719-marche-de-megeve",
-  "t_en": "Megève market",
-  "x_en": "The Friday morning market in the village streets: local produce, fruit and vegetables, craftspeople."
- },
- {
-  "d": "2026-11-21",
-  "h": "11h",
-  "lieu": "Megève",
-  "cat": "Famille",
-  "t": "Heure du conte bébés lecteurs",
-  "x": "Histoires et livres animés ou à toucher pour les tout-petits à l'espace jeunesse de la médiathèque. Gratuit.",
-  "u": "https://www.haute-savoie-tourisme.org/evenements/apprendre/lecture/198738-heure-du-conte-bebes-lecteurs",
-  "t_en": "Story time for babies",
-  "x_en": "Stories, pop-up and touch-and-feel books for toddlers in the library's children's area. Free."
- },
- {
-  "d": "2026-11-21",
-  "h": "19h30",
-  "lieu": "Megève",
-  "cat": "Sport",
-  "t": "Hockey : Mont-Blanc contre Morzine",
-  "x": "Match de Division 1 des Yétis, joué à la patinoire du Palais de Megève.",
-  "u": "https://www.haute-savoie-tourisme.org/6311393-hockey-sur-glace-match-de-division-1-mont-blanc-vs-morzine",
-  "t_en": "Ice hockey: Mont-Blanc vs Morzine",
-  "x_en": "Division 1 game of the Yétis, at the Palais de Megève ice rink."
- },
- {
-  "d": "2026-11-22",
-  "h": "12h–18h",
-  "lieu": "Combloux",
-  "cat": "Gastronomie",
-  "t": "Repas choucroute",
-  "x": "Choucroute, fromage, dessert et boisson, au 49 chemin des Passerands. Pensez à réserver.",
-  "u": "https://www.haute-savoie-tourisme.org/evenements/gastronomie/7525360-repas-choucroute",
-  "t_en": "Sauerkraut lunch",
-  "x_en": "Choucroute, cheese, dessert and a drink, at 49 chemin des Passerands. Booking recommended."
  },
  {
   "d": "2026-11-24",
@@ -524,7 +436,8 @@
   "x": "Le marché du vendredi matin se tient chaque semaine dans les rues du village.",
   "u": "https://www.haute-savoie-tourisme.org/198719-marche-de-megeve",
   "t_en": "Megève market (Fridays)",
-  "x_en": "The Friday morning market, held every week in the village streets."
+  "x_en": "The Friday morning market, held every week in the village streets.",
+  "free": true
  },
  {
   "d": "2026-12-05",
@@ -701,7 +614,8 @@
   "x": "Produits locaux chaque mercredi matin sur le parvis de l'Office de Tourisme.",
   "u": "https://www.haute-savoie-tourisme.org/178145-marche-de-combloux",
   "t_en": "Combloux market (Wednesdays)",
-  "x_en": "Local produce every Wednesday morning outside the tourist office."
+  "x_en": "Local produce every Wednesday morning outside the tourist office.",
+  "free": true
  },
  {
   "d": "2026-12-10",
@@ -1540,7 +1454,8 @@
   "x": "Producteurs locaux le dimanche matin place du Village : les 20 et 27 décembre et le 3 janvier.",
   "u": "https://www.haute-savoie-tourisme.org/evenements/manifestations-commerciales/marches/198712-marche-des-producteurs-locaux",
   "t_en": "Local producers' market",
-  "x_en": "Local producers on Sunday mornings on Place du Village: 20 and 27 December and 3 January."
+  "x_en": "Local producers on Sunday mornings on Place du Village: 20 and 27 December and 3 January.",
+  "free": true
  },
  {
   "d": "2026-12-20",
@@ -1640,13 +1555,13 @@
   "h": "14h30–16h30",
   "lieu": "Combloux",
   "cat": "Famille",
-  "t": "Atelier « Ma sonnette savoyarde » (lundis 21 et 28)",
+  "t": "Atelier « Ma sonnette savoyarde »",
   "x": "À l'office de tourisme, petits et grands fabriquent et décorent leur propre sonnette savoyarde à emporter. Gratuit, sans réservation, dans la limite des stocks.",
   "u": "https://www.escapadesmontblanc.com/fete-et-manifestation/atelier-ma-sonnette-savoyarde/",
   "free": true,
   "kids": true,
   "indoor": true,
-  "t_en": "Make your own Savoyard cowbell (Mon 21 & 28)",
+  "t_en": "Make your own Savoyard cowbell",
   "x_en": "At the tourist office, young and old make and decorate their own Savoyard cowbell to take home. Free, no booking, while stocks last."
  },
  {
@@ -1755,13 +1670,13 @@
   "h": "10h–11h30",
   "lieu": "Megève",
   "cat": "Famille",
-  "t": "Aquagames à la piscine (mardis et jeudis)",
+  "t": "Aquagames à la piscine",
   "x": "Une grande structure gonflable sur le bassin de 25 m du Palais, pour les nageurs dès 6 ans : les 22, 24, 29 et 31 décembre. Compris dans l'entrée piscine.",
   "u": "https://www.megeve-tourisme.fr/agenda/aquagames/",
   "free": false,
   "kids": true,
   "indoor": true,
-  "t_en": "Aquagames at the pool (Tue & Thu)",
+  "t_en": "Aquagames at the pool",
   "x_en": "A big inflatable course on the Palais 25 m pool for swimmers aged 6+, on 22, 24, 29 and 31 December. Included in pool entry."
  },
  {
@@ -2187,10 +2102,10 @@
   "h": "16h",
   "lieu": "Combloux",
   "cat": "Noël",
-  "t": "Contes de Noël avec Arphé et le Père Noël",
+  "t": "Contes de Noël avec Arphé",
   "x": "Une demi-heure d'histoires de Noël en présence du Père Noël. Accès libre.",
   "u": "https://www.escapadesmontblanc.com/fete-et-manifestation/contes-de-noel-avec-arphe-et-le-pere-noel/",
-  "t_en": "Christmas tales with Arphé and Father Christmas",
+  "t_en": "Christmas tales with Arphé",
   "x_en": "Half an hour of Christmas stories with Father Christmas. Free entry.",
   "free": true,
   "kids": true
@@ -2275,11 +2190,11 @@
   "d": "2026-12-24",
   "lieu": "Saint-Gervais",
   "cat": "Noël",
-  "t": "Arrivée du Père Noël aux Communailles",
+  "t": "Arrivée du Père Noël",
   "x": "Le Père Noël fait halte au Relais des Communailles. Horaire sur la fiche de l'office de tourisme.",
   "u": "https://www.saintgervais.com/jai-envie/evenement-et-animation/agenda/arrivee-du-pere-noel-au-relais-des-communailles-saint-gervais-les-bains-fr-6948253/",
   "kids": true,
-  "t_en": "Father Christmas at Les Communailles",
+  "t_en": "Father Christmas arrives",
   "x_en": "Father Christmas stops by the Relais des Communailles. See the tourist office page for the time."
  },
  {
@@ -2448,7 +2363,8 @@
   "x": "Boisson offerte et présentation du programme de la semaine par l'Office de Tourisme.",
   "u": "https://www.escapadesmontblanc.com/fete-et-manifestation/pot-daccueil-et-ambiance-musicale/",
   "t_en": "Welcome drinks with music",
-  "x_en": "Free drink and presentation of the week's programme by the tourist office."
+  "x_en": "Free drink and presentation of the week's programme by the tourist office.",
+  "free": true
  },
  {
   "d": "2026-12-27",
@@ -2556,7 +2472,8 @@
   "x": "Boissons chaudes et viennoiseries offertes sur le front de neige, au parking des Varins.",
   "u": "https://www.prazsurarly.com/fr/agenda/evenements-et-animations/petit-dej-sur-les-pistes",
   "t_en": "Breakfast on the slopes",
-  "x_en": "Free hot drinks and pastries at the bottom of the slopes, at the Varins car park."
+  "x_en": "Free hot drinks and pastries at the bottom of the slopes, at the Varins car park.",
+  "free": true
  },
  {
   "d": "2026-12-29",
@@ -2720,7 +2637,8 @@
   "x": "Chaque mercredi matin place de l'église : charcuteries, fromages, miel et produits locaux.",
   "u": "https://hautesavoiemontblanc-tourisme.com/en/offers/weekly-market-praz-sur-arly-en-5867854/",
   "t_en": "Praz market (Wednesdays)",
-  "x_en": "Every Wednesday morning on the church square: cured meats, cheese, honey and local produce."
+  "x_en": "Every Wednesday morning on the church square: cured meats, cheese, honey and local produce.",
+  "free": true
  },
  {
   "d": "2026-12-30",
@@ -3236,7 +3154,7 @@
   "lieu": "Megève",
   "cat": "Spectacle",
   "t": "Jérôme Commandeur",
-  "x": "« Jérôme Commandeur tente des trucs », au Palais. Complet. Annoncé complet.",
+  "x": "« Jérôme Commandeur tente des trucs », au Palais. Annoncé complet.",
   "u": "https://spectacles-megeve.fr/programmation/",
   "t_en": "Jérôme Commandeur",
   "x_en": "“Jérôme Commandeur tente des trucs” (comedy, in French), at the Palais. Sold out.",
@@ -3507,7 +3425,8 @@
   "x": "Chaque dimanche des vacances d'hiver, boisson offerte et programme de la semaine à l'Office de Tourisme.",
   "u": "https://www.escapadesmontblanc.com/fete-et-manifestation/pot-daccueil-et-ambiance-musicale/",
   "t_en": "Welcome drinks with music (Sundays)",
-  "x_en": "Every Sunday of the winter holidays, a free drink and the week's programme at the tourist office."
+  "x_en": "Every Sunday of the winter holidays, a free drink and the week's programme at the tourist office.",
+  "free": true
  },
  {
   "d": "2027-02-07",
@@ -3559,7 +3478,8 @@
   "x": "L'office de tourisme accueille les vacanciers en musique le dimanche soir. Dates jusqu'au 28 mars sur la fiche.",
   "u": "https://haute-savoie.planetekiosque.com/167-2367266-5-pot-accueil-musical-saint-gervais.html",
   "t_en": "Musical welcome drink in Saint-Gervais",
-  "x_en": "The tourist office welcomes visitors with music on Sunday evenings. See the event page for dates until 28 March."
+  "x_en": "The tourist office welcomes visitors with music on Sunday evenings. See the event page for dates until 28 March.",
+  "free": true
  },
  {
   "d": "2027-02-08",
@@ -3581,13 +3501,13 @@
   "h": "10h–11h30",
   "lieu": "Megève",
   "cat": "Famille",
-  "t": "Aquagames à la piscine (mardis et jeudis)",
+  "t": "Aquagames à la piscine",
   "x": "Le parcours gonflable revient sur le bassin de 25 m pendant les vacances d'hiver. Compris dans l'entrée piscine.",
   "u": "https://www.megeve-tourisme.fr/agenda/aquagames/",
   "free": false,
   "kids": true,
   "indoor": true,
-  "t_en": "Aquagames at the pool (Tue & Thu)",
+  "t_en": "Aquagames at the pool",
   "x_en": "The inflatable course is back on the 25 m pool for the winter holidays. Included in pool entry."
  },
  {
