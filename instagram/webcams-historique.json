@@ -290,5 +290,16 @@
   "avertissements": [
    "Mont d'Arbois et Jaillet dans le brouillard : ouverture sur le village (sapin illuminé) au lieu du choix automatique mont-d-arbois"
   ]
+ },
+ {
+  "date": "2026-12-24",
+  "heure_webcams": "village 08h30, Mont d'Arbois 08h30, Jaillet 08h40",
+  "temperature": 0,
+  "neige_sol_sommet_cm": 90,
+  "neige_sol_ecart_veille_cm": -3,
+  "citation": "Il n'est, pour personne, ni trop tôt ni trop tard pour assurer la santé de l'âme.",
+  "ouverture": "mont-d-arbois",
+  "publie_par": "…",
+  "avertissements": []
  }
 ]
