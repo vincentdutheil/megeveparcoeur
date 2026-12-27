@@ -312,5 +312,18 @@
   "ouverture": "mont-d-arbois",
   "publie_par": "site /api/reel (reel https://www.instagram.com/reel/DhXToXHsuoZ/) + Buffer story 6b2e23c29150bd720a2883f9",
   "avertissements": []
+ },
+ {
+  "date": "2026-12-27",
+  "heure_webcams": "village 09h00, Mont d'Arbois 08h30, Jaillet 08h50",
+  "temperature": -1,
+  "neige_sol_sommet_cm": 75,
+  "neige_sol_ecart_veille_cm": 0,
+  "citation": "Un voyage de mille lieues commence par un premier pas.",
+  "ouverture": "village",
+  "publie_par": "en cours",
+  "avertissements": [
+   "Mont d'Arbois dans le brouillard (teinte rosée mais image bouchée) : ouverture sur le village"
+  ]
  }
 ]
