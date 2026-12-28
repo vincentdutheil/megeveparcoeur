@@ -325,5 +325,16 @@
   "avertissements": [
    "Mont d'Arbois dans le brouillard (teinte rosée mais image bouchée) : ouverture sur le village"
   ]
+ },
+ {
+  "date": "2026-12-28",
+  "heure_webcams": "village 08h30, Mont d'Arbois 08h31, Jaillet 08h50",
+  "temperature": 0,
+  "neige_sol_sommet_cm": 70,
+  "neige_sol_ecart_veille_cm": -5,
+  "citation": "Ceux qui vivent, ce sont ceux qui luttent.",
+  "ouverture": "mont-d-arbois",
+  "publie_par": "en cours",
+  "avertissements": []
  }
 ]
