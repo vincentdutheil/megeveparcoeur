@@ -336,5 +336,16 @@
   "ouverture": "mont-d-arbois",
   "publie_par": "site /api/reel (reel https://www.instagram.com/reel/DhfCE3JvWw7/) + Buffer story 6b3218ae292e10551fc2faf7",
   "avertissements": []
+ },
+ {
+  "date": "2026-12-29",
+  "heure_webcams": "village 09h00, Mont d'Arbois 08h31, Jaillet 08h50",
+  "temperature": -2,
+  "neige_sol_sommet_cm": 70,
+  "neige_sol_ecart_veille_cm": 0,
+  "citation": "Sans musique, la vie serait une erreur.",
+  "ouverture": "mont-d-arbois",
+  "publie_par": "en cours",
+  "avertissements": []
  }
 ]
