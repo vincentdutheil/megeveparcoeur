@@ -358,5 +358,16 @@
   "ouverture": "mont-d-arbois",
   "publie_par": "site /api/reel (reel https://www.instagram.com/reel/DhkLh0ZvHps/) + Buffer story 6b34bb63ee76f8b08e5f48af",
   "avertissements": []
+ },
+ {
+  "date": "2026-12-31",
+  "heure_webcams": "village 08h30, Mont d'Arbois 08h31, Jaillet 08h50",
+  "temperature": -2,
+  "neige_sol_sommet_cm": 70,
+  "neige_sol_ecart_veille_cm": 0,
+  "citation": "Le soleil est nouveau chaque jour.",
+  "ouverture": "jaillet",
+  "publie_par": "en cours",
+  "avertissements": "aucune webcam rosée ; Mont d'Arbois dans le brouillard ; gouttes sur l'objectif au village"
  }
 ]
