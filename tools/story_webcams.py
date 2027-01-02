@@ -185,6 +185,11 @@ def cams(folder, tmp, apres=None):
     return out
 
 
+# Vincent, 02/01/2027 : PLUS AUCUN CHIFFRE DE NEIGE (ni neige au sol, ni écart avec la veille, ni neige prévue) :
+# les données n'étaient pas fiables (+4 cm annoncés alors qu'il était tombé au moins 50 cm). Température et webcams seulement.
+SANS_NEIGE = True
+
+
 def page(date, cs, m, arbois=None):
     """arbois = releve_station() ou, à défaut, sol_veille(SOL_ARBOIS_URL) : neige au sol en haut du Mont d'Arbois, le même chiffre que l'encadré d'ouverture."""
     e = lambda s: html.escape(str(s))
@@ -210,10 +215,14 @@ def page(date, cs, m, arbois=None):
         dd = dt.date.fromisoformat(d["time"][k]); pe, pl = WMO.get(d["weather_code"][k], ("🌡️", "—"))
         sn = d["snowfall_sum"][k] or 0
         sn_s = f'<i>❄️ +{round(sn)} cm</i>' if sn >= 0.5 else '<i class="z">pas de neige</i>'
+        if SANS_NEIGE:
+            sn_s = f'<i class="z">{e(WMO.get(d["weather_code"][k], ("", ""))[1])}</i>'
         prev += (f'<div class="d"><span class="j">{JC[dd.weekday()]} {dd.day}</span><span class="pe">{pe}</span>'
                  f'<span class="t">{deg(d["temperature_2m_min"][k])} / {deg(d["temperature_2m_max"][k])}</span>{sn_s}</div>')
     jour = f"{JOURS[date.weekday()].capitalize()} {date.day} {MOIS[date.month-1]}"
-    n0 = f' · ❄️ +{round(neige0)} cm' if neige0 >= 0.5 else ""
+    n0 = f' · ❄️ +{round(neige0)} cm' if neige0 >= 0.5 and not SANS_NEIGE else ""
+    sol_div = "" if SANS_NEIGE else (f'<div class="sol"><span>❄️ Neige au sol en altitude<br><small>{sol_lieu} · '
+               f'{"bulletin de la station" if arbois and arbois.get("mesure") else "estimation"}</small></span><b>{sol} cm</b></div>')
     html_s = f"""<!DOCTYPE html><meta charset=utf-8><style>
 *{{box-sizing:border-box;margin:0}}
 body{{width:1080px;height:1920px;overflow:hidden;background:#0a1424;color:#fff;font-family:Inter,"DejaVu Sans",sans-serif;position:relative}}
@@ -248,7 +257,7 @@ padding:8px 18px 8px 8px;border-radius:999px;font-weight:800;font-size:28px}}
 <div class="met"><div class="now"><span class="big">{emo}</span>
 <span class="lab">{e(lab)}<small>Mont d'Arbois, 1 840 m · aujourd'hui {deg(d["temperature_2m_min"][0])} / {deg(d["temperature_2m_max"][0])}{n0}</small></span>
 <span class="tp">{deg(top["current"]["temperature_2m"])}</span></div>
-<div class="sol"><span>❄️ Neige au sol en altitude<br><small>{sol_lieu} · {'bulletin de la station' if arbois and arbois.get('mesure') else 'estimation'}</small></span><b>{sol} cm</b></div>
+{sol_div}
 <div class="prev">{prev}</div></div>
 <div class="ft"><div class="s">Webcams Skaping · prévisions Open-Meteo en haut du Mont d'Arbois (1 840 m)</div><div class="u">megeveparcoeur.fr</div></div>"""
     resume = {"altitude_m": 1840, "meteo_lieu": "en haut du Mont d'Arbois, 1 840 m", "temps": lab, "temperature": round(top["current"]["temperature_2m"]),
@@ -258,6 +267,11 @@ padding:8px 18px 8px 8px;border-radius:999px;font-weight:800;font-size:28px}}
               "previsions": [{"date": d["time"][k], "temps": WMO.get(d["weather_code"][k], ("", "—"))[1],
                               "min": round(d["temperature_2m_min"][k]), "max": round(d["temperature_2m_max"][k]),
                               "neige_cm": round(d["snowfall_sum"][k] or 0)} for k in range(1, 4)]}
+    if SANS_NEIGE:
+        for k in ("neige_aujourdhui_cm", "neige_sol_sommet_cm", "neige_sol_lieu"):
+            resume.pop(k)
+        for pv in resume["previsions"]:
+            pv.pop("neige_cm")
     return html_s, resume
 
 
@@ -329,7 +343,7 @@ def ouverture(ok):
         info = f"brouillard au Mont d'Arbois : {'oui' if b else 'non'} {mb} ; neige sur la place : {'oui' if n else 'non'} {mn}"
         return ("village" if b and n else "mont-d-arbois"), info
     return ("mont-d-arbois" if "mont-d-arbois" in par else None), "Mont d'Arbois ou village indisponible"
-ZONE = (40, 796, 1040, 1880)                    # zone des 3 webcams : tout l'espace sous la météo
+ZONE = (40, 680 if SANS_NEIGE else 796, 1040, 1880)                  # zone des 3 webcams : tout l'espace sous la météo
 GAP = 18
 CREDIT = "© webcam Skaping"                   # crédit affiché sur chaque webcam (reels du matin et du soir)
 BH = (ZONE[3] - ZONE[1] - 2 * GAP) // 3         # hauteur d'une bande de webcam
@@ -606,7 +620,7 @@ def main():
             age = now - dt.datetime.fromisoformat(c["shot"])
             if age > dt.timedelta(hours=3):
                 print(f"ATTENTION : image {c['t']} ancienne ({c['shot']})")
-    arbois = releve_station(date) or sol_veille(SOL_ARBOIS_URL)
+    arbois = None if SANS_NEIGE else releve_station(date) or sol_veille(SOL_ARBOIS_URL)
     page_s, resume = page(date, cs, m, arbois)
     dst = R / "instagram" / f"webcams-{date}-story.jpg"
     f = tmp / "p.html"; f.write_text(page_s, encoding="utf-8")
@@ -655,15 +669,24 @@ def main():
             if nu["sol"]:
                 resume["mont_arbois_neige_sol_cm"] = nu["sol"]["sol_cm"]
                 resume["mont_arbois_neige_sol_ecart_veille_cm"] = nu["sol"]["ecart_cm"]
-        if sol:
+        if SANS_NEIGE:
+            if nu:
+                for k in ("neige_cm", "depuis", "jusqu_a"):
+                    nu.pop(k, None)
+                nu["sol"] = nu["sol_estime"] = None
+                nu["consigne"] = "Vincent, 02/01/2027 : aucun chiffre de neige, ni dans le visuel ni dans la légende"
+            for k in ("mont_arbois_neige_sol_cm", "mont_arbois_neige_sol_ecart_veille_cm"):
+                resume.pop(k, None)
+        elif sol:
             resume["neige_sol_ecart_veille_cm"] = sol["ecart_cm"]
-        resume["consigne_neige"] = (f"neige_sol_sommet_cm et neige_sol_ecart_veille_cm sont mesurés ici : {resume['neige_sol_lieu']} ; "
+        if not SANS_NEIGE:
+          resume["consigne_neige"] = (f"neige_sol_sommet_cm et neige_sol_ecart_veille_cm sont mesurés ici : {resume['neige_sol_lieu']} ; "
                                     "dans la légende, dis ce lieu pour la neige au sol ; température, min/max et prévisions : en haut du Mont d'Arbois aussi (1 840 m)")
         print("NUIT", json.dumps(nu, ensure_ascii=False))
         if nu:
             resume["mont_arbois_temperature"] = round(nu["temperature"])
             resume["consigne_nuit"] = nu["consigne"]
-        resume["neige_source"] = ("bulletin officiel de la station (neige au sol mesurée)" if (arbois or {}).get("mesure")
+        resume["neige_source"] = "aucune (Vincent, 02/01/2027 : plus de chiffres de neige)" if SANS_NEIGE else ("bulletin officiel de la station (neige au sol mesurée)" if (arbois or {}).get("mesure")
                                   else "estimation Open-Meteo")
         mp4, cover, total = reel(date, ok, m, rp, opt("--audio"), tmp, nu)
         print(mp4, f"{total:.1f} s", "avec musique" if opt("--audio") else "muette")
