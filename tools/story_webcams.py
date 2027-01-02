@@ -28,7 +28,7 @@ n'est souvent pas mis à jour le matin). Avec --audio, la musique est la bande-s
 Neige au sol : bulletin officiel de la station (Vincent, 16/12/2026), comparé au dernier relevé de la veille ;
 à défaut, estimation Open-Meteo. RESUME : neige_source, consigne_nuit.
 Affiche « ATTENTION » si une webcam manque, est trop sombre (nuit) ou si l'image est trop ancienne."""
-import json, sys, pathlib, html, tempfile, datetime as dt, urllib.request, subprocess
+import json, sys, pathlib, html, tempfile, datetime as dt, urllib.request, subprocess, time
 from zoneinfo import ZoneInfo
 from playwright.sync_api import sync_playwright
 from PIL import Image, ImageStat, ImageDraw, ImageFont, ImageChops
@@ -122,8 +122,19 @@ def releve_station(date):
     """Mesure de la station au sommet du Mont d'Arbois (bulletin officiel, via le site) : même source que la page /neige/.
     ecart_cm = écart avec le dernier relevé de la veille (None s'il manque) ; nuit_cm = neige tombée cette nuit d'après la
     station (dernière chute datée d'aujourd'hui, sinon hausse depuis hier ; None si elle n'en signale pas). None si indisponible."""
+    # Plusieurs essais (02/01/2027 : le bulletin a répondu 502 à 9h, puis 130 cm plus tard dans la matinée).
+    for essai in range(4):
+        try:
+            m = json.loads(get("https://www.megeveparcoeur.fr/api/neige?point=mont-d-arbois")[0])
+            break
+        except Exception as e:
+            print(f"ATTENTION : bulletin de la station, essai {essai + 1}/4 en échec ({e})")
+            if essai < 3:
+                time.sleep(20)
+    else:
+        print("ATTENTION : bulletin de la station indisponible : AUCUNE hauteur de neige affichée (jamais d'estimation du modèle)")
+        return None
     try:
-        m = json.loads(get("https://www.megeveparcoeur.fr/api/neige?point=mont-d-arbois")[0])
         cm, alt = int(m["cm"]), int(m["alt"])
         if m["date"] != str(date):
             raise ValueError(f"relevé du {m['date']}")
@@ -132,7 +143,7 @@ def releve_station(date):
         nuit_cm = ch["cm"] if ch and ch["date"] == str(date) else ecart if ecart and ecart > 0 else None
         return {"sol_cm": cm, "hier_cm": v["cm"] if v else None, "ecart_cm": ecart, "alt": alt, "nuit_cm": nuit_cm, "mesure": True}
     except Exception as e:
-        print(f"ATTENTION : relevé de la station indisponible, estimation du modèle à la place ({e})")
+        print(f"ATTENTION : relevé de la station inutilisable, AUCUNE hauteur de neige affichée ({e})")
         return None
 
 
@@ -185,11 +196,6 @@ def cams(folder, tmp, apres=None):
     return out
 
 
-# Vincent, 02/01/2027 : PLUS AUCUN CHIFFRE DE NEIGE (ni neige au sol, ni écart avec la veille, ni neige prévue) :
-# les données n'étaient pas fiables (+4 cm annoncés alors qu'il était tombé au moins 50 cm). Température et webcams seulement.
-SANS_NEIGE = True
-
-
 def page(date, cs, m, arbois=None):
     """arbois = releve_station() ou, à défaut, sol_veille(SOL_ARBOIS_URL) : neige au sol en haut du Mont d'Arbois, le même chiffre que l'encadré d'ouverture."""
     e = lambda s: html.escape(str(s))
@@ -200,8 +206,11 @@ def page(date, cs, m, arbois=None):
     code = top["current"]["weather_code"]; emo, lab = WMO.get(code, ("🌡️", "—"))
     # Un seul chiffre de neige au sol dans tout le reel (Vincent, 16/12/2026) : celui du Mont d'Arbois, comme l'ouverture
     # (avant : 59 cm à 1 830 m sur le 1er écran, 66 cm à ~2 000 m sur le 2e). Repli sur le modèle, au même endroit, si la donnée manque.
-    sol = arbois["sol_cm"] if arbois else round((top["current"].get("snow_depth") or 0) * 100)
+    # Vincent, 02/01/2027 : bulletin officiel SEULEMENT ; sans bulletin, pas de hauteur de neige du tout (plus d'estimation).
+    sol = arbois["sol_cm"] if arbois else None
     sol_lieu = f"En haut du Mont d'Arbois · {espace(arbois.get("alt", 1840))} m" if arbois else "En haut du Mont d'Arbois · 1 840 m"
+    sol_div = (f'<div class="sol"><span>❄️ Neige au sol en altitude<br><small>{sol_lieu} · bulletin officiel de la station</small></span>'
+               f'<b>{sol} cm</b></div>') if arbois else ""
     neige0 = d["snowfall_sum"][0] or 0
     blocks = ""
     for c in cs:
@@ -215,14 +224,10 @@ def page(date, cs, m, arbois=None):
         dd = dt.date.fromisoformat(d["time"][k]); pe, pl = WMO.get(d["weather_code"][k], ("🌡️", "—"))
         sn = d["snowfall_sum"][k] or 0
         sn_s = f'<i>❄️ +{round(sn)} cm</i>' if sn >= 0.5 else '<i class="z">pas de neige</i>'
-        if SANS_NEIGE:
-            sn_s = f'<i class="z">{e(WMO.get(d["weather_code"][k], ("", ""))[1])}</i>'
         prev += (f'<div class="d"><span class="j">{JC[dd.weekday()]} {dd.day}</span><span class="pe">{pe}</span>'
                  f'<span class="t">{deg(d["temperature_2m_min"][k])} / {deg(d["temperature_2m_max"][k])}</span>{sn_s}</div>')
     jour = f"{JOURS[date.weekday()].capitalize()} {date.day} {MOIS[date.month-1]}"
-    n0 = f' · ❄️ +{round(neige0)} cm' if neige0 >= 0.5 and not SANS_NEIGE else ""
-    sol_div = "" if SANS_NEIGE else (f'<div class="sol"><span>❄️ Neige au sol en altitude<br><small>{sol_lieu} · '
-               f'{"bulletin de la station" if arbois and arbois.get("mesure") else "estimation"}</small></span><b>{sol} cm</b></div>')
+    n0 = f' · ❄️ +{round(neige0)} cm' if neige0 >= 0.5 else ""
     html_s = f"""<!DOCTYPE html><meta charset=utf-8><style>
 *{{box-sizing:border-box;margin:0}}
 body{{width:1080px;height:1920px;overflow:hidden;background:#0a1424;color:#fff;font-family:Inter,"DejaVu Sans",sans-serif;position:relative}}
@@ -267,11 +272,6 @@ padding:8px 18px 8px 8px;border-radius:999px;font-weight:800;font-size:28px}}
               "previsions": [{"date": d["time"][k], "temps": WMO.get(d["weather_code"][k], ("", "—"))[1],
                               "min": round(d["temperature_2m_min"][k]), "max": round(d["temperature_2m_max"][k]),
                               "neige_cm": round(d["snowfall_sum"][k] or 0)} for k in range(1, 4)]}
-    if SANS_NEIGE:
-        for k in ("neige_aujourdhui_cm", "neige_sol_sommet_cm", "neige_sol_lieu"):
-            resume.pop(k)
-        for pv in resume["previsions"]:
-            pv.pop("neige_cm")
     return html_s, resume
 
 
@@ -343,7 +343,7 @@ def ouverture(ok):
         info = f"brouillard au Mont d'Arbois : {'oui' if b else 'non'} {mb} ; neige sur la place : {'oui' if n else 'non'} {mn}"
         return ("village" if b and n else "mont-d-arbois"), info
     return ("mont-d-arbois" if "mont-d-arbois" in par else None), "Mont d'Arbois ou village indisponible"
-ZONE = (40, 680 if SANS_NEIGE else 796, 1040, 1880)                  # zone des 3 webcams : tout l'espace sous la météo
+ZONE = (40, 796, 1040, 1880)                    # zone des 3 webcams : tout l'espace sous la météo
 GAP = 18
 CREDIT = "© webcam Skaping"                   # crédit affiché sur chaque webcam (reels du matin et du soir)
 BH = (ZONE[3] - ZONE[1] - 2 * GAP) // 3         # hauteur d'une bande de webcam
@@ -620,7 +620,9 @@ def main():
             age = now - dt.datetime.fromisoformat(c["shot"])
             if age > dt.timedelta(hours=3):
                 print(f"ATTENTION : image {c['t']} ancienne ({c['shot']})")
-    arbois = None if SANS_NEIGE else releve_station(date) or sol_veille(SOL_ARBOIS_URL)
+    # Neige au sol : UNIQUEMENT le bulletin officiel (Vincent, 02/01/2027). Plus jamais l'estimation du modèle
+    # (02/01/2027 : 78 cm « +4 cm » estimés alors que la station mesurait 130 cm, +33 cm depuis la veille).
+    arbois = releve_station(date)
     page_s, resume = page(date, cs, m, arbois)
     dst = R / "instagram" / f"webcams-{date}-story.jpg"
     f = tmp / "p.html"; f.write_text(page_s, encoding="utf-8")
@@ -658,36 +660,27 @@ def main():
             print(f"ATTENTION : webcam d'ouverture « {choix} » indisponible, choix automatique")
         print("OUVERTURE", ZOOM_CAM, "—", info)
         nu = nuit(date)
-        sol = arbois or sol_veille()   # toujours au même endroit que neige_sol_sommet_cm
+        sol = arbois   # bulletin officiel seulement
         if nu:
             nu["temperature"] = m[1]["current"]["temperature_2m"]   # même relevé que le 2e écran : jamais deux températures
             nu["lieu"] = "encadré entièrement au sommet du Mont d'Arbois (demande de Vincent, 15/12/2026)"
             nu["consigne"] = ("Vincent, 22/12/2026 : ne parle plus de la neige tombée cette nuit (ni dans le visuel ni dans la "
                               "légende) et ne dis jamais « stable » ; l'écart depuis hier seulement s'il n'est pas nul")
             nu["sol"] = arbois
-            nu["sol_estime"] = None if arbois else sol
+            nu["sol_estime"] = None
             if nu["sol"]:
                 resume["mont_arbois_neige_sol_cm"] = nu["sol"]["sol_cm"]
                 resume["mont_arbois_neige_sol_ecart_veille_cm"] = nu["sol"]["ecart_cm"]
-        if SANS_NEIGE:
-            if nu:
-                for k in ("neige_cm", "depuis", "jusqu_a"):
-                    nu.pop(k, None)
-                nu["sol"] = nu["sol_estime"] = None
-                nu["consigne"] = "Vincent, 02/01/2027 : aucun chiffre de neige, ni dans le visuel ni dans la légende"
-            for k in ("mont_arbois_neige_sol_cm", "mont_arbois_neige_sol_ecart_veille_cm"):
-                resume.pop(k, None)
-        elif sol:
+        if sol:
             resume["neige_sol_ecart_veille_cm"] = sol["ecart_cm"]
-        if not SANS_NEIGE:
-          resume["consigne_neige"] = (f"neige_sol_sommet_cm et neige_sol_ecart_veille_cm sont mesurés ici : {resume['neige_sol_lieu']} ; "
+        resume["consigne_neige"] = (f"neige_sol_sommet_cm et neige_sol_ecart_veille_cm sont mesurés ici : {resume['neige_sol_lieu']} ; "
                                     "dans la légende, dis ce lieu pour la neige au sol ; température, min/max et prévisions : en haut du Mont d'Arbois aussi (1 840 m)")
         print("NUIT", json.dumps(nu, ensure_ascii=False))
         if nu:
             resume["mont_arbois_temperature"] = round(nu["temperature"])
             resume["consigne_nuit"] = nu["consigne"]
-        resume["neige_source"] = "aucune (Vincent, 02/01/2027 : plus de chiffres de neige)" if SANS_NEIGE else ("bulletin officiel de la station (neige au sol mesurée)" if (arbois or {}).get("mesure")
-                                  else "estimation Open-Meteo")
+        resume["neige_source"] = ("bulletin officiel de la station (neige au sol mesurée)" if arbois
+                                  else "AUCUNE : bulletin indisponible, ne donne AUCUNE hauteur de neige ni écart dans la légende")
         mp4, cover, total = reel(date, ok, m, rp, opt("--audio"), tmp, nu)
         print(mp4, f"{total:.1f} s", "avec musique" if opt("--audio") else "muette")
         print(cover)

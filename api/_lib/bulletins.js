@@ -80,7 +80,13 @@ async function redis(...cmd) {
 const jour = t => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris" }).format(t);
 // -> { date, cm, alt, chute:{cm,date}|undefined, veille:{cm,alt,a}|null } ; erreur si le bulletin n'a pas de hauteur
 async function montArbois() {
-  const r = await fetch(URL_B("evasion-montblanc"), { signal: AbortSignal.timeout(9000) });
+  // Lumiplan répond parfois en 10–15 s : 9 s ne suffisaient pas (02/01/2027 : 502 à 9h, le reel est retombé sur le
+  // modèle, « +4 cm » alors qu'il était tombé ~50 cm). Délai de 25 s et un second essai.
+  let r;
+  for (let i = 0; i < 2; i++) {
+    try { r = await fetch(URL_B("evasion-montblanc"), { signal: AbortSignal.timeout(25000) }); if (r.ok) break; }
+    catch (e) { if (i) throw e; }
+  }
   if (!r.ok) throw new Error("bulletin " + r.status);
   const p = lire(await r.text())[norm("Mont Arbois")];
   if (!p) throw new Error("pas de hauteur publiée au Mont d'Arbois");
